@@ -49,7 +49,15 @@ token.json
 *.db
 *.db-wal
 *.db-shm
+*.sqlite
+*.sqlite3
 *.log
+*.dmp
+*.bak
+*.7z
+*.rar
+*.tar
+*.tar.gz
 config.json
 config.json.tmp
 netsentry.db*
@@ -63,5 +71,9 @@ netsentry.db*
 .vscode/
 .idea/
 *.user
+*.suo
+*.sln.docstates
 Thumbs.db
 desktop.ini
+[Dd]esktop.ini
+$RECYCLE.BIN/

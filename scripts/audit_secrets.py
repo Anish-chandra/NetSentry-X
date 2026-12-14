@@ -5,6 +5,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXCLUDE_DIRS = {".git", "build", "build-asan", "build-analyze", "build-dbg", ".freebuff"}
 MAX_BYTES = 8_000_000
 
+CONNECTION_STRING = re.compile(rb"(?i)\b(server|data source|database|uid|user id|pwd|password)\s*=\s*[^;\s]{3,}")
+PRIVATE_IP = re.compile(rb"\b(10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.)\d{1,3}\.\d{1,3}\b")
+SUPABASE = re.compile(rb"(?i)\b(supabase|sbp)_[A-Za-z0-9_-]{8,}")
+
 PATTERNS = [
     ("private-key", re.compile(rb"-----BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY-----")),
     ("aws-access-key", re.compile(rb"\b(AKIA|ASIA)[0-9A-Z]{16}\b")),
@@ -30,6 +34,14 @@ def scan_bytes(name, data, origin, findings):
     for label, pat in PATTERNS:
         for m in pat.finditer(data):
             findings.append({"file": name, "origin": origin, "type": label, "match": redact(m.group(0))[:80]})
+    for m in CONNECTION_STRING.finditer(data):
+        findings.append({"file": name, "origin": origin, "type": "possible-connection-string", "match": "<redacted>"})
+    for m in SUPABASE.finditer(data):
+        findings.append({"file": name, "origin": origin, "type": "supabase-key", "match": redact(m.group(0))[:40]})
+    # Private IPs are reported as a count only: synthetic fixtures and docs use them by design.
+    ips = PRIVATE_IP.findall(data)
+    if ips and origin == "worktree":
+        findings.append({"file": name, "origin": origin, "type": "private-ip-count", "matches": len(ips)})
 
 def main():
     findings = []
