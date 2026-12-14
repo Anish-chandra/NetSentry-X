@@ -4,7 +4,7 @@
     "passed":  12,
     "failed":  0,
     "uniqueFrames":  12,
-    "when":  "2026-12-14T23:29:01.4932219+05:30",
+    "when":  "2026-12-15T00:30:38.3093969+05:30",
     "results":  [
                     {
                         "page":  "dashboard",
@@ -19,10 +19,16 @@
                         "fingerprint":  "111111111111112241111111111111411111111111114111111111111141111111111111422222211111114a222221b111114111111111111141111111111111111111111111",
                         "exitCode":  0,
                         "closed":  true,
-                        "seconds":  10.8,
+                        "seconds":  10.9,
                         "errors":  [
 
                                    ],
+                        "dpi":  120,
+                        "windowWidth":  1500,
+                        "windowHeight":  950,
+                        "baselineSize":  "",
+                        "attempt":  1,
+                        "theme":  "dark(pinned for test)",
                         "retryable":  false,
                         "attempts":  1
                     },
@@ -43,6 +49,12 @@
                         "errors":  [
 
                                    ],
+                        "dpi":  120,
+                        "windowWidth":  1500,
+                        "windowHeight":  950,
+                        "baselineSize":  "",
+                        "attempt":  1,
+                        "theme":  "dark(pinned for test)",
                         "retryable":  false,
                         "attempts":  1
                     },
@@ -52,17 +64,23 @@
                         "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
                         "width":  1482,
                         "height":  903,
-                        "mean":  31.8,
-                        "colours":  117,
+                        "mean":  31.9,
+                        "colours":  120,
                         "baselineDiff":  0,
                         "baseline":  "compared",
-                        "fingerprint":  "11111111111111114111111111131141111111111311411111111113114111111111131141111111111311421111111111114161111111131141111111111111111111111111",
+                        "fingerprint":  "11111111111111114111111111131141111111111311411111111113114111111111131141111111111311421111111111114111111111131141111111111111111111111111",
                         "exitCode":  0,
                         "closed":  true,
-                        "seconds":  10.6,
+                        "seconds":  10.7,
                         "errors":  [
 
                                    ],
+                        "dpi":  120,
+                        "windowWidth":  1500,
+                        "windowHeight":  950,
+                        "baselineSize":  "",
+                        "attempt":  1,
+                        "theme":  "dark(pinned for test)",
                         "retryable":  false,
                         "attempts":  1
                     },
@@ -79,10 +97,16 @@
                         "fingerprint":  "11111111111111114111111111131241111111111111422222222223114111111111131141111111111311411111111111114111111111111141111111111111111111111111",
                         "exitCode":  0,
                         "closed":  true,
-                        "seconds":  10.6,
+                        "seconds":  10.7,
                         "errors":  [
 
                                    ],
+                        "dpi":  120,
+                        "windowWidth":  1500,
+                        "windowHeight":  950,
+                        "baselineSize":  "",
+                        "attempt":  1,
+                        "theme":  "dark(pinned for test)",
                         "retryable":  false,
                         "attempts":  1
                     },
@@ -99,10 +123,16 @@
                         "fingerprint":  "11111111111111114111111111131141111111111311411111111113114111111111131141111111111311411111111113114111111111131149911111111311133333333331",
                         "exitCode":  0,
                         "closed":  true,
-                        "seconds":  10.6,
+                        "seconds":  10.5,
                         "errors":  [
 
                                    ],
+                        "dpi":  120,
+                        "windowWidth":  1500,
+                        "windowHeight":  950,
+                        "baselineSize":  "",
+                        "attempt":  1,
+                        "theme":  "dark(pinned for test)",
                         "retryable":  false,
                         "attempts":  1
                     },
@@ -123,6 +153,12 @@
                         "errors":  [
 
                                    ],
+                        "dpi":  120,
+                        "windowWidth":  1500,
+                        "windowHeight":  950,
+                        "baselineSize":  "",
+                        "attempt":  1,
+                        "theme":  "dark(pinned for test)",
                         "retryable":  false,
                         "attempts":  1
                     },
@@ -143,6 +179,12 @@
                         "errors":  [
 
                                    ],
+                        "dpi":  120,
+                        "windowWidth":  1500,
+                        "windowHeight":  950,
+                        "baselineSize":  "",
+                        "attempt":  1,
+                        "theme":  "dark(pinned for test)",
                         "retryable":  false,
                         "attempts":  1
                     },
@@ -163,6 +205,12 @@
                         "errors":  [
 
                                    ],
+                        "dpi":  120,
+                        "windowWidth":  1500,
+                        "windowHeight":  950,
+                        "baselineSize":  "",
+                        "attempt":  1,
+                        "theme":  "dark(pinned for test)",
                         "retryable":  false,
                         "attempts":  1
                     },
@@ -173,16 +221,22 @@
                         "width":  1482,
                         "height":  903,
                         "mean":  31.8,
-                        "colours":  132,
+                        "colours":  134,
                         "baselineDiff":  0,
                         "baseline":  "compared",
-                        "fingerprint":  "11111111111111114a11111111111142222222222311411111111111114111111111131241111111111311461141111113114111111111131141111111111311133333333331",
+                        "fingerprint":  "11111111111111114a11111111111142222222222311411111111111114111111111131241111111111311481141111113114111111111131141111111111311133333333331",
                         "exitCode":  0,
                         "closed":  true,
-                        "seconds":  10.6,
+                        "seconds":  10.5,
                         "errors":  [
 
                                    ],
+                        "dpi":  120,
+                        "windowWidth":  1500,
+                        "windowHeight":  950,
+                        "baselineSize":  "",
+                        "attempt":  1,
+                        "theme":  "dark(pinned for test)",
                         "retryable":  false,
                         "attempts":  1
                     },
@@ -199,10 +253,16 @@
                         "fingerprint":  "1111111111111111411111111113114111111111121141111111a223114111111111131141111111111111411111111113114111111111111141111111111111111111111111",
                         "exitCode":  0,
                         "closed":  true,
-                        "seconds":  10.5,
+                        "seconds":  10.6,
                         "errors":  [
 
                                    ],
+                        "dpi":  120,
+                        "windowWidth":  1500,
+                        "windowHeight":  950,
+                        "baselineSize":  "",
+                        "attempt":  1,
+                        "theme":  "dark(pinned for test)",
                         "retryable":  false,
                         "attempts":  1
                     },
@@ -219,10 +279,16 @@
                         "fingerprint":  "11111111111111114111111111111141111111111111422222221111114111111111111141111111111122411111111111114111111111111141111111111111111111111111",
                         "exitCode":  0,
                         "closed":  true,
-                        "seconds":  10.5,
+                        "seconds":  10.6,
                         "errors":  [
 
                                    ],
+                        "dpi":  120,
+                        "windowWidth":  1500,
+                        "windowHeight":  950,
+                        "baselineSize":  "",
+                        "attempt":  1,
+                        "theme":  "dark(pinned for test)",
                         "retryable":  false,
                         "attempts":  1
                     },
@@ -232,17 +298,23 @@
                         "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
                         "width":  1482,
                         "height":  903,
-                        "mean":  32.2,
-                        "colours":  147,
-                        "baselineDiff":  0,
+                        "mean":  32.3,
+                        "colours":  158,
+                        "baselineDiff":  1.57,
                         "baseline":  "compared",
-                        "fingerprint":  "11111111111111114111111111131141111111111311411111111113114111111111131141111111111311411111111113114111111111131141121111111311133333333331",
+                        "fingerprint":  "11111111111111114111111111131141111111111311411711111113114111111111131141111111111311411111111113114111111111131141112111111311133333333331",
                         "exitCode":  0,
                         "closed":  true,
                         "seconds":  10.6,
                         "errors":  [
 
                                    ],
+                        "dpi":  120,
+                        "windowWidth":  1500,
+                        "windowHeight":  950,
+                        "baselineSize":  "",
+                        "attempt":  1,
+                        "theme":  "dark(pinned for test)",
                         "retryable":  false,
                         "attempts":  1
                     }

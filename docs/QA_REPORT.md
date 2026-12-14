@@ -1,6 +1,6 @@
 # NetSentry X QA Report
 
-Generated: 2026-12-14 23:33:43  
+Generated: 2026-12-15 00:31:21  
 Version: 1.5.0  
 Machine: Windows Microsoft Windows NT 10.0.26300.0, 12th Gen Intel(R) Core(TM) i5-12450HX, 15.7 GB RAM  
 Npcap runtime: not installed - live capture not tested
@@ -11,23 +11,22 @@ This report is generated from the JSON files that the automated run wrote. Every
 
 | Step | Status | Seconds | Exit |
 | --- | --- | --- | --- |
-| environment | PASS | 0.13 | 0 |
-| build | PASS | 6.48 | 0 |
-| fixtures | PASS | 0.48 | 0 |
-| unit_tests | PASS | 3.39 | 0 |
-| integration_tests | PASS | 0.91 | 0 |
-| security_tests | PASS | 0.66 | 0 |
-| static_analysis | PASS | 3 | 0 |
-| coverage | BLOCKED | 0.86 | 1 |
-| sanitizer | PASS | 14.94 | 0 |
-| ctest | PASS | 3.88 | 0 |
-| export_verification | PASS | 0.1 | 0 |
-| performance | PASS | 0.6 | 0 |
-| gui_e2e | PASS | 55.93 | 0 |
-| gui_interactions | PASS | 22.22 | 0 |
-| release_package | PASS | 2.58 | 0 |
-| clean_folder_test | PASS | 5.94 | 0 |
-| report | PASS | 4.15 | 0 |
+| environment | PASS | 0.1 | 0 |
+| build | PASS | 8.51 | 0 |
+| fixtures | PASS | 0.65 | 0 |
+| unit_tests | PASS | 3.49 | 0 |
+| integration_tests | PASS | 0.84 | 0 |
+| security_tests | PASS | 0.67 | 0 |
+| static_analysis | PASS | 3.26 | 0 |
+| coverage | BLOCKED | 0.63 | 1 |
+| sanitizer | PASS | 14.77 | 0 |
+| ctest | PASS | 3.77 | 0 |
+| export_verification | PASS | 0.57 | 0 |
+| performance | PASS | 0.67 | 0 |
+| gui_e2e | PASS | 128.61 | 0 |
+| gui_interactions | PASS | 24.22 | 0 |
+| release_package | PASS | 3.77 | 0 |
+| clean_folder_test | PASS | 12.57 | 0 |
 
 ## Automated tests
 
@@ -35,7 +34,7 @@ This report is generated from the JSON files that the automated run wrote. Every
 - Passed: 172
 - Failed: 0
 - Disabled: 0
-- Duration: 3.65 s
+- Duration: 3.42 s
 - Suites: 26
 
 ## Performance
@@ -45,14 +44,14 @@ Peak working set: 18.6 MB.
 
 | Measurement | Value | Unit | Elapsed ms |
 | --- | --- | --- | --- |
-| packet_parse | 4774363.6 | packets_per_second | 5.2 |
-| file_analysis | 82670.5 | packets_per_second | 60.5 |
-| file_analysis_megabytes | 4.6 | megabytes_per_second | 60.5 |
-| flow_tracking | 3226347.6 | packets_per_second | 15.5 |
-| rule_engine | 2086445.6 | packets_per_second | 24.0 |
-| behaviour_engine | 2202420.0 | packets_per_second | 22.7 |
-| database_flow_insert | 13993.9 | rows_per_second | 316.4 |
-| report_html | 2436.4 | reports_per_second | 20.5 |
+| packet_parse | 7746413.4 | packets_per_second | 3.2 |
+| file_analysis | 133670.5 | packets_per_second | 37.4 |
+| file_analysis_megabytes | 7.5 | megabytes_per_second | 37.4 |
+| flow_tracking | 5275096.3 | packets_per_second | 9.5 |
+| rule_engine | 1789927.0 | packets_per_second | 27.9 |
+| behaviour_engine | 2009824.0 | packets_per_second | 24.9 |
+| database_flow_insert | 10446.6 | rows_per_second | 423.9 |
+| report_html | 1725.1 | reports_per_second | 29.0 |
 
 ## GUI pages
 
@@ -62,16 +61,16 @@ Pages checked: 12, passed: 12, failed: 0, distinct frames: 12.
 | --- | --- | --- | --- | --- | --- | --- |
 | dashboard | PASS | 1482x903 | 32.6 | 117 | 0 | True |
 | capture | PASS | 1482x903 | 34.3 | 122 | 0 | True |
-| packets | PASS | 1482x903 | 31.8 | 117 | 0 | True |
+| packets | PASS | 1482x903 | 31.9 | 120 | 0 | True |
 | devices | PASS | 1482x903 | 29.3 | 87 | 0 | True |
 | connections | PASS | 1482x903 | 32.5 | 146 | 0 | True |
 | topology | PASS | 1482x903 | 31.9 | 49 | 0 | True |
 | alerts | PASS | 1482x903 | 30.5 | 112 | 0 | True |
 | behaviour | PASS | 1482x903 | 29.6 | 96 | 0 | True |
-| forensics | PASS | 1482x903 | 31.8 | 132 | 0 | True |
+| forensics | PASS | 1482x903 | 31.8 | 134 | 0 | True |
 | analytics | PASS | 1482x903 | 30.6 | 61 | 0 | True |
 | settings | PASS | 1482x903 | 29.6 | 68 | 0 | True |
-| logs | PASS | 1482x903 | 32.2 | 147 | 0 | True |
+| logs | PASS | 1482x903 | 32.3 | 158 | 1.57 | True |
 
 ## GUI interactions
 
@@ -101,11 +100,11 @@ Real clicks and typed input through the Dear ImGui input path. Scenarios: 4, fai
 | settings save | PASS | 5.3 | Save wrote config.json | onDisk=False |
 | settings save | PASS | 5.3 | config.json exists on disk | D:\NetSentry X\qa\gui-data\config.json |
 | settings save | PASS | 5.3 | settings screenshot | 1482x903 mean=29.5 colours=50 |
-| settings restart persistence | PASS | 3.2 | process exits with code 0 | exit=0 |
-| settings restart persistence | PASS | 3.2 | script reported success | ok=True |
-| settings restart persistence | PASS | 3.2 | setting persisted after restart | promiscuous=False |
-| settings restart persistence | PASS | 3.2 | disk value also false | onDisk=False |
-| settings restart persistence | PASS | 3.2 | restart screenshot | 1482x903 mean=29.6 colours=47 |
+| settings restart persistence | PASS | 3.3 | process exits with code 0 | exit=0 |
+| settings restart persistence | PASS | 3.3 | script reported success | ok=True |
+| settings restart persistence | PASS | 3.3 | setting persisted after restart | promiscuous=False |
+| settings restart persistence | PASS | 3.3 | disk value also false | onDisk=False |
+| settings restart persistence | PASS | 3.3 | restart screenshot | 1482x903 mean=29.6 colours=47 |
 
 ## Sanitizer and static analysis
 
@@ -134,11 +133,11 @@ explanation: What happened: Periodic connection pattern (possible C2 beacon)
 Why it was flagged: Periodic connections to 198.51.100....
 PASS  HTML, JSON and CSV report written: 
 PASS  report contains three files
-  2026-12-14-22-28-43-report.html 12604 bytes
+  2026-12-15-00-28-29-report.html 12604 bytes
 PASS  report file is not empty
-  2026-12-14-22-28-43-report.json 18560 bytes
+  2026-12-15-00-28-29-report.json 18560 bytes
 PASS  report file is not empty
-  2026-12-14-22-28-43-report.csv 2078 bytes
+  2026-12-15-00-28-29-report.csv 2078 bytes
 PASS  report file is not empty
 PASS  PCAP export written: 
 export.pcap 4557 bytes

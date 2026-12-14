@@ -2,7 +2,7 @@
     "tool":  "run_gui_interactions",
     "ok":  true,
     "failedChecks":  0,
-    "when":  "2026-12-14T23:29:25.5363568+05:30",
+    "when":  "2026-12-15T00:31:02.5461429+05:30",
     "scenarios":  [
                       {
                           "name":  "alert filter, explain, acknowledge",
@@ -145,7 +145,7 @@
                           "name":  "settings restart persistence",
                           "script":  "settings-restart",
                           "exitCode":  0,
-                          "seconds":  3.2,
+                          "seconds":  3.3,
                           "checks":  [
                                          {
                                              "check":  "process exits with code 0",
