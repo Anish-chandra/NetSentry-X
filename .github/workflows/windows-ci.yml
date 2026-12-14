@@ -11,10 +11,11 @@
 # configure step now asks vswhere which Visual Studio is installed and picks the
 # matching generator, with "Ninja Multi-Config" as the fallback.
 #
-# The GUI screenshot step compares against qa/baseline/*.png (1482x903). The app
-# pins that client size in --shot mode, and the GUI script records DPI, window
-# size and frame size in its log, so a runner difference stays visible. Visual
-# comparison stays on: it is never disabled to make CI green.
+# GUI screenshots use a fixed 1482x903 client frame. Before GUI tests, the
+# hosted Windows display is explicitly set to 1920x1080 and verified through
+# Win32 system metrics. If the runner cannot provide that display, fail with
+# the actual dimensions rather than silently producing mismatched baselines.
+# Visual comparison remains enabled with its existing threshold.
 name: Windows CI
 
 on:
@@ -24,8 +25,6 @@ on:
 
 jobs:
   build-and-test:
-    # windows-2022 keeps Visual Studio 2022. It is the stable choice for now;
-    # windows-latest is also supported by the detected generator.
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
@@ -86,11 +85,45 @@ jobs:
       - name: Performance benchmark
         run: build\bin\Release\nsx_bench.exe --capture tests\fixtures\large.pcap --out qa\performance.json
 
+      - name: Set and verify GUI display resolution
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $targetWidth = 1920
+          $targetHeight = 1080
+          Write-Host "Attempting to set hosted Windows display to ${targetWidth}x${targetHeight}."
+          # Set-DisplayResolution is provided by the Windows Server display module.
+          # Invoke it in Windows PowerShell because that is the supported host used
+          # by the runner images for this cmdlet.
+          & powershell.exe -NoLogo -NoProfile -Command @'
+          $ErrorActionPreference = "Stop"
+          if (-not (Get-Command Set-DisplayResolution -ErrorAction SilentlyContinue)) {
+            throw "Set-DisplayResolution is unavailable on this hosted runner."
+          }
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          '@
+          if ($LASTEXITCODE -ne 0) {
+            throw "Windows PowerShell could not set the hosted display resolution."
+          }
+          Add-Type @"
+          using System.Runtime.InteropServices;
+          public static class NSXDisplayMetrics {
+              [DllImport("user32.dll")] public static extern int GetSystemMetrics(int index);
+          }
+          "@
+          $width = [NSXDisplayMetrics]::GetSystemMetrics(0)
+          $height = [NSXDisplayMetrics]::GetSystemMetrics(1)
+          Write-Host "Verified display resolution: ${width}x${height}"
+          if ($width -lt $targetWidth -or $height -lt $targetHeight) {
+            throw "Hosted display is too small. Requested at least ${targetWidth}x${targetHeight}, actual ${width}x${height}."
+          }
+
       - name: Show display and fonts
         shell: pwsh
         run: |
           Add-Type -AssemblyName System.Windows.Forms
           Write-Host "Screen: $([System.Windows.Forms.Screen]::PrimaryScreen.Bounds)"
+          Write-Host "Working area: $([System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea)"
           Write-Host "Virtual screen: $([System.Windows.Forms.SystemInformation]::VirtualScreen)"
           foreach ($f in @("segoeui.ttf", "seguisb.ttf", "consola.ttf")) {
             $p = Join-Path $env:WINDIR "Fonts\$f"
