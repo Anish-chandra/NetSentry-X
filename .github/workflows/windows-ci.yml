@@ -63,7 +63,8 @@ jobs:
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\run_static_analysis.ps1
 
       - name: Release package
-        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\run_full_qa.ps1 -ReleaseOnly
+        # Keep the full QA results file: this job does not run every step.
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\run_full_qa.ps1 -ReleaseOnly -ResultsName results-release.json
 
       - name: Upload test logs
         if: always()

@@ -69,10 +69,9 @@ Measured with `nsx_bench` on `large.pcap` (5,000 packets):
 ## 6. Release package
 
 - File: `dist/NetSentryX-1.4.0-win64.zip`
-- Size: **2,470,327 bytes**, 58 entries.
-- Contents: no database, log, temp or config files. Docs show 172 tests.
-- SHA-256: `2809f87d30025aafa5ee6f7287eae20d9aaf50243dfe0342bfbf0c00fc029fbd`
-  (also in `dist/NetSentryX-1.4.0-win64.zip.sha256`).
+- Size and SHA-256: read them from `dist/NetSentryX-1.4.0-win64.zip.sha256`.
+  The ZIP changes when the packaging step runs, so this file does not store its own hash.
+- Contents: 59 entries. No database, log, temp or config files. Docs show 172 tests.
 - v1.3.0 files are kept unchanged.
 - Fresh-extraction runs:
   - Packets script: ok, filter `198.51.100` kept 8 of 52 rows, exit 0.
@@ -85,7 +84,7 @@ Measured with `nsx_bench` on `large.pcap` (5,000 packets):
 - **Live capture**: Npcap is not installed. The app does not install drivers. Capture is untested on real NICs.
 - **Code coverage**: tool not installed. The step returns BLOCKED, not PASS.
 - **Remote AI**: needs an API key and network. Only the failure path is tested.
-- **CI**: the folder is not a Git repository. The Windows workflow exists but has not run.
+- **CI**: the folder is now a Git repository with one commit. GitHub Actions has no runner on this machine, so I ran the 13 steps of `windows-ci.yml` by hand here. All 13 passed. The workflow itself has not run on GitHub.
 - **Not automated**: native file dialogs, disk-full, log rotation. These are documented in `docs/TESTING.md`.
 
 ## 8. Next steps
@@ -93,4 +92,4 @@ Measured with `nsx_bench` on `large.pcap` (5,000 packets):
 1. Install Npcap and run one live-capture pass.
 2. Install OpenCppCoverage and run the coverage step.
 3. Add an AI API key to test the success path.
-4. Approve `git init` and run the CI workflow.
+4. Push the repository, so the Windows CI workflow runs on GitHub.

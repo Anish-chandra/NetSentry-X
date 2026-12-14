@@ -17,6 +17,10 @@ CMakeFiles/
 
 # QA artifacts
 /qa/results.json
+/qa/results-release.json
+/qa/ci-logs/
+/qa/ci-data/
+/qa/gui/
 /qa/unit.json
 /qa/performance.json
 /qa/screenshots/

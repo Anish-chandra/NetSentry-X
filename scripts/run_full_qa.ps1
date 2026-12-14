@@ -16,7 +16,8 @@ param(
     [switch]$PerformanceOnly,
     [switch]$SecurityOnly,
     [switch]$ReleaseOnly,
-    [switch]$All
+    [switch]$All,
+    [string]$ResultsName = "results.json"
 )
 
 $ErrorActionPreference = "Stop"
@@ -25,6 +26,7 @@ Set-Location $root
 
 $qaDir = Join-Path $root "qa"
 $logDir = Join-Path $qaDir "logs"
+$resultsPath = Join-Path $qaDir $ResultsName
 New-Item -ItemType Directory -Force -Path $qaDir, $logDir | Out-Null
 
 $version = "1.4.0"
@@ -106,7 +108,7 @@ if ($runBuild) {
     }
     if ($buildCode -ne 0) {
         $resultsJson = $script:results | ConvertTo-Json -Depth 4
-        [System.IO.File]::WriteAllText("$qaDir\results.json", $resultsJson, (New-Object System.Text.UTF8Encoding($false)))
+        [System.IO.File]::WriteAllText($resultsPath, $resultsJson, (New-Object System.Text.UTF8Encoding($false)))
         Write-Host "Build failed. Later steps cannot run."
         exit 1
     }
@@ -114,7 +116,7 @@ if ($runBuild) {
 
 if ($BuildOnly) {
     $resultsJson = $script:results | ConvertTo-Json -Depth 4
-    [System.IO.File]::WriteAllText("$qaDir\results.json", $resultsJson, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($resultsPath, $resultsJson, (New-Object System.Text.UTF8Encoding($false)))
     exit 0
 }
 
@@ -125,7 +127,7 @@ $fixtureCode = Invoke-Step "fixtures" {
 }
 if ($fixtureCode -ne 0) {
     $resultsJson = $script:results | ConvertTo-Json -Depth 4
-    [System.IO.File]::WriteAllText("$qaDir\results.json", $resultsJson, (New-Object System.Text.UTF8Encoding($false)))
+    [System.IO.File]::WriteAllText($resultsPath, $resultsJson, (New-Object System.Text.UTF8Encoding($false)))
     exit 1
 }
 
@@ -286,7 +288,7 @@ if ($runRelease) {
 # -------------------------------------------------------------------- report
 # Write the step records first so the report can read them.
 $resultsJson = $script:results | ConvertTo-Json -Depth 4
-[System.IO.File]::WriteAllText("$qaDir\results.json", $resultsJson, (New-Object System.Text.UTF8Encoding($false)))
+[System.IO.File]::WriteAllText($resultsPath, $resultsJson, (New-Object System.Text.UTF8Encoding($false)))
 
 $reportCode = Invoke-Step "report" {
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root "scripts\write_qa_report.ps1") `
@@ -300,13 +302,13 @@ $reportCode = Invoke-Step "report" {
 }
 
 $resultsJson = $script:results | ConvertTo-Json -Depth 4
-[System.IO.File]::WriteAllText("$qaDir\results.json", $resultsJson, (New-Object System.Text.UTF8Encoding($false)))
+[System.IO.File]::WriteAllText($resultsPath, $resultsJson, (New-Object System.Text.UTF8Encoding($false)))
 
 $failed = @($script:results | Where-Object { $_.status -eq "FAIL" }).Count
 $blocked = @($script:results | Where-Object { $_.status -eq "BLOCKED" }).Count
 Write-Host ""
 Write-Host "QA summary: $($script:results.Count) steps, $failed failed, $blocked blocked."
-Write-Host "Results: $qaDir\results.json"
+Write-Host "Results: $resultsPath"
 Write-Host "Report: $qaDir\QA_REPORT.md"
 if ($failed -gt 0) { exit 1 }
 exit 0

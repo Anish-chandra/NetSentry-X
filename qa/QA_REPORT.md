@@ -1,6 +1,6 @@
 # NetSentry X QA Report
 
-Generated: 2026-12-14 18:01:27  
+Generated: 2026-12-14 19:59:37  
 Version: 1.4.0  
 Machine: Windows Microsoft Windows NT 10.0.26300.0, 12th Gen Intel(R) Core(TM) i5-12450HX, 15.7 GB RAM  
 Npcap runtime: not installed - live capture not tested
@@ -27,6 +27,7 @@ This report is generated from the JSON files that the automated run wrote. Every
 | gui_interactions | PASS | 22.22 | 0 |
 | release_package | PASS | 2.58 | 0 |
 | clean_folder_test | PASS | 5.94 | 0 |
+| report | PASS | 4.15 | 0 |
 
 ## Automated tests
 
@@ -59,18 +60,18 @@ Pages checked: 12, passed: 12, failed: 0, distinct frames: 12.
 
 | Page | Result | Size | Mean | Colours | Baseline diff | Clean exit |
 | --- | --- | --- | --- | --- | --- | --- |
-| dashboard | PASS | 1482x903 | 31.7 | 103 | 0.02 | True |
-| capture | PASS | 1482x903 | 33 | 154 | 0.64 | True |
-| packets | PASS | 1482x903 | 32 | 177 | 0.76 | True |
+| dashboard | PASS | 1482x903 | 31.8 | 102 | 0 | True |
+| capture | PASS | 1482x903 | 32.3 | 143 | 0 | True |
+| packets | PASS | 1482x903 | 31.6 | 172 | 0 | True |
 | devices | PASS | 1482x903 | 28.5 | 74 | 0 | True |
 | connections | PASS | 1482x903 | 32.8 | 185 | 0 | True |
 | topology | PASS | 1482x903 | 20.8 | 80 | 0 | True |
 | alerts | PASS | 1482x903 | 29.7 | 108 | 0 | True |
 | behaviour | PASS | 1482x903 | 30.3 | 115 | 0 | True |
-| forensics | PASS | 1482x903 | 31.1 | 129 | 0.05 | True |
+| forensics | PASS | 1482x903 | 31.1 | 126 | 0.16 | True |
 | analytics | PASS | 1482x903 | 31.6 | 89 | 0 | True |
 | settings | PASS | 1482x903 | 30 | 81 | 0 | True |
-| logs | PASS | 1482x903 | 32.1 | 179 | 0.2 | True |
+| logs | PASS | 1482x903 | 32.2 | 166 | 0.44 | True |
 
 ## GUI interactions
 
@@ -78,33 +79,33 @@ Real clicks and typed input through the Dear ImGui input path. Scenarios: 4, fai
 
 | Scenario | Result | Seconds | Check | Detail |
 | --- | --- | --- | --- | --- |
-| alert filter, explain, acknowledge | PASS | 7.6 | process exits with code 0 | exit=0 |
-| alert filter, explain, acknowledge | PASS | 7.6 | script reported success | ok=True |
-| alert filter, explain, acknowledge | PASS | 7.6 | severity filter set to High and above | filter=3 |
-| alert filter, explain, acknowledge | PASS | 7.6 | severity filter hides lower severities | visible=6 of 11 |
-| alert filter, explain, acknowledge | PASS | 7.6 | alert row selection | selectedId=11 |
-| alert filter, explain, acknowledge | PASS | 7.6 | local explanation produced | chars=471 |
-| alert filter, explain, acknowledge | PASS | 7.6 | explanation uses local rules | source=local rules (offline) |
-| alert filter, explain, acknowledge | PASS | 7.6 | alert acknowledged by the button | acked=1 |
-| alert filter, explain, acknowledge | PASS | 7.6 | before state has all severities | visible=11 filter=0 |
-| alert filter, explain, acknowledge | PASS | 7.6 | filtered state is smaller than before | 6 < 11 |
-| alert filter, explain, acknowledge | PASS | 7.6 | acknowledgement screenshot | 1482x903 mean=32 colours=94 |
-| packet search | PASS | 5.1 | process exits with code 0 | exit=0 |
-| packet search | PASS | 5.1 | script reported success | ok=True |
-| packet search | PASS | 5.1 | search text entered | filter='198.51.100' |
-| packet search | PASS | 5.1 | search narrowed the packet list | visible=8 of 52 |
-| packet search | PASS | 5.1 | search screenshot | 1482x903 mean=30 colours=61 |
-| settings save | PASS | 5.2 | process exits with code 0 | exit=0 |
-| settings save | PASS | 5.2 | script reported success | ok=True |
-| settings save | PASS | 5.2 | checkbox changed the live setting | promiscuous=False |
-| settings save | PASS | 5.2 | Save wrote config.json | onDisk=False |
-| settings save | PASS | 5.2 | config.json exists on disk | D:\NetSentry X\qa\gui-data\config.json |
-| settings save | PASS | 5.2 | settings screenshot | 1482x903 mean=29.8 colours=48 |
-| settings restart persistence | PASS | 3.2 | process exits with code 0 | exit=0 |
-| settings restart persistence | PASS | 3.2 | script reported success | ok=True |
-| settings restart persistence | PASS | 3.2 | setting persisted after restart | promiscuous=False |
-| settings restart persistence | PASS | 3.2 | disk value also false | onDisk=False |
-| settings restart persistence | PASS | 3.2 | restart screenshot | 1482x903 mean=29.2 colours=46 |
+| alert filter, explain, acknowledge | PASS | 8 | process exits with code 0 | exit=0 |
+| alert filter, explain, acknowledge | PASS | 8 | script reported success | ok=True |
+| alert filter, explain, acknowledge | PASS | 8 | severity filter set to High and above | filter=3 |
+| alert filter, explain, acknowledge | PASS | 8 | severity filter hides lower severities | visible=6 of 11 |
+| alert filter, explain, acknowledge | PASS | 8 | alert row selection | selectedId=11 |
+| alert filter, explain, acknowledge | PASS | 8 | local explanation produced | chars=471 |
+| alert filter, explain, acknowledge | PASS | 8 | explanation uses local rules | source=local rules (offline) |
+| alert filter, explain, acknowledge | PASS | 8 | alert acknowledged by the button | acked=1 |
+| alert filter, explain, acknowledge | PASS | 8 | before state has all severities | visible=11 filter=0 |
+| alert filter, explain, acknowledge | PASS | 8 | filtered state is smaller than before | 6 < 11 |
+| alert filter, explain, acknowledge | PASS | 8 | acknowledgement screenshot | 1482x903 mean=32 colours=94 |
+| packet search | PASS | 5.2 | process exits with code 0 | exit=0 |
+| packet search | PASS | 5.2 | script reported success | ok=True |
+| packet search | PASS | 5.2 | search text entered | filter='198.51.100' |
+| packet search | PASS | 5.2 | search narrowed the packet list | visible=8 of 52 |
+| packet search | PASS | 5.2 | search screenshot | 1482x903 mean=30 colours=61 |
+| settings save | PASS | 5.5 | process exits with code 0 | exit=0 |
+| settings save | PASS | 5.5 | script reported success | ok=True |
+| settings save | PASS | 5.5 | checkbox changed the live setting | promiscuous=False |
+| settings save | PASS | 5.5 | Save wrote config.json | onDisk=False |
+| settings save | PASS | 5.5 | config.json exists on disk | D:\NetSentry X\qa\ci-data\config.json |
+| settings save | PASS | 5.5 | settings screenshot | 1482x903 mean=29.7 colours=47 |
+| settings restart persistence | PASS | 3.6 | process exits with code 0 | exit=0 |
+| settings restart persistence | PASS | 3.6 | script reported success | ok=True |
+| settings restart persistence | PASS | 3.6 | setting persisted after restart | promiscuous=False |
+| settings restart persistence | PASS | 3.6 | disk value also false | onDisk=False |
+| settings restart persistence | PASS | 3.6 | restart screenshot | 1482x903 mean=29.1 colours=45 |
 
 ## Sanitizer and static analysis
 
