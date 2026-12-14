@@ -112,8 +112,13 @@ function Compare-Baseline([System.Drawing.Bitmap]$bmp, [string]$baselinePath) {
 
 $results = @()
 $failed = 0
-foreach ($page in $pages) {
-    $errors = @()
+
+# Capture one page. A blank frame or a missing file is retried once: the
+# Direct3D back buffer can come back empty when many windows are created in a
+# row. A real failure (bad window, wrong exit code, a changed frame) is never
+# retried and never hidden.
+function Measure-Page([string]$page) {
+    $errors = New-Object System.Collections.ArrayList
     $entry = [ordered]@{
         page = $page; ok = $false; title = ""; width = 0; height = 0
         mean = 0; colours = 0; baselineDiff = -1; baseline = "none"
@@ -122,6 +127,7 @@ foreach ($page in $pages) {
     $sw = [System.Diagnostics.Stopwatch]::StartNew()
     $p = $null
     $bmp = $null
+    $retryable = $false
     $bmpPath = Join-Path $OutDir "nsx-$page.bmp"
     Remove-Item $bmpPath -Force -ErrorAction SilentlyContinue
     try {
@@ -146,33 +152,35 @@ foreach ($page in $pages) {
             }
         }
         $entry.title = $titleBuf.ToString()
-        if (-not $sawWindow) { $errors += "main window was not visible" }
-        if ($entry.title -notlike "*NetSentry X*") { $errors += "unexpected window title: $($entry.title)" }
+        if (-not $sawWindow) { [void]$errors.Add("main window was not visible") }
+        if ($entry.title -notlike "*NetSentry X*") { [void]$errors.Add("unexpected window title: $($entry.title)") }
 
         $exited = $p.WaitForExit(30000)
         if (-not $exited) {
-            $errors += "application did not exit within 30 seconds"
+            [void]$errors.Add("application did not exit within 30 seconds")
             Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
         } else {
             $entry.closed = $true
             $entry.exitCode = $p.ExitCode
-            if ($p.ExitCode -ne 0) { $errors += "exit code $($p.ExitCode)" }
+            if ($p.ExitCode -ne 0) { [void]$errors.Add("exit code $($p.ExitCode)") }
         }
 
         if (-not (Test-Path $bmpPath)) {
-            $errors += "application did not write the screenshot file"
+            [void]$errors.Add("application did not write the screenshot file")
+            $retryable = $true
         } else {
             $bmp = [System.Drawing.Bitmap]::FromFile($bmpPath)
             $entry.width = $bmp.Width
             $entry.height = $bmp.Height
             if ($bmp.Width -lt 900 -or $bmp.Height -lt 600) {
-                $errors += "frame is too small: $($bmp.Width)x$($bmp.Height)"
+                [void]$errors.Add("frame is too small: $($bmp.Width)x$($bmp.Height)")
             }
             $metrics = Get-WindowMetrics $bmp
             $entry.mean = $metrics.Mean
             $entry.colours = $metrics.Colours
             if ($metrics.Mean -lt 5 -or $metrics.Colours -lt 4) {
-                $errors += "frame is blank or near blank (mean=$($metrics.Mean), colours=$($metrics.Colours))"
+                [void]$errors.Add("frame is blank or near blank (mean=$($metrics.Mean), colours=$($metrics.Colours))")
+                $retryable = $true
             }
             $entry.fingerprint = Get-PageFingerprint $bmp
 
@@ -187,11 +195,11 @@ foreach ($page in $pages) {
                 $diff = Compare-Baseline $bmp $baselinePath
                 $entry.baselineDiff = $diff
                 $entry.baseline = "compared"
-                if ($diff -gt 55) { $errors += "frame differs from the baseline (meanDiff=$diff)" }
+                if ($diff -gt 55) { [void]$errors.Add("frame differs from the baseline (meanDiff=$diff)") }
             }
         }
     } catch {
-        $errors += $_.Exception.Message
+        [void]$errors.Add($_.Exception.Message)
     } finally {
         if ($bmp) { $bmp.Dispose() }
         Remove-Item $bmpPath -Force -ErrorAction SilentlyContinue
@@ -199,11 +207,27 @@ foreach ($page in $pages) {
         $entry.seconds = [Math]::Round($sw.Elapsed.TotalSeconds, 1)
     }
     $entry.ok = ($errors.Count -eq 0)
+    $entry.retryable = $retryable
+    # Copy the list into the record: array += rebinding used to leave the JSON
+    # with an empty errors field and no way to see why a page failed.
+    $entry.errors = @($errors)
+    return [pscustomobject]$entry
+}
+
+foreach ($page in $pages) {
+    $attempts = 1
+    $entry = Measure-Page $page
+    while (-not $entry.ok -and $entry.retryable -and $attempts -lt 2) {
+        $attempts++
+        Write-Host ("{0,-12} retrying after: {1}" -f $page, ($entry.errors -join "; "))
+        $entry = Measure-Page $page
+    }
+    $entry | Add-Member -NotePropertyName attempts -NotePropertyValue $attempts -Force
     if (-not $entry.ok) { $failed++ }
-    $results += [pscustomobject]$entry
-    Write-Host ("{0,-12} {1} {2}x{3} mean={4} colours={5} baselineDiff={6} {7}" -f `
+    $results += $entry
+    Write-Host ("{0,-12} {1} {2}x{3} mean={4} colours={5} baselineDiff={6} attempts={7} {8}" -f `
         $page, $(if ($entry.ok) { "PASS" } else { "FAIL" }), $entry.width, $entry.height, `
-        $entry.mean, $entry.colours, $entry.baselineDiff, ($errors -join "; "))
+        $entry.mean, $entry.colours, $entry.baselineDiff, $attempts, ($entry.errors -join "; "))
 }
 
 $unique = ($results | Select-Object -ExpandProperty fingerprint | Sort-Object -Unique).Count

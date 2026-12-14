@@ -100,7 +100,10 @@ if ((Invoke-Step "environment" {
 # ---------------------------------------------------------------------- build
 if ($runBuild) {
     $buildCode = Invoke-Step "build" {
-        cmake -S . -B build 2>&1 | Tee-Object -FilePath "$logDir\configure.log"
+        # The generator is detected, not hard-coded: VS 2022 and VS 2026 use
+        # different generator names. See scripts/configure.ps1.
+        & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root "scripts\configure.ps1") `
+            -BuildDir "build" 2>&1 | Tee-Object -FilePath "$logDir\configure.log"
         if ($LASTEXITCODE -ne 0) { throw "CMake configure failed" }
         cmake --build build --config Release --target NetSentryX nsx_tests nsx_verify nsx_fixtures nsx_bench --parallel 2>&1 |
             Tee-Object -FilePath "$logDir\build.log"
@@ -291,8 +294,11 @@ $resultsJson = $script:results | ConvertTo-Json -Depth 4
 [System.IO.File]::WriteAllText($resultsPath, $resultsJson, (New-Object System.Text.UTF8Encoding($false)))
 
 $reportCode = Invoke-Step "report" {
+    # -Zip is optional: a step-only run has no package to report on.
+    $reportArgs = @("-Version", $version)
+    if ($script:zip) { $reportArgs += @("-Zip", $script:zip) }
     & powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root "scripts\write_qa_report.ps1") `
-        -Version $version -Zip $script:zip 2>&1 | Tee-Object -FilePath "$logDir\report.log"
+        @reportArgs 2>&1 | Tee-Object -FilePath "$logDir\report.log"
     if ($LASTEXITCODE -ne 0) { throw "QA report generation failed" }
     # Add the report to the release package, then refresh the ZIP.
     if ($script:pkg -and (Test-Path $script:pkg) -and $script:zip) {

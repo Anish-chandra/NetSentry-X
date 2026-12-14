@@ -23,7 +23,9 @@ New-Item -ItemType Directory -Force -Path $logPath, (Split-Path -Parent $jsonPat
 $buildPath = Resolve-OutPath $BuildDir
 $env:MSYS2_ARG_CONV_EXCL = "*"
 
-& cmake -S . -B $buildPath -DNSX_ASAN=ON 2>&1 | Tee-Object -FilePath (Join-Path $logPath "asan-configure.log")
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root "scripts\configure.ps1") `
+    -BuildDir $buildPath -ExtraArgs "-DNSX_ASAN=ON" 2>&1 |
+    Tee-Object -FilePath (Join-Path $logPath "asan-configure.log")
 if ($LASTEXITCODE -ne 0) { throw "ASan configure failed" }
 
 & cmake --build $buildPath --config Debug --target nsx_tests --parallel 2>&1 |
@@ -31,8 +33,16 @@ if ($LASTEXITCODE -ne 0) { throw "ASan configure failed" }
 if ($LASTEXITCODE -ne 0) { throw "ASan build failed" }
 
 # The sanitizer DLL ships with the MSVC toolset. Add it to PATH for the run.
-$asanDll = Get-ChildItem "C:\Program Files\Microsoft Visual Studio\2022\*\VC\Tools\MSVC\*\bin\Hostx64\x64\clang_rt.asan_dynamic-x86_64.dll" `
-    -ErrorAction SilentlyContinue | Select-Object -First 1
+# The Visual Studio folder is "2022" on VS 2022 and "18" on VS 2026, so search
+# every version folder instead of one fixed path.
+# The layout is <root>\<version>\<edition>\VC\..., e.g. 2022\Community or 18\Enterprise.
+$asanDll = $null
+foreach ($vsRoot in @("$env:ProgramFiles\Microsoft Visual Studio", "${env:ProgramFiles(x86)}\Microsoft Visual Studio")) {
+    if (-not (Test-Path $vsRoot)) { continue }
+    $hit = Get-ChildItem (Join-Path $vsRoot "*\*\VC\Tools\MSVC\*\bin\Hostx64\x64\clang_rt.asan_dynamic-x86_64.dll") `
+        -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
+    if ($hit) { $asanDll = $hit; break }
+}
 if (-not $asanDll) {
     $report = [ordered]@{
         tool = "run_sanitizer"; status = "BLOCKED"; when = (Get-Date).ToString("o")
@@ -48,8 +58,13 @@ $env:PATH = $asanDll.DirectoryName + ";" + $env:PATH
 $exe = Join-Path $buildPath "Debug\nsx_tests.exe"
 $runLog = Join-Path $logPath "asan-run.log"
 $testJson = Join-Path $root "qa\sanitizer-tests.json"
+# Native programs write to stderr on purpose here. With ErrorActionPreference
+# "Stop" PowerShell turns that into a terminating error, so relax it for the run.
+$previousPreference = $ErrorActionPreference
+$ErrorActionPreference = "Continue"
 $out = & $exe --gtest_output="json:$testJson" 2>&1
 $code = $LASTEXITCODE
+$ErrorActionPreference = $previousPreference
 $out | Tee-Object -FilePath $runLog
 $text = ($out | Out-String)
 $reports = ([regex]::Matches($text, "ERROR: AddressSanitizer")).Count

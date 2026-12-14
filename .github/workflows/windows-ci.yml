@@ -3,6 +3,13 @@
 # The workflow builds the Release configuration and runs the automated test
 # suite. Npcap is optional: live capture tests stay conditional and are not
 # reported as passed when the driver is absent.
+#
+# The CMake generator is detected, not hard-coded. GitHub changed the
+# "windows-latest" label in June 2026 to an image with Visual Studio 2026 only
+# ("Visual Studio 18 2026"). A fixed "-G \"Visual Studio 17 2022\"" then fails at
+# configure time with "could not find any instance of Visual Studio". The
+# configure step now asks vswhere which Visual Studio is installed and picks the
+# matching generator, with "Ninja Multi-Config" as the fallback.
 name: Windows CI
 
 on:
@@ -12,27 +19,51 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: windows-latest
-    timeout-minutes: 45
+    # windows-2022 keeps Visual Studio 2022. It is the stable choice for now;
+    # windows-latest is also supported by the detected generator.
+    runs-on: windows-2022
+    timeout-minutes: 60
     steps:
       - name: Check out sources
         uses: actions/checkout@v4
 
       - name: Set up MSVC
+        id: msvc
+        continue-on-error: true
         uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
 
       - name: Show toolchain
+        shell: pwsh
         run: |
           cmake --version
-          cl 2>&1 | Select-Object -First 2
+          $vswhere = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio\Installer\vswhere.exe"
+          if (Test-Path $vswhere) {
+            Write-Host "--- Visual Studio instances ---"
+            & $vswhere -all -prerelease -products * -property installationVersion
+          } else {
+            Write-Host "vswhere.exe was not found."
+          }
+          Write-Host "--- MSVC developer environment ---"
+          if (Get-Command cl.exe -ErrorAction SilentlyContinue) {
+            (Get-Command cl.exe).Source
+          } else {
+            Write-Host "cl.exe is not on PATH. The Visual Studio generator does not need it."
+          }
+          Write-Host "--- CMake generators ---"
+          cmake --help | Select-String -Pattern "Visual Studio|Ninja"
 
       - name: Configure
-        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+        shell: pwsh
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\configure.ps1 -BuildDir build
 
       - name: Build Release
+        shell: pwsh
         run: cmake --build build --config Release --target NetSentryX nsx_tests nsx_verify nsx_fixtures nsx_bench --parallel
 
       - name: Generate deterministic fixtures
+        shell: pwsh
         run: build\bin\Release\nsx_fixtures.exe tests\fixtures
 
       - name: Unit and integration tests
@@ -78,6 +109,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Note live capture status
+        shell: pwsh
         run: |
           $npcap = Test-Path "$env:WINDIR\System32\Npcap\wpcap.dll"
           Write-Host "Npcap present: $npcap"

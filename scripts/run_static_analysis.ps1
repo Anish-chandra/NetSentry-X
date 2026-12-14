@@ -22,7 +22,8 @@ $buildPath = Resolve-OutPath $BuildDir
 $log = Join-Path $logPath "static-analysis.log"
 $env:MSYS2_ARG_CONV_EXCL = "*"
 
-& cmake -S . -B $buildPath -DNSX_ANALYZE=ON -DNSX_BUILD_TESTS=OFF 2>&1 |
+& powershell.exe -NoProfile -ExecutionPolicy Bypass -File (Join-Path $root "scripts\configure.ps1") `
+    -BuildDir $buildPath -ExtraArgs "-DNSX_ANALYZE=ON -DNSX_BUILD_TESTS=OFF" 2>&1 |
     Tee-Object -FilePath (Join-Path $logPath "analyze-configure.log")
 if ($LASTEXITCODE -ne 0) { throw "Static analysis configure failed" }
 

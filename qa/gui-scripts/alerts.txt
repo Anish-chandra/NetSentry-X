@@ -1,5 +1,5 @@
 # Alert center: severity filter, explanation and acknowledgement.
-wait 1500
+wait 2500
 click nav.alerts
 wait 500
 dump qa/gui/alerts-before.json

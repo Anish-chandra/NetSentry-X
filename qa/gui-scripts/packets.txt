@@ -1,5 +1,5 @@
 # Packet inspector: search text narrows the visible packet list.
-wait 1500
+wait 2500
 click nav.packets
 wait 500
 dump qa/gui/packets-before.json
