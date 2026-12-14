@@ -1,0 +1,85 @@
+# Windows CI for NetSentry X.
+#
+# The workflow builds the Release configuration and runs the automated test
+# suite. Npcap is optional: live capture tests stay conditional and are not
+# reported as passed when the driver is absent.
+name: Windows CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out sources
+        uses: actions/checkout@v4
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Show toolchain
+        run: |
+          cmake --version
+          cl 2>&1 | Select-Object -First 2
+
+      - name: Configure
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Build Release
+        run: cmake --build build --config Release --target NetSentryX nsx_tests nsx_verify nsx_fixtures nsx_bench --parallel
+
+      - name: Generate deterministic fixtures
+        run: build\bin\Release\nsx_fixtures.exe tests\fixtures
+
+      - name: Unit and integration tests
+        run: |
+          build\Release\nsx_tests.exe --gtest_output=json:qa\unit.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        shell: pwsh
+
+      - name: CTest
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Export verification
+        run: build\bin\Release\nsx_verify.exe samples\netsentry-demo.pcap qa\verify
+
+      - name: Performance benchmark
+        run: build\bin\Release\nsx_bench.exe --capture tests\fixtures\large.pcap --out qa\performance.json
+
+      - name: GUI automation and screenshots
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\run_gui_tests.ps1 -Exe build\bin\Release\NetSentryX.exe -Capture samples\netsentry-demo.pcap
+
+      - name: GUI interaction checks
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\run_gui_interactions.ps1 -Exe build\bin\Release\NetSentryX.exe -Capture samples\netsentry-demo.pcap
+
+      - name: AddressSanitizer
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\run_sanitizer.ps1
+
+      - name: Static analysis
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\run_static_analysis.ps1
+
+      - name: Release package
+        run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\run_full_qa.ps1 -ReleaseOnly
+
+      - name: Upload test logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: |
+            qa/**
+            dist/*.zip
+            build/Testing/**
+          if-no-files-found: warn
+
+      - name: Note live capture status
+        run: |
+          $npcap = Test-Path "$env:WINDIR\System32\Npcap\wpcap.dll"
+          Write-Host "Npcap present: $npcap"
+          if (-not $npcap) {
+            Write-Host "::notice::Npcap is not installed. Live capture was not tested in this job."
+          }

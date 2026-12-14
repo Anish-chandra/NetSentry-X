@@ -1,0 +1,19 @@
+# Alert center: severity filter, explanation and acknowledgement.
+wait 1500
+click nav.alerts
+wait 500
+dump qa/gui/alerts-before.json
+click alerts.severity
+wait 400
+click alerts.severity.3
+wait 400
+dump qa/gui/alerts-filtered.json
+click alerts.row.0
+wait 300
+click alerts.explain
+wait 400
+dump qa/gui/alerts-explained.json
+click alerts.ack
+wait 500
+shot qa/screenshots/interaction-alert-ack.bmp
+dump qa/gui/alerts-acked.json

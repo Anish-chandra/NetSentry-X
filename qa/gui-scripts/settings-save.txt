@@ -1,0 +1,11 @@
+# Settings: change a control, save, show the state before this run ends.
+wait 1500
+click nav.settings
+wait 500
+dump qa/gui/settings-before.json
+click settings.promiscuous
+wait 300
+click settings.save
+wait 800
+dump qa/gui/settings-saved.json
+shot qa/screenshots/interaction-settings-saved.bmp

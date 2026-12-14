@@ -1,0 +1,2017 @@
+{
+  "tests": 172,
+  "failures": 0,
+  "disabled": 0,
+  "errors": 0,
+  "timestamp": "2026-12-14T17:59:42Z",
+  "time": "10.999s",
+  "name": "AllTests",
+  "testsuites": [
+    {
+      "name": "Audit",
+      "tests": 6,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:42Z",
+      "time": "3.83s",
+      "testsuite": [
+        {
+          "name": "VendorTableEntriesAreWellFormed",
+          "file": "D:\\NetSentry X\\tests\\test_audit.cpp",
+          "line": 44,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:42Z",
+          "time": "0s",
+          "classname": "Audit"
+        },
+        {
+          "name": "AnomalyCursorKeepsEveryNewAnomaly",
+          "file": "D:\\NetSentry X\\tests\\test_audit.cpp",
+          "line": 56,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:42Z",
+          "time": "1.411s",
+          "classname": "Audit"
+        },
+        {
+          "name": "AiFailureIsReported",
+          "file": "D:\\NetSentry X\\tests\\test_audit.cpp",
+          "line": 82,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:43Z",
+          "time": "2.203s",
+          "classname": "Audit"
+        },
+        {
+          "name": "AlertStoreReadsAlertById",
+          "file": "D:\\NetSentry X\\tests\\test_audit.cpp",
+          "line": 128,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:45Z",
+          "time": "0s",
+          "classname": "Audit"
+        },
+        {
+          "name": "AlertStoreIsSafeForConcurrentWriters",
+          "file": "D:\\NetSentry X\\tests\\test_audit.cpp",
+          "line": 156,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:45Z",
+          "time": "0.173s",
+          "classname": "Audit"
+        },
+        {
+          "name": "ConfigSaveIsAtomicAndLeavesNoTempFile",
+          "file": "D:\\NetSentry X\\tests\\test_audit.cpp",
+          "line": 187,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.04s",
+          "classname": "Audit"
+        }
+      ]
+    },
+    {
+      "name": "BehaviorEngine",
+      "tests": 7,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:46Z",
+      "time": "0.161s",
+      "testsuite": [
+        {
+          "name": "BeaconingDetected",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 14,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.008s",
+          "classname": "BehaviorEngine"
+        },
+        {
+          "name": "IrregularTrafficIsNotBeaconing",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 32,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.006s",
+          "classname": "BehaviorEngine"
+        },
+        {
+          "name": "NewDestinationRecorded",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 45,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.105s",
+          "classname": "BehaviorEngine"
+        },
+        {
+          "name": "TakeNewAnomaliesDrains",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 60,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.007s",
+          "classname": "BehaviorEngine"
+        },
+        {
+          "name": "ConfigurableThresholdsAndWarmup",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 249,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.021s",
+          "classname": "BehaviorEngine"
+        },
+        {
+          "name": "CooldownSuppressesRepeatAlerts",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 288,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.009s",
+          "classname": "BehaviorEngine"
+        },
+        {
+          "name": "SessionHistoryIsKeptAcrossReset",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 309,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.001s",
+          "classname": "BehaviorEngine"
+        }
+      ]
+    },
+    {
+      "name": "DeviceTable",
+      "tests": 3,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:46Z",
+      "time": "0.003s",
+      "testsuite": [
+        {
+          "name": "LearnsDevicesAndMacChanges",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 74,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.001s",
+          "classname": "DeviceTable"
+        },
+        {
+          "name": "DhcpAckBindsClientAddress",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 97,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.001s",
+          "classname": "DeviceTable"
+        },
+        {
+          "name": "DhcpHostnameAndClear",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 121,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0s",
+          "classname": "DeviceTable"
+        }
+      ]
+    },
+    {
+      "name": "ConnectionTracker",
+      "tests": 6,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:46Z",
+      "time": "0.012s",
+      "testsuite": [
+        {
+          "name": "BidirectionalFlowAccounting",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 132,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.001s",
+          "classname": "ConnectionTracker"
+        },
+        {
+          "name": "ProtocolSpecificTimeouts",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 152,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.002s",
+          "classname": "ConnectionTracker"
+        },
+        {
+          "name": "SinglePacketFlowIsKeptAtSessionEnd",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 183,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0s",
+          "classname": "ConnectionTracker"
+        },
+        {
+          "name": "FinAndResetStates",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 197,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.003s",
+          "classname": "ConnectionTracker"
+        },
+        {
+          "name": "MidStreamFlowUsesWellKnownPort",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 222,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.001s",
+          "classname": "ConnectionTracker"
+        },
+        {
+          "name": "ReapRemovesIdleFlows",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 235,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.001s",
+          "classname": "ConnectionTracker"
+        }
+      ]
+    },
+    {
+      "name": "Fingerprint",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:46Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "OsGuess",
+          "file": "D:\\NetSentry X\\tests\\test_behavior.cpp",
+          "line": 324,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0s",
+          "classname": "Fingerprint"
+        }
+      ]
+    },
+    {
+      "name": "Database",
+      "tests": 7,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:46Z",
+      "time": "0.252s",
+      "testsuite": [
+        {
+          "name": "AlertPersistence",
+          "file": "D:\\NetSentry X\\tests\\test_db.cpp",
+          "line": 36,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.025s",
+          "classname": "Database"
+        },
+        {
+          "name": "DeviceUpsertKeepsOneRow",
+          "file": "D:\\NetSentry X\\tests\\test_db.cpp",
+          "line": 55,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.029s",
+          "classname": "Database"
+        },
+        {
+          "name": "SessionLifecycle",
+          "file": "D:\\NetSentry X\\tests\\test_db.cpp",
+          "line": 75,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.025s",
+          "classname": "Database"
+        },
+        {
+          "name": "FlowInsertAndPurge",
+          "file": "D:\\NetSentry X\\tests\\test_db.cpp",
+          "line": 90,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.041s",
+          "classname": "Database"
+        },
+        {
+          "name": "ReopenKeepsData",
+          "file": "D:\\NetSentry X\\tests\\test_db.cpp",
+          "line": 113,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.054s",
+          "classname": "Database"
+        },
+        {
+          "name": "OpenRejectsInvalidPath",
+          "file": "D:\\NetSentry X\\tests\\test_db.cpp",
+          "line": 127,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.005s",
+          "classname": "Database"
+        },
+        {
+          "name": "AsyncWriterPersists",
+          "file": "D:\\NetSentry X\\tests\\test_db.cpp",
+          "line": 137,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.07s",
+          "classname": "Database"
+        }
+      ]
+    },
+    {
+      "name": "FixtureSuite",
+      "tests": 5,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:46Z",
+      "time": "3.969s",
+      "testsuite": [
+        {
+          "name": "ManifestListsEveryFile",
+          "file": "D:\\NetSentry X\\tests\\test_fixtures.cpp",
+          "line": 74,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "0.026s",
+          "classname": "FixtureSuite"
+        },
+        {
+          "name": "EveryFixtureMatchesManifest",
+          "file": "D:\\NetSentry X\\tests\\test_fixtures.cpp",
+          "line": 86,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:46Z",
+          "time": "3.924s",
+          "classname": "FixtureSuite"
+        },
+        {
+          "name": "LinkTypeFixturesParseWithoutErrors",
+          "file": "D:\\NetSentry X\\tests\\test_fixtures.cpp",
+          "line": 129,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "FixtureSuite"
+        },
+        {
+          "name": "ProtocolFixturesExposeParsedFields",
+          "file": "D:\\NetSentry X\\tests\\test_fixtures.cpp",
+          "line": 143,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.003s",
+          "classname": "FixtureSuite"
+        },
+        {
+          "name": "AllPagesOfTheFixtureSetCoverTheMainProtocols",
+          "file": "D:\\NetSentry X\\tests\\test_fixtures.cpp",
+          "line": 199,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.012s",
+          "classname": "FixtureSuite"
+        }
+      ]
+    },
+    {
+      "name": "AnalysisHub",
+      "tests": 6,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0.217s",
+      "testsuite": [
+        {
+          "name": "ConsumeUpdatesAllStores",
+          "file": "D:\\NetSentry X\\tests\\test_integration.cpp",
+          "line": 26,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.018s",
+          "classname": "AnalysisHub"
+        },
+        {
+          "name": "PcapFileAnalysisAndExport",
+          "file": "D:\\NetSentry X\\tests\\test_integration.cpp",
+          "line": 70,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.048s",
+          "classname": "AnalysisHub"
+        },
+        {
+          "name": "ReportFilesAreWritten",
+          "file": "D:\\NetSentry X\\tests\\test_integration.cpp",
+          "line": 114,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.049s",
+          "classname": "AnalysisHub"
+        },
+        {
+          "name": "AlertAcknowledgedAndExplained",
+          "file": "D:\\NetSentry X\\tests\\test_integration.cpp",
+          "line": 139,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.013s",
+          "classname": "AnalysisHub"
+        },
+        {
+          "name": "DhcpAndDnsIdentifyDevices",
+          "file": "D:\\NetSentry X\\tests\\test_integration.cpp",
+          "line": 157,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.014s",
+          "classname": "AnalysisHub"
+        },
+        {
+          "name": "FinishedFlowsArePersistedIncludingSinglePacket",
+          "file": "D:\\NetSentry X\\tests\\test_integration.cpp",
+          "line": 185,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.072s",
+          "classname": "AnalysisHub"
+        }
+      ]
+    },
+    {
+      "name": "Config",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0.03s",
+      "testsuite": [
+        {
+          "name": "NewDetectionThresholdsPersist",
+          "file": "D:\\NetSentry X\\tests\\test_integration.cpp",
+          "line": 218,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.029s",
+          "classname": "Config"
+        }
+      ]
+    },
+    {
+      "name": "AiAssistant",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "LocalExplanationNeedsNoNetwork",
+          "file": "D:\\NetSentry X\\tests\\test_integration.cpp",
+          "line": 246,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "AiAssistant"
+        }
+      ]
+    },
+    {
+      "name": "PcapFile",
+      "tests": 8,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0.054s",
+      "testsuite": [
+        {
+          "name": "WriteAndReadRoundTrip",
+          "file": "D:\\NetSentry X\\tests\\test_pcap.cpp",
+          "line": 30,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.004s",
+          "classname": "PcapFile"
+        },
+        {
+          "name": "RejectsBadMagic",
+          "file": "D:\\NetSentry X\\tests\\test_pcap.cpp",
+          "line": 63,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.01s",
+          "classname": "PcapFile"
+        },
+        {
+          "name": "RejectsTooSmallFile",
+          "file": "D:\\NetSentry X\\tests\\test_pcap.cpp",
+          "line": 73,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.003s",
+          "classname": "PcapFile"
+        },
+        {
+          "name": "OversizedCaplenIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_pcap.cpp",
+          "line": 81,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.009s",
+          "classname": "PcapFile"
+        },
+        {
+          "name": "TruncatedRecordDataIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_pcap.cpp",
+          "line": 97,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.006s",
+          "classname": "PcapFile"
+        },
+        {
+          "name": "NanosecondMagicIsAccepted",
+          "file": "D:\\NetSentry X\\tests\\test_pcap.cpp",
+          "line": 113,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.008s",
+          "classname": "PcapFile"
+        },
+        {
+          "name": "PcapNgSectionHeaderIsValidated",
+          "file": "D:\\NetSentry X\\tests\\test_pcap.cpp",
+          "line": 124,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.004s",
+          "classname": "PcapFile"
+        },
+        {
+          "name": "TinyFileIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_pcap.cpp",
+          "line": 139,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.004s",
+          "classname": "PcapFile"
+        }
+      ]
+    },
+    {
+      "name": "Parsers",
+      "tests": 23,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0.105s",
+      "testsuite": [
+        {
+          "name": "TcpHeaderAndFlags",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 10,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "ChecksumOfBuiltHeaderIsValid",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 29,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "UdpDnsQuestion",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 34,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "DnsAnswerAddress",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 44,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "DnsCompressionLoopIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 54,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "HttpRequest",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 72,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "HttpBasicAuthIsFlagged",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 82,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "HttpFormPasswordIsFlagged",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 89,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "TlsClientHelloSniAndJa3",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 95,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "LegacyTlsVersionDetected",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 105,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "DhcpDiscoverHostname",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 111,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "ArpRequestAndGratuitous",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 120,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "VlanTaggedFrame",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 140,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "TruncatedEthernetIsSafe",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 156,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "EmptyPacketIsSafe",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 164,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "TruncatedIpv4HeaderIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 171,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "Ipv4TotalLengthBelowHeaderIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 179,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "TcpDataOffsetTooSmallIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 189,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "UdpLengthBeyondCaptureIsNoted",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 197,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "RandomNoiseNeverCrashes",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 206,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.083s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "Ipv6UdpDns",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 221,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "Ipv6TcpFlagsAndPorts",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 236,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        },
+        {
+          "name": "IcmpEchoFields",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 249,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Parsers"
+        }
+      ]
+    },
+    {
+      "name": "Md5",
+      "tests": 1,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0s",
+      "testsuite": [
+        {
+          "name": "KnownVectors",
+          "file": "D:\\NetSentry X\\tests\\test_proto.cpp",
+          "line": 258,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Md5"
+        }
+      ]
+    },
+    {
+      "name": "DnsRecords",
+      "tests": 7,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0.006s",
+      "testsuite": [
+        {
+          "name": "AaaaAnswerIsFormatted",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 97,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "DnsRecords"
+        },
+        {
+          "name": "AaaaAnswerWithoutZeroRun",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 106,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "DnsRecords"
+        },
+        {
+          "name": "CnameAnswerIsReported",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 113,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "DnsRecords"
+        },
+        {
+          "name": "TruncatedAnswerStopsWithoutCrash",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 121,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "DnsRecords"
+        },
+        {
+          "name": "AnswerLengthBeyondMessageIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 130,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "DnsRecords"
+        },
+        {
+          "name": "TcpDnsWithTwoByteLength",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 141,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "DnsRecords"
+        },
+        {
+          "name": "TcpDnsLengthBeyondPayloadIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 152,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "DnsRecords"
+        }
+      ]
+    },
+    {
+      "name": "AppProtocols",
+      "tests": 12,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0.018s",
+      "testsuite": [
+        {
+          "name": "SshBanner",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 161,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "AppProtocols"
+        },
+        {
+          "name": "SshOnNonStandardPortUsesContent",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 168,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "AppProtocols"
+        },
+        {
+          "name": "SshTruncatedAndInvalid",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 175,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "AppProtocols"
+        },
+        {
+          "name": "QuicLongHeader",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 184,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "AppProtocols"
+        },
+        {
+          "name": "QuicRejectsShortHeaderZeroVersionAndTruncation",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 192,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.003s",
+          "classname": "AppProtocols"
+        },
+        {
+          "name": "NtpMode",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 205,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "AppProtocols"
+        },
+        {
+          "name": "NtpRejectsReservedModeAndShortPacket",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 213,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.002s",
+          "classname": "AppProtocols"
+        },
+        {
+          "name": "SmbSignatures",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 225,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "AppProtocols"
+        },
+        {
+          "name": "FtpCommandsAndCleartextPassword",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 239,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "AppProtocols"
+        },
+        {
+          "name": "FtpRejectsUnrelatedAndTruncatedText",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 253,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "AppProtocols"
+        },
+        {
+          "name": "SmtpGreetingAndCommands",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 260,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "AppProtocols"
+        },
+        {
+          "name": "ApplicationParsersRejectEmptyPayload",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 275,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "AppProtocols"
+        }
+      ]
+    },
+    {
+      "name": "Fragments",
+      "tests": 6,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0.007s",
+      "testsuite": [
+        {
+          "name": "Ipv4FirstFragmentKeepsTransport",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 282,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Fragments"
+        },
+        {
+          "name": "Ipv4LaterFragmentHasNoTransport",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 293,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "Fragments"
+        },
+        {
+          "name": "Ipv4UnfragmentedPacketKeepsFlagFalse",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 304,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "Fragments"
+        },
+        {
+          "name": "Ipv6FragmentHeaderAndPayload",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 309,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "Fragments"
+        },
+        {
+          "name": "Ipv6LaterFragmentHasNoTransport",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 323,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Fragments"
+        },
+        {
+          "name": "Ipv6TruncatedFragmentHeaderIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 334,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Fragments"
+        }
+      ]
+    },
+    {
+      "name": "Ipv6Extensions",
+      "tests": 5,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0.003s",
+      "testsuite": [
+        {
+          "name": "HopByHopThenUdp",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 342,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.001s",
+          "classname": "Ipv6Extensions"
+        },
+        {
+          "name": "RoutingThenDestinationOptionsThenTcp",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 355,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Ipv6Extensions"
+        },
+        {
+          "name": "LengthBeyondPacketIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 369,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Ipv6Extensions"
+        },
+        {
+          "name": "TruncatedExtensionHeaderIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 377,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Ipv6Extensions"
+        },
+        {
+          "name": "GuardStopsEndlessChain",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 384,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "Ipv6Extensions"
+        }
+      ]
+    },
+    {
+      "name": "TcpOptions",
+      "tests": 3,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0.001s",
+      "testsuite": [
+        {
+          "name": "MssAndWindowScaleAfterOtherOptions",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 397,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "TcpOptions"
+        },
+        {
+          "name": "ZeroOptionLengthStopsScan",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 419,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "TcpOptions"
+        },
+        {
+          "name": "OptionBeyondHeaderIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 431,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "TcpOptions"
+        }
+      ]
+    },
+    {
+      "name": "LinkLayers",
+      "tests": 9,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0.004s",
+      "testsuite": [
+        {
+          "name": "LinuxSllIsParsed",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 443,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "LinkLayers"
+        },
+        {
+          "name": "NullLoopbackLittleEndianFamily",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 461,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "LinkLayers"
+        },
+        {
+          "name": "NullLoopbackBigEndianFamilyAlsoWorks",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 474,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "LinkLayers"
+        },
+        {
+          "name": "NullLoopbackUnknownFamilyIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 485,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "LinkLayers"
+        },
+        {
+          "name": "RawIpIsParsed",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 493,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "LinkLayers"
+        },
+        {
+          "name": "UnknownLinkTypeIsReported",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 503,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "LinkLayers"
+        },
+        {
+          "name": "TruncatedLinkHeadersAreRejected",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 509,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "LinkLayers"
+        },
+        {
+          "name": "UnsupportedEthertypeIsReported",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 514,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "LinkLayers"
+        },
+        {
+          "name": "DoubleVlanIsUnwrapped",
+          "file": "D:\\NetSentry X\\tests\\test_protocols.cpp",
+          "line": 523,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0s",
+          "classname": "LinkLayers"
+        }
+      ]
+    },
+    {
+      "name": "Security",
+      "tests": 8,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0.068s",
+      "testsuite": [
+        {
+          "name": "CorruptConfigFallsBackToDefaults",
+          "file": "D:\\NetSentry X\\tests\\test_quality.cpp",
+          "line": 72,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.015s",
+          "classname": "Security"
+        },
+        {
+          "name": "OutOfRangeConfigValuesAreClamped",
+          "file": "D:\\NetSentry X\\tests\\test_quality.cpp",
+          "line": 87,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.008s",
+          "classname": "Security"
+        },
+        {
+          "name": "MissingConfigIsNotAnError",
+          "file": "D:\\NetSentry X\\tests\\test_quality.cpp",
+          "line": 113,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.002s",
+          "classname": "Security"
+        },
+        {
+          "name": "ConfigSaveToUnwritablePathFailsSafely",
+          "file": "D:\\NetSentry X\\tests\\test_quality.cpp",
+          "line": 121,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.012s",
+          "classname": "Security"
+        },
+        {
+          "name": "ReportEscapesHtmlAndCsv",
+          "file": "D:\\NetSentry X\\tests\\test_quality.cpp",
+          "line": 129,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.005s",
+          "classname": "Security"
+        },
+        {
+          "name": "ReportWriterRejectsUnwritableFolder",
+          "file": "D:\\NetSentry X\\tests\\test_quality.cpp",
+          "line": 148,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.005s",
+          "classname": "Security"
+        },
+        {
+          "name": "ExportToUnwritablePathFailsWithoutLeftoverFile",
+          "file": "D:\\NetSentry X\\tests\\test_quality.cpp",
+          "line": 158,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.012s",
+          "classname": "Security"
+        },
+        {
+          "name": "DatabaseRejectsReadOnlyLocation",
+          "file": "D:\\NetSentry X\\tests\\test_quality.cpp",
+          "line": 169,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.004s",
+          "classname": "Security"
+        }
+      ]
+    },
+    {
+      "name": "Robustness",
+      "tests": 4,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:50Z",
+      "time": "0.945s",
+      "testsuite": [
+        {
+          "name": "RandomPcapRecordsDoNotCrash",
+          "file": "D:\\NetSentry X\\tests\\test_quality.cpp",
+          "line": 176,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.021s",
+          "classname": "Robustness"
+        },
+        {
+          "name": "PcapngBlockLengthOverflowIsRejected",
+          "file": "D:\\NetSentry X\\tests\\test_quality.cpp",
+          "line": 204,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.003s",
+          "classname": "Robustness"
+        },
+        {
+          "name": "RepeatedFileAnalysisDoesNotAccumulatePackets",
+          "file": "D:\\NetSentry X\\tests\\test_quality.cpp",
+          "line": 226,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:50Z",
+          "time": "0.066s",
+          "classname": "Robustness"
+        },
+        {
+          "name": "DatabaseWriterSaturationIsSafe",
+          "file": "D:\\NetSentry X\\tests\\test_quality.cpp",
+          "line": 252,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:51Z",
+          "time": "0.853s",
+          "classname": "Robustness"
+        }
+      ]
+    },
+    {
+      "name": "CaptureReliability",
+      "tests": 11,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:51Z",
+      "time": "0.303s",
+      "testsuite": [
+        {
+          "name": "UnsupportedLinkTypeIsReadButNotParsed",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 121,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:51Z",
+          "time": "0.01s",
+          "classname": "CaptureReliability"
+        },
+        {
+          "name": "OutOfRangeTimestampsAreKeptAndSafe",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 142,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:51Z",
+          "time": "0.006s",
+          "classname": "CaptureReliability"
+        },
+        {
+          "name": "TruncatedRecordHeaderIsReported",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 171,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:51Z",
+          "time": "0.007s",
+          "classname": "CaptureReliability"
+        },
+        {
+          "name": "EmptyCaptureHasNoPacketsAndCleanEof",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 186,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:51Z",
+          "time": "0.001s",
+          "classname": "CaptureReliability"
+        },
+        {
+          "name": "LargeCaptureIsReadCompletely",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 199,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:51Z",
+          "time": "0.005s",
+          "classname": "CaptureReliability"
+        },
+        {
+          "name": "PcapNgMultipleInterfacesSwitchLinkType",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 216,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:51Z",
+          "time": "0.008s",
+          "classname": "CaptureReliability"
+        },
+        {
+          "name": "InterruptedAnalysisStopsAndKeepsStateConsistent",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 263,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:51Z",
+          "time": "0.015s",
+          "classname": "CaptureReliability"
+        },
+        {
+          "name": "ExportRoundTripKeepsEveryPacketAndBytes",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 281,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:51Z",
+          "time": "0.05s",
+          "classname": "CaptureReliability"
+        },
+        {
+          "name": "ExportOverwritesExistingFileWithValidData",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 325,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.03s",
+          "classname": "CaptureReliability"
+        },
+        {
+          "name": "EvidenceBytesAreUnchangedByAnalysis",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 344,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.039s",
+          "classname": "CaptureReliability"
+        },
+        {
+          "name": "RepeatedAnalysisOfSameFileKeepsResultsStable",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 363,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.125s",
+          "classname": "CaptureReliability"
+        }
+      ]
+    },
+    {
+      "name": "ReportReliability",
+      "tests": 2,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:52Z",
+      "time": "0.103s",
+      "testsuite": [
+        {
+          "name": "SameTimestampReportsGetDistinctNames",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 384,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.053s",
+          "classname": "ReportReliability"
+        },
+        {
+          "name": "ExistingReportFilesAreNotTruncatedToZero",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 415,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.049s",
+          "classname": "ReportReliability"
+        }
+      ]
+    },
+    {
+      "name": "DatabaseReliability",
+      "tests": 5,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:52Z",
+      "time": "0.496s",
+      "testsuite": [
+        {
+          "name": "CorruptDatabaseIsRejectedNotCrashed",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 434,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.013s",
+          "classname": "DatabaseReliability"
+        },
+        {
+          "name": "DataSurvivesRestart",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 444,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.049s",
+          "classname": "DatabaseReliability"
+        },
+        {
+          "name": "ConcurrentWritersAndReadersKeepAllRows",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 469,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.083s",
+          "classname": "DatabaseReliability"
+        },
+        {
+          "name": "WriterStopDrainsOrDropsWithoutCorruption",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 500,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.281s",
+          "classname": "DatabaseReliability"
+        },
+        {
+          "name": "SchemaSurvivesRepeatedOpen",
+          "file": "D:\\NetSentry X\\tests\\test_reliability.cpp",
+          "line": 520,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.066s",
+          "classname": "DatabaseReliability"
+        }
+      ]
+    },
+    {
+      "name": "RuleEngine",
+      "tests": 21,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:52Z",
+      "time": "0.338s",
+      "testsuite": [
+        {
+          "name": "PortScanTriggersOnce",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 21,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.008s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "LowThresholdNotTriggeredByFewPorts",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 39,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.003s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "RepeatedPortIsNotAScan",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 52,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.011s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "ArpSpoofOnMacChange",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 65,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.001s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "SynFlood",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 78,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.106s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "CleartextCredentialRule",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 89,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.002s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "WeakTlsRule",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 97,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.001s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "BlocklistMatch",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 105,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.001s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "DnsTunnelHeuristic",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 118,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.003s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "DgaHeuristic",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 132,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "EntropyValues",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 139,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "MalformedPacketAlert",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 146,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "RiskyPortAlert",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 154,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.001s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "DisabledRulesStayQuiet",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 163,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.024s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "IcmpFloodThresholdAndQuietBaseline",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 189,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:52Z",
+          "time": "0.1s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "PortScanThresholdIsExactBoundary",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 211,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:53Z",
+          "time": "0.007s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "DgaDomainRaisesAlert",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 236,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:53Z",
+          "time": "0.001s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "BlocklistExactHostBoundary",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 244,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:53Z",
+          "time": "0.002s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "DhcpStarvationNeedsSixtyRequests",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 254,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:53Z",
+          "time": "0.046s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "ModernTlsIsNotWeak",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 276,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:53Z",
+          "time": "0.002s",
+          "classname": "RuleEngine"
+        },
+        {
+          "name": "ResetClearsState",
+          "file": "D:\\NetSentry X\\tests\\test_rules.cpp",
+          "line": 283,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:53Z",
+          "time": "0.008s",
+          "classname": "RuleEngine"
+        }
+      ]
+    },
+    {
+      "name": "BoundedQueue",
+      "tests": 4,
+      "failures": 0,
+      "disabled": 0,
+      "errors": 0,
+      "timestamp": "2026-12-14T17:59:53Z",
+      "time": "0.052s",
+      "testsuite": [
+        {
+          "name": "DropsOldestWhenFull",
+          "file": "D:\\NetSentry X\\tests\\test_threads.cpp",
+          "line": 11,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:53Z",
+          "time": "0s",
+          "classname": "BoundedQueue"
+        },
+        {
+          "name": "CloseWakesWaiters",
+          "file": "D:\\NetSentry X\\tests\\test_threads.cpp",
+          "line": 26,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:53Z",
+          "time": "0.021s",
+          "classname": "BoundedQueue"
+        },
+        {
+          "name": "ReopenClearsState",
+          "file": "D:\\NetSentry X\\tests\\test_threads.cpp",
+          "line": 41,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:53Z",
+          "time": "0s",
+          "classname": "BoundedQueue"
+        },
+        {
+          "name": "ConcurrentProducersAndConsumer",
+          "file": "D:\\NetSentry X\\tests\\test_threads.cpp",
+          "line": 54,
+          "status": "RUN",
+          "result": "COMPLETED",
+          "timestamp": "2026-12-14T17:59:53Z",
+          "time": "0.03s",
+          "classname": "BoundedQueue"
+        }
+      ]
+    }
+  ]
+}

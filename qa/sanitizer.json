@@ -1,0 +1,10 @@
+{
+    "tool":  "run_sanitizer",
+    "status":  "PASS",
+    "exitCode":  0,
+    "sanitizerReports":  0,
+    "passedTests":  172,
+    "failedTests":  0,
+    "sanitizerDll":  "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\clang_rt.asan_dynamic-x86_64.dll",
+    "when":  "2026-12-14T17:59:53.7395300+05:30"
+}

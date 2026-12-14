@@ -1,0 +1,6 @@
+# Second process: the saved setting must be loaded from disk.
+wait 1500
+click nav.settings
+wait 500
+dump qa/gui/settings-restarted.json
+shot qa/screenshots/interaction-settings-restarted.bmp

@@ -1,0 +1,179 @@
+{
+    "tool":  "run_gui_interactions",
+    "ok":  true,
+    "failedChecks":  0,
+    "when":  "2026-12-14T18:01:16.4276852+05:30",
+    "scenarios":  [
+                      {
+                          "name":  "alert filter, explain, acknowledge",
+                          "script":  "alerts",
+                          "exitCode":  0,
+                          "seconds":  7.6,
+                          "checks":  [
+                                         {
+                                             "check":  "process exits with code 0",
+                                             "ok":  true,
+                                             "detail":  "exit=0"
+                                         },
+                                         {
+                                             "check":  "script reported success",
+                                             "ok":  true,
+                                             "detail":  "ok=True"
+                                         },
+                                         {
+                                             "check":  "severity filter set to High and above",
+                                             "ok":  true,
+                                             "detail":  "filter=3"
+                                         },
+                                         {
+                                             "check":  "severity filter hides lower severities",
+                                             "ok":  true,
+                                             "detail":  "visible=6 of 11"
+                                         },
+                                         {
+                                             "check":  "alert row selection",
+                                             "ok":  true,
+                                             "detail":  "selectedId=11"
+                                         },
+                                         {
+                                             "check":  "local explanation produced",
+                                             "ok":  true,
+                                             "detail":  "chars=471"
+                                         },
+                                         {
+                                             "check":  "explanation uses local rules",
+                                             "ok":  true,
+                                             "detail":  "source=local rules (offline)"
+                                         },
+                                         {
+                                             "check":  "alert acknowledged by the button",
+                                             "ok":  true,
+                                             "detail":  "acked=1"
+                                         },
+                                         {
+                                             "check":  "before state has all severities",
+                                             "ok":  true,
+                                             "detail":  "visible=11 filter=0"
+                                         },
+                                         {
+                                             "check":  "filtered state is smaller than before",
+                                             "ok":  true,
+                                             "detail":  "6 \u003c 11"
+                                         },
+                                         {
+                                             "check":  "acknowledgement screenshot",
+                                             "ok":  true,
+                                             "detail":  "1482x903 mean=32 colours=94"
+                                         }
+                                     ],
+                          "ok":  true
+                      },
+                      {
+                          "name":  "packet search",
+                          "script":  "packets",
+                          "exitCode":  0,
+                          "seconds":  5.1,
+                          "checks":  [
+                                         {
+                                             "check":  "process exits with code 0",
+                                             "ok":  true,
+                                             "detail":  "exit=0"
+                                         },
+                                         {
+                                             "check":  "script reported success",
+                                             "ok":  true,
+                                             "detail":  "ok=True"
+                                         },
+                                         {
+                                             "check":  "search text entered",
+                                             "ok":  true,
+                                             "detail":  "filter=\u0027198.51.100\u0027"
+                                         },
+                                         {
+                                             "check":  "search narrowed the packet list",
+                                             "ok":  true,
+                                             "detail":  "visible=8 of 52"
+                                         },
+                                         {
+                                             "check":  "search screenshot",
+                                             "ok":  true,
+                                             "detail":  "1482x903 mean=30 colours=61"
+                                         }
+                                     ],
+                          "ok":  true
+                      },
+                      {
+                          "name":  "settings save",
+                          "script":  "settings-save",
+                          "exitCode":  0,
+                          "seconds":  5.2,
+                          "checks":  [
+                                         {
+                                             "check":  "process exits with code 0",
+                                             "ok":  true,
+                                             "detail":  "exit=0"
+                                         },
+                                         {
+                                             "check":  "script reported success",
+                                             "ok":  true,
+                                             "detail":  "ok=True"
+                                         },
+                                         {
+                                             "check":  "checkbox changed the live setting",
+                                             "ok":  true,
+                                             "detail":  "promiscuous=False"
+                                         },
+                                         {
+                                             "check":  "Save wrote config.json",
+                                             "ok":  true,
+                                             "detail":  "onDisk=False"
+                                         },
+                                         {
+                                             "check":  "config.json exists on disk",
+                                             "ok":  true,
+                                             "detail":  "D:\\NetSentry X\\qa\\gui-data\\config.json"
+                                         },
+                                         {
+                                             "check":  "settings screenshot",
+                                             "ok":  true,
+                                             "detail":  "1482x903 mean=29.8 colours=48"
+                                         }
+                                     ],
+                          "ok":  true
+                      },
+                      {
+                          "name":  "settings restart persistence",
+                          "script":  "settings-restart",
+                          "exitCode":  0,
+                          "seconds":  3.2,
+                          "checks":  [
+                                         {
+                                             "check":  "process exits with code 0",
+                                             "ok":  true,
+                                             "detail":  "exit=0"
+                                         },
+                                         {
+                                             "check":  "script reported success",
+                                             "ok":  true,
+                                             "detail":  "ok=True"
+                                         },
+                                         {
+                                             "check":  "setting persisted after restart",
+                                             "ok":  true,
+                                             "detail":  "promiscuous=False"
+                                         },
+                                         {
+                                             "check":  "disk value also false",
+                                             "ok":  true,
+                                             "detail":  "onDisk=False"
+                                         },
+                                         {
+                                             "check":  "restart screenshot",
+                                             "ok":  true,
+                                             "detail":  "1482x903 mean=29.2 colours=46"
+                                         }
+                                     ],
+                          "ok":  true
+                      }
+                  ]
+}

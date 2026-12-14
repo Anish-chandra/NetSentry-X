@@ -1,0 +1,301 @@
+{
+  "fixtures": [
+    {
+      "alertRules": [],
+      "alerts": 0,
+      "anomalies": [],
+      "bytes": 445,
+      "devices": 1,
+      "file": "tcp-handshake.pcap",
+      "flows": 1,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 6,
+      "purpose": "One bidirectional TCP flow with handshake, TLS hello and FIN close."
+    },
+    {
+      "alertRules": [],
+      "alerts": 0,
+      "anomalies": [],
+      "bytes": 166,
+      "devices": 1,
+      "file": "udp-dns.pcap",
+      "flows": 1,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 2,
+      "purpose": "DNS question and answer with hostname learning."
+    },
+    {
+      "alertRules": [],
+      "alerts": 0,
+      "anomalies": [],
+      "bytes": 606,
+      "devices": 2,
+      "file": "dhcp-ack.pcap",
+      "flows": 2,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 2,
+      "purpose": "DHCP DISCOVER and ACK; the client MAC and offered address bind."
+    },
+    {
+      "alertRules": [
+        "CLEARTEXT_CREDENTIALS"
+      ],
+      "alerts": 1,
+      "anomalies": [],
+      "bytes": 169,
+      "devices": 1,
+      "file": "http-credentials.pcap",
+      "flows": 1,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 1,
+      "purpose": "HTTP Basic authorization header; one CLEARTEXT_CREDENTIALS alert."
+    },
+    {
+      "alertRules": [
+        "WEAK_TLS"
+      ],
+      "alerts": 1,
+      "anomalies": [],
+      "bytes": 151,
+      "devices": 1,
+      "file": "tls-weak.pcap",
+      "flows": 1,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 1,
+      "purpose": "TLS 1.0 ClientHello; one WEAK_TLS alert."
+    },
+    {
+      "alertRules": [
+        "ARP_SPOOF",
+        "MAC_CHANGE"
+      ],
+      "alerts": 2,
+      "anomalies": [],
+      "bytes": 84,
+      "devices": 2,
+      "file": "arp-spoof.pcap",
+      "flows": 0,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 2,
+      "purpose": "Two ARP replies for the gateway from different MACs; ARP_SPOOF alert."
+    },
+    {
+      "alertRules": [
+        "PORT_SCAN",
+        "RISKY_PORT",
+        "RISKY_PORT"
+      ],
+      "alerts": 3,
+      "anomalies": [],
+      "bytes": 1350,
+      "devices": 1,
+      "file": "port-scan.pcap",
+      "flows": 25,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 25,
+      "purpose": "25 SYNs to 25 distinct ports; PORT_SCAN alert."
+    },
+    {
+      "alertRules": [
+        "BEACONING"
+      ],
+      "alerts": 1,
+      "anomalies": [
+        "beaconing"
+      ],
+      "bytes": 432,
+      "devices": 1,
+      "file": "beacon.pcap",
+      "flows": 8,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 8,
+      "purpose": "Eight connections at a fixed 60 second interval; beaconing anomaly."
+    },
+    {
+      "alertRules": [],
+      "alerts": 0,
+      "anomalies": [],
+      "bytes": 204,
+      "devices": 1,
+      "file": "ipv6-dns.pcap",
+      "flows": 1,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 2,
+      "purpose": "IPv6 UDP DNS question and answer."
+    },
+    {
+      "alertRules": [
+        "ICMP_FLOOD"
+      ],
+      "alerts": 1,
+      "anomalies": [],
+      "bytes": 9240,
+      "devices": 1,
+      "file": "icmp-flood.pcap",
+      "flows": 1,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 220,
+      "purpose": "220 ICMP echo requests; ICMP_FLOOD alert."
+    },
+    {
+      "alertRules": [
+        "MALFORMED_PACKET"
+      ],
+      "alerts": 1,
+      "anomalies": [],
+      "bytes": 73,
+      "devices": 1,
+      "file": "malformed-frame.pcap",
+      "flows": 1,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 1,
+      "packets": 2,
+      "purpose": "A three byte frame and one valid packet; the parser must not crash."
+    },
+    {
+      "alertRules": [],
+      "alerts": 0,
+      "anomalies": [],
+      "bytes": 0,
+      "devices": 0,
+      "file": "empty.pcap",
+      "flows": 0,
+      "format": "pcap",
+      "kind": "empty",
+      "malformed": 0,
+      "packets": 0,
+      "purpose": "A valid PCAP header with no packets."
+    },
+    {
+      "alertRules": [],
+      "anomalies": [],
+      "errorContains": "format",
+      "file": "invalid-magic.pcap",
+      "kind": "unreadable",
+      "purpose": "Random bytes; the reader must reject the file."
+    },
+    {
+      "alertRules": [],
+      "alerts": 0,
+      "anomalies": [],
+      "bytes": 293011,
+      "devices": 1,
+      "file": "large.pcap",
+      "flows": 1236,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 5000,
+      "purpose": "5000 mixed packets used for throughput and memory checks."
+    },
+    {
+      "alertRules": [
+        "RISKY_PORT"
+      ],
+      "alerts": 1,
+      "anomalies": [],
+      "bytes": 439,
+      "devices": 1,
+      "file": "app-protocols.pcap",
+      "flows": 6,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 6,
+      "purpose": "SSH, QUIC, NTP, SMB, FTP and SMTP, one packet each."
+    },
+    {
+      "alertRules": [],
+      "alerts": 0,
+      "anomalies": [],
+      "bytes": 195,
+      "devices": 1,
+      "file": "dns-records.pcap",
+      "flows": 2,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 2,
+      "purpose": "DNS AAAA question and answer plus a CNAME answer."
+    },
+    {
+      "alertRules": [],
+      "alerts": 0,
+      "anomalies": [],
+      "bytes": 272,
+      "devices": 1,
+      "file": "fragments.pcap",
+      "flows": 2,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 3,
+      "purpose": "IPv4 first and later fragments, then IPv6 fragmented UDP."
+    },
+    {
+      "alertRules": [],
+      "alerts": 0,
+      "anomalies": [],
+      "bytes": 62,
+      "devices": 0,
+      "file": "linktype-null.pcap",
+      "flows": 1,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 1,
+      "purpose": "NULL (loopback) link type carrying one DNS query."
+    },
+    {
+      "alertRules": [],
+      "alerts": 0,
+      "anomalies": [],
+      "bytes": 56,
+      "devices": 0,
+      "file": "linktype-sll.pcap",
+      "flows": 1,
+      "format": "pcap",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 1,
+      "purpose": "Linux SLL link type carrying one TCP SYN."
+    },
+    {
+      "alertRules": [],
+      "alerts": 0,
+      "anomalies": [],
+      "bytes": 178,
+      "devices": 1,
+      "file": "three-packets.pcapng",
+      "flows": 2,
+      "format": "pcapng",
+      "kind": "pcap",
+      "malformed": 0,
+      "packets": 3,
+      "purpose": "PCAPNG section, interface and three enhanced packet blocks."
+    }
+  ],
+  "generatedBy": "nsx_fixtures",
+  "note": "Deterministic synthetic fixtures. Counts are the pipeline results observed at generation time."
+}

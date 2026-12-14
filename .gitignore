@@ -1,0 +1,39 @@
+# Build output
+/build/
+/build-*/
+/out/
+CMakeCache.txt
+CMakeFiles/
+*.obj
+*.pdb
+*.ilk
+*.lib
+*.exe
+*.dll
+
+# Release archives and unpacked packages (keep the checksum files)
+/dist/*.zip
+/dist/NetSentryX-*/
+
+# QA artifacts
+/qa/results.json
+/qa/unit.json
+/qa/performance.json
+/qa/screenshots/
+/qa/verify/
+/qa/*.log
+
+# Local app data
+*.db
+*.db-wal
+*.db-shm
+*.log
+config.json
+config.json.tmp
+
+# Editor and OS files
+.vscode/
+.idea/
+*.user
+Thumbs.db
+desktop.ini

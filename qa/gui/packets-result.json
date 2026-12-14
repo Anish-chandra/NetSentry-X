@@ -1,0 +1,72 @@
+{
+  "ok": true,
+  "state": {
+    "alerts": {
+      "acknowledged": 0,
+      "explanationChars": 0,
+      "explanationSource": "",
+      "selectedId": 0,
+      "severityFilter": 0,
+      "total": 11,
+      "visible": 11
+    },
+    "config": {
+      "bpfFilter": "ip or ip6 or arp",
+      "path": "D:\\NetSentry X\\qa\\gui-data\\config.json",
+      "portScanThreshold": 20,
+      "promiscuous": true
+    },
+    "configOnDisk": {
+      "portScanThreshold": 20,
+      "promiscuous": true
+    },
+    "packets": {
+      "filterText": "198.51.100",
+      "total": 52,
+      "visible": 8
+    },
+    "page": "packets"
+  },
+  "steps": [
+    {
+      "ok": true,
+      "step": "wait 1500"
+    },
+    {
+      "ok": true,
+      "step": "click nav.packets"
+    },
+    {
+      "ok": true,
+      "step": "wait 500"
+    },
+    {
+      "ok": true,
+      "step": "dump qa/gui/packets-before.json"
+    },
+    {
+      "ok": true,
+      "step": "click packets.search"
+    },
+    {
+      "ok": true,
+      "step": "wait 300"
+    },
+    {
+      "ok": true,
+      "step": "type 198.51.100"
+    },
+    {
+      "ok": true,
+      "step": "wait 600"
+    },
+    {
+      "ok": true,
+      "step": "dump qa/gui/packets-search.json"
+    },
+    {
+      "ok": true,
+      "step": "shot qa/screenshots/interaction-packet-search.bmp"
+    }
+  ]
+}

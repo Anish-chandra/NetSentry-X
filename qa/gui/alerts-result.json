@@ -1,0 +1,100 @@
+{
+  "ok": true,
+  "state": {
+    "alerts": {
+      "acknowledged": 1,
+      "explanationChars": 471,
+      "explanationSource": "local rules (offline)",
+      "selectedId": 11,
+      "severityFilter": 3,
+      "total": 11,
+      "visible": 6
+    },
+    "config": {
+      "bpfFilter": "ip or ip6 or arp",
+      "path": "D:\\NetSentry X\\qa\\gui-data\\config.json",
+      "portScanThreshold": 20,
+      "promiscuous": true
+    },
+    "packets": {
+      "filterText": "",
+      "total": 52,
+      "visible": 52
+    },
+    "page": "alerts"
+  },
+  "steps": [
+    {
+      "ok": true,
+      "step": "wait 1500"
+    },
+    {
+      "ok": true,
+      "step": "click nav.alerts"
+    },
+    {
+      "ok": true,
+      "step": "wait 500"
+    },
+    {
+      "ok": true,
+      "step": "dump qa/gui/alerts-before.json"
+    },
+    {
+      "ok": true,
+      "step": "click alerts.severity"
+    },
+    {
+      "ok": true,
+      "step": "wait 400"
+    },
+    {
+      "ok": true,
+      "step": "click alerts.severity.3"
+    },
+    {
+      "ok": true,
+      "step": "wait 400"
+    },
+    {
+      "ok": true,
+      "step": "dump qa/gui/alerts-filtered.json"
+    },
+    {
+      "ok": true,
+      "step": "click alerts.row.0"
+    },
+    {
+      "ok": true,
+      "step": "wait 300"
+    },
+    {
+      "ok": true,
+      "step": "click alerts.explain"
+    },
+    {
+      "ok": true,
+      "step": "wait 400"
+    },
+    {
+      "ok": true,
+      "step": "dump qa/gui/alerts-explained.json"
+    },
+    {
+      "ok": true,
+      "step": "click alerts.ack"
+    },
+    {
+      "ok": true,
+      "step": "wait 500"
+    },
+    {
+      "ok": true,
+      "step": "shot qa/screenshots/interaction-alert-ack.bmp"
+    },
+    {
+      "ok": true,
+      "step": "dump qa/gui/alerts-acked.json"
+    }
+  ]
+}

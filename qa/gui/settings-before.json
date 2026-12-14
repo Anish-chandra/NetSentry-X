@@ -1,0 +1,27 @@
+{
+  "alerts": {
+    "acknowledged": 0,
+    "explanationChars": 0,
+    "explanationSource": "",
+    "selectedId": 0,
+    "severityFilter": 0,
+    "total": 11,
+    "visible": 11
+  },
+  "config": {
+    "bpfFilter": "ip or ip6 or arp",
+    "path": "D:\\NetSentry X\\qa\\gui-data\\config.json",
+    "portScanThreshold": 20,
+    "promiscuous": true
+  },
+  "configOnDisk": {
+    "portScanThreshold": 20,
+    "promiscuous": true
+  },
+  "packets": {
+    "filterText": "",
+    "total": 52,
+    "visible": 52
+  },
+  "page": "settings"
+}

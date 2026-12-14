@@ -1,0 +1,11 @@
+# Packet inspector: search text narrows the visible packet list.
+wait 1500
+click nav.packets
+wait 500
+dump qa/gui/packets-before.json
+click packets.search
+wait 300
+type 198.51.100
+wait 600
+dump qa/gui/packets-search.json
+shot qa/screenshots/interaction-packet-search.bmp

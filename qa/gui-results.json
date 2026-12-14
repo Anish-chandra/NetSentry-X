@@ -1,0 +1,226 @@
+{
+    "tool":  "run_gui_tests",
+    "pages":  12,
+    "passed":  12,
+    "failed":  0,
+    "uniqueFrames":  12,
+    "when":  "2026-12-14T18:00:54.2539194+05:30",
+    "results":  [
+                    {
+                        "page":  "dashboard",
+                        "ok":  true,
+                        "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
+                        "width":  1482,
+                        "height":  903,
+                        "mean":  31.7,
+                        "colours":  103,
+                        "baselineDiff":  0.02,
+                        "baseline":  "compared",
+                        "fingerprint":  "11111111111111111111111111111771111111111111111111111111111222222222211111111911111111122221111111111111111111111111111111111111111111111111",
+                        "exitCode":  0,
+                        "closed":  true,
+                        "seconds":  4.9,
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "page":  "capture",
+                        "ok":  true,
+                        "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
+                        "width":  1482,
+                        "height":  903,
+                        "mean":  33,
+                        "colours":  154,
+                        "baselineDiff":  0.64,
+                        "baseline":  "compared",
+                        "fingerprint":  "11111111111111111222222222211111111111111111111111111111111444444222111111111113333111111111111111111111111111111111111111111111111111111111",
+                        "exitCode":  0,
+                        "closed":  true,
+                        "seconds":  4.5,
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "page":  "packets",
+                        "ok":  true,
+                        "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
+                        "width":  1482,
+                        "height":  903,
+                        "mean":  32,
+                        "colours":  177,
+                        "baselineDiff":  0.76,
+                        "baseline":  "compared",
+                        "fingerprint":  "11111111111111111822222311111112222b22222111122222d22621111444444444411112222222222111111111111111111921111111111111111111111111111111111111",
+                        "exitCode":  0,
+                        "closed":  true,
+                        "seconds":  4.5,
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "page":  "devices",
+                        "ok":  true,
+                        "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
+                        "width":  1482,
+                        "height":  903,
+                        "mean":  28.5,
+                        "colours":  74,
+                        "baselineDiff":  0,
+                        "baseline":  "compared",
+                        "fingerprint":  "11111111111111111211111111111111111111111117711111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+                        "exitCode":  0,
+                        "closed":  true,
+                        "seconds":  4.6,
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "page":  "connections",
+                        "ok":  true,
+                        "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
+                        "width":  1482,
+                        "height":  903,
+                        "mean":  32.8,
+                        "colours":  185,
+                        "baselineDiff":  0,
+                        "baseline":  "compared",
+                        "fingerprint":  "11111111111111111111111111111111111111111111122222222221111222222222211112322222295111162222222221111262222227211112222221111111111111111111",
+                        "exitCode":  0,
+                        "closed":  true,
+                        "seconds":  4.5,
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "page":  "topology",
+                        "ok":  true,
+                        "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
+                        "width":  1482,
+                        "height":  903,
+                        "mean":  20.8,
+                        "colours":  80,
+                        "baselineDiff":  0,
+                        "baseline":  "compared",
+                        "fingerprint":  "11111111111111111111111111111111111111111111111111111111177111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+                        "exitCode":  0,
+                        "closed":  true,
+                        "seconds":  4.5,
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "page":  "alerts",
+                        "ok":  true,
+                        "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
+                        "width":  1482,
+                        "height":  903,
+                        "mean":  29.7,
+                        "colours":  108,
+                        "baselineDiff":  0,
+                        "baseline":  "compared",
+                        "fingerprint":  "111111111111111112381111111111122222c2222111122222b29221111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+                        "exitCode":  0,
+                        "closed":  true,
+                        "seconds":  4.5,
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "page":  "behaviour",
+                        "ok":  true,
+                        "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
+                        "width":  1482,
+                        "height":  903,
+                        "mean":  30.3,
+                        "colours":  115,
+                        "baselineDiff":  0,
+                        "baseline":  "compared",
+                        "fingerprint":  "11111111111111111211111111111111111111111111122222222221111111111111111111111111113111111111111111111111111111111111111111111111111111111111",
+                        "exitCode":  0,
+                        "closed":  true,
+                        "seconds":  4.6,
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "page":  "forensics",
+                        "ok":  true,
+                        "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
+                        "width":  1482,
+                        "height":  903,
+                        "mean":  31.1,
+                        "colours":  129,
+                        "baselineDiff":  0.05,
+                        "baseline":  "compared",
+                        "fingerprint":  "11111111111111111d3d611111111113222222222111111111111111111222222222211772222222222111111111111111111111111111111111111111111111111111111111",
+                        "exitCode":  0,
+                        "closed":  true,
+                        "seconds":  4.6,
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "page":  "analytics",
+                        "ok":  true,
+                        "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
+                        "width":  1482,
+                        "height":  903,
+                        "mean":  31.6,
+                        "colours":  89,
+                        "baselineDiff":  0,
+                        "baseline":  "compared",
+                        "fingerprint":  "11111111111111111cd1111111111111aa2222222111111111111111111131111111111111111111111111111111111111111111111111111111111111111111111111111111",
+                        "exitCode":  0,
+                        "closed":  true,
+                        "seconds":  4.6,
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "page":  "settings",
+                        "ok":  true,
+                        "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
+                        "width":  1482,
+                        "height":  903,
+                        "mean":  30,
+                        "colours":  81,
+                        "baselineDiff":  0,
+                        "baseline":  "compared",
+                        "fingerprint":  "11111111111111111d21111111111112222222111111111111111111111711111111111111111111111117711111111111111111111111111111111111111111111111111111",
+                        "exitCode":  0,
+                        "closed":  true,
+                        "seconds":  4.5,
+                        "errors":  [
+
+                                   ]
+                    },
+                    {
+                        "page":  "logs",
+                        "ok":  true,
+                        "title":  "NetSentry X - Network Security \u0026 Intelligence Platform",
+                        "width":  1482,
+                        "height":  903,
+                        "mean":  32.1,
+                        "colours":  179,
+                        "baselineDiff":  0.2,
+                        "baseline":  "compared",
+                        "fingerprint":  "1111111111111111122831111111111222d2222221111222d2222221111222222222211112222222222111122222222221111111111111111111111111111111111111111111",
+                        "exitCode":  0,
+                        "closed":  true,
+                        "seconds":  4.6,
+                        "errors":  [
+
+                                   ]
+                    }
+                ]
+}
