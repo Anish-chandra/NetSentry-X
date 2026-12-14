@@ -10,6 +10,11 @@
 # configure time with "could not find any instance of Visual Studio". The
 # configure step now asks vswhere which Visual Studio is installed and picks the
 # matching generator, with "Ninja Multi-Config" as the fallback.
+#
+# The GUI screenshot step compares against qa/baseline/*.png (1482x903). The app
+# pins that client size in --shot mode, and the GUI script records DPI, window
+# size and frame size in its log, so a runner difference stays visible. Visual
+# comparison stays on: it is never disabled to make CI green.
 name: Windows CI
 
 on:
@@ -81,8 +86,30 @@ jobs:
       - name: Performance benchmark
         run: build\bin\Release\nsx_bench.exe --capture tests\fixtures\large.pcap --out qa\performance.json
 
+      - name: Show display and fonts
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms
+          Write-Host "Screen: $([System.Windows.Forms.Screen]::PrimaryScreen.Bounds)"
+          Write-Host "Virtual screen: $([System.Windows.Forms.SystemInformation]::VirtualScreen)"
+          foreach ($f in @("segoeui.ttf", "seguisb.ttf", "consola.ttf")) {
+            $p = Join-Path $env:WINDIR "Fonts\$f"
+            Write-Host "$f present: $(Test-Path $p) ($p)"
+          }
+
       - name: GUI automation and screenshots
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\run_gui_tests.ps1 -Exe build\bin\Release\NetSentryX.exe -Capture samples\netsentry-demo.pcap
+
+      - name: Upload GUI screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gui-screenshots
+          path: |
+            qa/gui-results.json
+            qa/screenshots/*.png
+            qa/baseline/*.png
+          if-no-files-found: warn
 
       - name: GUI interaction checks
         run: powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\run_gui_interactions.ps1 -Exe build\bin\Release\NetSentryX.exe -Capture samples\netsentry-demo.pcap

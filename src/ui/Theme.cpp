@@ -1,5 +1,6 @@
 #include "ui/Theme.h"
 
+#include "core/Log.h"
 #include "core/Types.h"
 
 #include <algorithm>
@@ -56,11 +57,20 @@ void loadFonts(float uiScale) {
     auto& io = ImGui::GetIO();
     io.Fonts->Clear();
     const float base = 15.0f * uiScale;
+    // Log every fallback. A missing Segoe UI changes all text sizes and fails
+    // every screenshot baseline at once, so the log must name the cause.
     if (!loadFont(g_regular, "C:\\Windows\\Fonts\\segoeui.ttf", base)) {
+        NSX_WARN("GUI font missing (segoeui.ttf); using the ImGui default font");
         g_regular = io.Fonts->AddFontDefault();
     }
-    if (!loadFont(g_bold, "C:\\Windows\\Fonts\\seguisb.ttf", base + 0.5f)) g_bold = g_regular;
-    if (!loadFont(g_mono, "C:\\Windows\\Fonts\\consola.ttf", base - 1.5f)) g_mono = g_regular;
+    if (!loadFont(g_bold, "C:\\Windows\\Fonts\\seguisb.ttf", base + 0.5f)) {
+        NSX_WARN("GUI font missing (seguisb.ttf); bold text uses the regular font");
+        g_bold = g_regular;
+    }
+    if (!loadFont(g_mono, "C:\\Windows\\Fonts\\consola.ttf", base - 1.5f)) {
+        NSX_WARN("GUI font missing (consola.ttf); mono text uses the regular font");
+        g_mono = g_regular;
+    }
     if (!loadFont(g_display, "C:\\Windows\\Fonts\\seguisb.ttf", base + 13.0f)) g_display = g_bold;
     io.FontDefault = g_regular;
 }

@@ -3,6 +3,7 @@
 #include "core/Log.h"
 
 #include <d3dcompiler.h>
+#include <shellapi.h>
 #include <cstdint>
 #include <fstream>
 #include <imgui.h>
@@ -17,6 +18,26 @@ namespace {
 constexpr wchar_t kClassName[] = L"NetSentryXMainWindow";
 constexpr int kMinWidth = 1180;
 constexpr int kMinHeight = 720;
+
+// QA screenshot mode (--shot) must produce the same client area on every
+// machine, including CI runners with a smaller work area. The normal window
+// starts at 1500x950 and centre-clamps to the work area. Those two paths give
+// different client sizes on a 1024x768 runner, which breaks every baseline.
+// QA mode therefore requests one fixed client size and skips the clamp.
+constexpr int kQaClientWidth = 1482;
+constexpr int kQaClientHeight = 903;
+
+bool hasShotArgument() {
+    int argc = 0;
+    LPWSTR* argv = CommandLineToArgvW(GetCommandLineW(), &argc);
+    if (!argv) return false;
+    bool found = false;
+    for (int i = 1; i < argc; ++i) {
+        if (wcsncmp(argv[i], L"--shot=", 7) == 0) found = true;
+    }
+    LocalFree(argv);
+    return found;
+}
 
 LRESULT WINAPI windowProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam) {
     if (ImGui_ImplWin32_WndProcHandler(hWnd, msg, wParam, lParam)) return 1;
@@ -52,6 +73,12 @@ Window::~Window() { destroy(); }
 bool Window::create(const wchar_t* title, int width, int height, std::string& error) {
     ImGui_ImplWin32_EnableDpiAwareness();
 
+    const bool qaShot = hasShotArgument();
+    if (qaShot) {
+        width = kQaClientWidth;
+        height = kQaClientHeight;
+    }
+
     WNDCLASSEXW wc{};
     wc.cbSize = sizeof(wc);
     wc.style = CS_HREDRAW | CS_VREDRAW;
@@ -73,18 +100,28 @@ bool Window::create(const wchar_t* title, int width, int height, std::string& er
     }
     SetWindowLongPtrW(hwnd_, GWLP_USERDATA, reinterpret_cast<LONG_PTR>(this));
 
-    // Keep the whole window on the current monitor and centre it.
-    MONITORINFO monitor{};
-    monitor.cbSize = sizeof(monitor);
-    if (GetMonitorInfoW(MonitorFromWindow(hwnd_, MONITOR_DEFAULTTONEAREST), &monitor)) {
-        const RECT& work = monitor.rcWork;
-        int workW = work.right - work.left;
-        int workH = work.bottom - work.top;
-        int w = width > workW - 16 ? workW - 16 : width;
-        int h = height > workH - 16 ? workH - 16 : height;
-        int x = work.left + (workW - w) / 2;
-        int y = work.top + (workH - h) / 2;
-        SetWindowPos(hwnd_, nullptr, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
+    // In QA shot mode keep the exact requested size. The centre clamp below
+    // would shrink the window on a small runner work area.
+    if (qaShot) {
+        RECT fixed{100, 100, 100 + width, 100 + height};
+        AdjustWindowRectEx(&fixed, WS_OVERLAPPEDWINDOW, FALSE, 0);
+        SetWindowPos(hwnd_, nullptr, fixed.left, fixed.top, fixed.right - fixed.left, fixed.bottom - fixed.top,
+                     SWP_NOZORDER | SWP_NOACTIVATE);
+        NSX_INFO("QA screenshot mode: fixed window client size {}x{}", width, height);
+    } else {
+        // Keep the whole window on the current monitor and centre it.
+        MONITORINFO monitor{};
+        monitor.cbSize = sizeof(monitor);
+        if (GetMonitorInfoW(MonitorFromWindow(hwnd_, MONITOR_DEFAULTTONEAREST), &monitor)) {
+            const RECT& work = monitor.rcWork;
+            int workW = work.right - work.left;
+            int workH = work.bottom - work.top;
+            int w = width > workW - 16 ? workW - 16 : width;
+            int h = height > workH - 16 ? workH - 16 : height;
+            int x = work.left + (workW - w) / 2;
+            int y = work.top + (workH - h) / 2;
+            SetWindowPos(hwnd_, nullptr, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE);
+        }
     }
 
     if (!createDevice()) {

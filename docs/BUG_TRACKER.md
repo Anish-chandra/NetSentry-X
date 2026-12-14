@@ -1,11 +1,22 @@
-# Bug tracker - NetSentry X 1.4.0
+# Bug tracker - NetSentry X 1.5.0
 
-Every entry was found in the v1.4.0 audit, fixed in the code, and covered by a
-regression test. The test names are GoogleTest filters in `nsx_tests`.
+Fixed defects have a regression test, a scripted run or a log line as evidence.
+The test names are GoogleTest filters in `nsx_tests`.
 
 ## Open defects
 
-None.
+| ID | Area | Defect | Status | Evidence needed |
+| --- | --- | --- | --- | --- |
+| HOSTED-GUI-1 | GitHub Actions GUI step | All 12 screenshot comparisons failed in hosted run 49355856974 while build and unit tests passed | OPEN - not verified on the runner | The run log plus the `gui-screenshots` artifact. The local causes below are fixed; the hosted result still needs the owner's eyes. |
+
+## Fixed after 1.5.0 (hosted GUI failure work)
+
+| ID | Area | Defect | Root cause | Fix | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| GUI-1 | `platform/Window.cpp` | In `--shot` mode the window start size was the full window size, then clamped to the monitor work area. A 1024x768-class runner work area shrinks the client area, so the frame no longer matches the 1482x903 baselines | `CreateWindowExW(..., 1500, 950)` then `SetWindowPos` clamp to `workW-16 x workH-16` | `--shot` mode detects the argument, requests a fixed client area of 1482x903 with `AdjustWindowRectEx` and skips the clamp. Normal mode is unchanged | Log line `QA screenshot mode: fixed window client size 1482x903`; local GUI run 12/12 twice |
+| GUI-2 | `scripts/run_gui_tests.ps1` | The data folder kept the user's last theme. A light theme inverts every pixel (mean about 250, diff about 217) and fails all pages | `qa/data/config.json` persisted `darkTheme:false` | The test writes `{"ui":{"darkTheme":true,"uiScale":1.0}}` into its own temp data folder. Product default is unchanged | Local GUI runs green after the pin; red before it |
+| GUI-3 | `src/ui/Theme.cpp` | A missing `segoeui.ttf` silently changed every glyph size | Fallback to the ImGui default font with no record | Each fallback now logs a warning naming the missing font | `qa/data/logs/netsentry.log` |
+| GUI-4 | `scripts/run_gui_tests.ps1` | A fast retry reused the same BMP path while the previous process held it, so the app exited in about a second with no screenshot | One fixed output path per page | Attempt 2 writes `nsx-<page>-attempt2.bmp`; the result records DPI, window size, baseline size and the attempt | Two clean local runs, `attempts=1` on all pages |
 
 ## Fixed in 1.4.0
 
@@ -28,4 +39,4 @@ None.
 | Code coverage | BLOCKED | OpenCppCoverage not installed |
 | Remote AI success path | NOT TESTED | Needs an API key and network access |
 | Native dialogs | NOT TESTED | Automation cannot drive Win32 common dialogs |
-| CI workflow | BLOCKED | The folder is not a Git repository |
+| Hosted GitHub Actions | BLOCKED | Private repository: the API returns 404 without a token, and `gh` is not installed. Only the owner can read the run page |
