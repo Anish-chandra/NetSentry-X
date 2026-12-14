@@ -1083,7 +1083,9 @@ void Application::renderDashboard() {
         ImGui::TableSetupColumn("alerts", ImGuiTableColumnFlags_WidthStretch, 1.0f);
         ImGui::TableNextRow();
         ImGui::TableNextColumn();
-        theme::panelBegin("##traffic", ImVec2(0, 276 * s));
+        // Tall enough for the chart and four protocol bars: each bar is 18 px
+        // plus the item spacing, so 276 px clipped the last one.
+        theme::panelBegin("##traffic", ImVec2(0, 300 * s));
         ImGui::PushFont(theme::bold());
         ImGui::TextUnformatted("Traffic and protocol share");
         ImGui::PopFont();
@@ -1116,8 +1118,9 @@ void Application::renderDashboard() {
                           formatCount(p.packets).c_str(), frac * 100.0f);
             ImGui::PushStyleColor(ImGuiCol_PlotHistogram,
                                   ImGui::ColorConvertU32ToFloat4(theme::Palette::Accent));
+            ImGui::PushStyleColor(ImGuiCol_FrameBg, ImGui::ColorConvertU32ToFloat4(theme::Palette::PanelAlt));
             ImGui::ProgressBar(frac, ImVec2(-FLT_MIN, 18 * s), overlay);
-            ImGui::PopStyleColor();
+            ImGui::PopStyleColor(2);
         }
         if (protocolCache_.empty()) theme::mutedText("Waiting for traffic...");
         theme::panelEnd();
@@ -1202,10 +1205,13 @@ void Application::renderCapturePage() {
     auto& api = PcapApi::instance();
     auto& cfg = config_.settings().capture;
 
+    const float uiScale = config_.settings().ui.uiScale;
     if (!api.available()) {
-        ImGui::PushStyleColor(ImGuiCol_ChildBg, hexColor(theme::Palette::WarnSoft));
-        ImGui::BeginChild("##npcap", ImVec2(0, 92), ImGuiChildFlags_Borders);
-        ImGui::PushStyleColor(ImGuiCol_Text, hexColor(theme::Palette::Warn));
+        theme::panelBegin("##npcap", ImVec2(0, 96 * uiScale), true, theme::Palette::WarnSoft,
+                          ImGuiWindowFlags_NoScrollbar);
+        theme::pillIcon(theme::Glyph::Alert, "LIVE CAPTURE UNAVAILABLE", theme::Palette::WarnSoft,
+                        theme::Palette::Warn);
+        ImGui::PushStyleColor(ImGuiCol_Text, ImGui::ColorConvertU32ToFloat4(theme::Palette::Warn));
         ImGui::TextWrapped("Live capture needs Npcap. %s", api.error().c_str());
         ImGui::PopStyleColor();
         if (theme::toolbarButton("Open npcap.com download page"))
@@ -1215,9 +1221,8 @@ void Application::renderCapturePage() {
             refreshInterfaces();
             notify("Npcap and interfaces re-checked.");
         }
-        ImGui::EndChild();
-        ImGui::PopStyleColor();
-        ImGui::Spacing();
+        theme::panelEnd();
+        ImGui::Dummy(ImVec2(0, 8 * uiScale));
     }
 
     if (ImGui::BeginTable("##cap", 2, ImGuiTableFlags_SizingStretchProp)) {
@@ -1225,9 +1230,9 @@ void Application::renderCapturePage() {
         ImGui::TableSetupColumn("Capture settings", ImGuiTableColumnFlags_WidthStretch, 1.0f);
         ImGui::TableNextRow();
         ImGui::TableNextColumn();
+        theme::panelBegin("##ifaces", ImVec2(0, 452 * uiScale));
         theme::sectionTitle("Network interfaces");
         if (!interfaceWarning_.empty()) theme::mutedTextWrapped("%s", interfaceWarning_.c_str());
-        ImGui::BeginChild("##ifaces", ImVec2(0, 340), ImGuiChildFlags_Borders);
         if (ImGui::BeginTable("##iftab", 3,
                               ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_ScrollY)) {
             ImGui::TableSetupColumn("Adapter", ImGuiTableColumnFlags_WidthStretch);
@@ -1269,9 +1274,10 @@ void Application::renderCapturePage() {
             }
             ImGui::EndTable();
         }
-        ImGui::EndChild();
+        theme::panelEnd();
 
         ImGui::TableNextColumn();
+        theme::panelBegin("##capsettings", ImVec2(0, 452 * uiScale));
         theme::sectionTitle("Capture settings");
         ImGui::SetNextItemWidth(-FLT_MIN);
         ImGui::InputTextWithHint("##bpf", "BPF filter (e.g. tcp port 443)", bpfFilter_, sizeof(bpfFilter_));
@@ -1302,6 +1308,7 @@ void Application::renderCapturePage() {
             ImGui::SameLine();
             if (ImGui::SmallButton("Open folder")) dialogs::openInExplorer(config_.settings().dataDir + "\\captures");
         }
+        theme::panelEnd();
         ImGui::EndTable();
     }
 }
@@ -1309,6 +1316,8 @@ void Application::renderCapturePage() {
 // ---------------------------------------------------------------- packets
 void Application::renderPacketsPage() {
     if (!hub_) return;
+    const float uiScale = config_.settings().ui.uiScale;
+    theme::panelBegin("##pktfilter", ImVec2(0, 76 * uiScale), true, 0, ImGuiWindowFlags_NoScrollbar);
     ImGui::SetNextItemWidth(220 * config_.settings().ui.uiScale);
     if (ImGui::InputTextWithHint("##search", "Search host, SNI, DNS, URI", filterText_, sizeof(filterText_))) {
         lastRefresh_ = TimePoint{};
@@ -1329,9 +1338,11 @@ void Application::renderPacketsPage() {
     if (ImGui::Checkbox("Malformed", &filterMalformed_)) lastRefresh_ = TimePoint{};
     ImGui::SameLine();
     if (theme::toolbarButton("Export visible")) exportPackets();
+    theme::panelEnd();
+    ImGui::Dummy(ImVec2(0, 8 * uiScale));
 
-    float tableHeight = std::max(180.0f, ImGui::GetContentRegionAvail().y * 0.55f);
-    ImGui::BeginChild("##packets", ImVec2(0, tableHeight), ImGuiChildFlags_Borders);
+    float tableHeight = std::max(180.0f, ImGui::GetContentRegionAvail().y * 0.52f);
+    theme::panelBegin("##packets", ImVec2(0, tableHeight));
     if (ImGui::BeginTable("##ptable", 9,
                           ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_ScrollY |
                               ImGuiTableFlags_Resizable | ImGuiTableFlags_SizingStretchProp)) {
@@ -1395,7 +1406,7 @@ void Application::renderPacketsPage() {
         ImGui::EndTable();
     }
     if (packetCache_.empty()) theme::mutedText("No packet matches the current filter.");
-    ImGui::EndChild();
+    theme::panelEnd();
 
     const ParsedPacket* selected = nullptr;
     for (const auto& p : packetCache_) {
@@ -1411,7 +1422,7 @@ void Application::renderPacketsPage() {
     ImGui::Spacing();
     if (ImGui::BeginTabBar("##pktdetail")) {
         if (ImGui::BeginTabItem("Details")) {
-            ImGui::BeginChild("##pktprops", ImVec2(0, 190), ImGuiChildFlags_Borders);
+            theme::panelBegin("##pktprops", ImVec2(0, 196 * uiScale));
             auto row = [](const char* k, const std::string& v) {
                 ImGui::TableNextRow();
                 ImGui::TableNextColumn();
@@ -1462,13 +1473,13 @@ void Application::renderPacketsPage() {
                 if (selected->app.has_credentials) row("Credential finding", selected->app.cred_note);
                 ImGui::EndTable();
             }
-            ImGui::EndChild();
+            theme::panelEnd();
             ImGui::EndTabItem();
         }
         if (ImGui::BeginTabItem("Bytes")) {
-            ImGui::BeginChild("##hex", ImVec2(0, 190), ImGuiChildFlags_Borders);
+            theme::panelBegin("##hex", ImVec2(0, 196 * uiScale));
             drawHexDump(selected->raw, 1024);
-            ImGui::EndChild();
+            theme::panelEnd();
             ImGui::EndTabItem();
         }
         ImGui::EndTabBar();
@@ -1510,10 +1521,30 @@ void Application::drawHexDump(const std::shared_ptr<const RawPacket>& raw, size_
 
 // ---------------------------------------------------------------- devices
 void Application::renderDevicesPage() {
-    ImGui::Text("%zu devices learned", deviceCache_.size());
-    ImGui::SameLine();
+    const float s = config_.settings().ui.uiScale;
+    theme::panelBegin("##devkpi", ImVec2(0, 92 * s), true, 0, ImGuiWindowFlags_NoScrollbar);
+    if (ImGui::BeginTable("##devkpitab", 3, ImGuiTableFlags_SizingStretchSame)) {
+        ImGui::TableNextRow();
+        ImGui::TableNextColumn();
+        card("DEVICES LEARNED", std::to_string(deviceCache_.size()), "from observed traffic",
+             theme::Palette::Accent, theme::Glyph::Devices);
+        ImGui::TableNextColumn();
+        card("TRACKED FLOWS", std::to_string(flowCache_.size()), "bidirectional 5-tuples",
+             theme::Palette::Accent, theme::Glyph::Link);
+        ImGui::TableNextColumn();
+        size_t named = 0;
+        for (const auto& d : deviceCache_)
+            if (!d.hostname.empty()) ++named;
+        card("NAMED HOSTS", std::to_string(named), "hostname learned from DNS or DHCP", theme::Palette::Good,
+             theme::Glyph::Check);
+        ImGui::EndTable();
+    }
+    theme::panelEnd();
+    ImGui::Dummy(ImVec2(0, 8 * s));
+
+    theme::panelBegin("##devices", ImVec2(0, 304 * s));
+    theme::sectionTitle("Devices");
     theme::mutedText("MAC, IP, hostname and OS values come from observed traffic.");
-    ImGui::BeginChild("##devices", ImVec2(0, 300), ImGuiChildFlags_Borders);
     if (ImGui::BeginTable("##dtable", 8,
                           ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable |
                               ImGuiTableFlags_SizingStretchProp)) {
@@ -1554,13 +1585,13 @@ void Application::renderDevicesPage() {
         ImGui::EndTable();
     }
     if (deviceCache_.empty()) theme::mutedText("No devices yet.");
-    ImGui::EndChild();
+    theme::panelEnd();
 
     if (selectedDevice_ >= 0 && selectedDevice_ < static_cast<int>(deviceCache_.size())) {
         const auto& d = deviceCache_[static_cast<size_t>(selectedDevice_)];
-        ImGui::Spacing();
+        ImGui::Dummy(ImVec2(0, 8 * s));
+        theme::panelBegin("##devdetail", ImVec2(0, 176 * s));
         theme::sectionTitle("Device details");
-        ImGui::BeginChild("##devdetail", ImVec2(0, 150), ImGuiChildFlags_Borders);
         ImGui::Text("MAC: %s", d.mac.str().c_str());
         if (d.mac.is_local_administered()) theme::mutedText("Private (randomised) hardware address");
         std::string ips;
@@ -1575,15 +1606,30 @@ void Application::renderDevicesPage() {
                     formatTimeLocal(d.lastSeen).c_str());
         ImGui::Text("Packets: %llu   Bytes: %s", static_cast<unsigned long long>(d.packets),
                     formatBytes(d.bytes).c_str());
-        ImGui::EndChild();
+        theme::panelEnd();
     }
 }
 
 void Application::renderConnectionsPage() {
-    ImGui::Text("%zu tracked flows", flowCache_.size());
+    const float s = config_.settings().ui.uiScale;
+    uint64_t totalBytes = 0;
+    size_t active = 0;
+    for (const auto& f : flowCache_) {
+        totalBytes += f.bytesTotal();
+        if (f.stateLabel() != "closed") ++active;
+    }
+    theme::panelBegin("##connsum", ImVec2(0, 74 * s), true, 0, ImGuiWindowFlags_NoScrollbar);
+    theme::pillIcon(theme::Glyph::Link, "BIDIRECTIONAL 5-TUPLE", theme::Palette::AccentSoft,
+                    theme::Palette::OnAccentSoft);
     ImGui::SameLine();
-    theme::mutedText("Bidirectional 5-tuple view with application protocol.");
-    ImGui::BeginChild("##flows", ImVec2(0, 0), ImGuiChildFlags_Borders);
+    ImGui::Text("%zu flows", flowCache_.size());
+    ImGui::SameLine();
+    theme::mutedText("%zu active, %s transferred", active, formatBytes(totalBytes).c_str());
+    theme::panelEnd();
+
+    ImGui::Dummy(ImVec2(0, 8 * s));
+    theme::panelBegin("##flows", ImVec2(0, 0));
+    theme::sectionTitle("Connections");
     if (ImGui::BeginTable("##ftable", 9,
                           ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable |
                               ImGuiTableFlags_SizingStretchProp)) {
@@ -1623,7 +1669,7 @@ void Application::renderConnectionsPage() {
         ImGui::EndTable();
     }
     if (flowCache_.empty()) theme::mutedText("No connections yet.");
-    ImGui::EndChild();
+    theme::panelEnd();
 }
 
 // --------------------------------------------------------------- topology
@@ -1673,8 +1719,14 @@ void Application::renderTopologyPage() {
 
     ImGui::SetCursorScreenPos(ImVec2(origin.x + 16, origin.y + 14));
     ImGui::BeginGroup();
-    ImGui::TextColored(hexColor(theme::Palette::Text), "Observed topology");
+    theme::pillIcon(theme::Glyph::Topology, "OBSERVED TOPOLOGY", theme::Palette::AccentSoft,
+                    theme::Palette::OnAccentSoft);
+    ImGui::SameLine();
     theme::mutedText("%zu devices, %zu flows", deviceCache_.size(), flowCache_.size());
+    ImGui::SameLine();
+    theme::pill("busy", theme::Palette::WarnSoft, theme::Palette::Warn);
+    ImGui::SameLine();
+    theme::pill("idle", theme::Palette::AccentSoft, theme::Palette::OnAccentSoft);
     ImGui::EndGroup();
 
     ImGui::SetCursorScreenPos(ImVec2(origin.x + 16, end.y - 52));
@@ -1703,6 +1755,16 @@ void Application::renderAlertsPage() {
     qaMark("alerts.severity");
     static const int sevMap[] = {0, 1, 2, 3, 4};
     int minSeverity = sevMap[alertSeverityFilter_];
+    // Open the newest alert that passes the filter, so the detail panel is never
+    // empty when the page opens.
+    if (selectedAlertId_ == 0) {
+        for (const auto& a : alertCache_) {
+            if (static_cast<int>(a.severity) >= minSeverity) {
+                selectedAlertId_ = a.id;
+                break;
+            }
+        }
+    }
     ImGui::SameLine();
     if (theme::toolbarButton("Clear alerts")) {
         hub_->clearAlerts();
@@ -1713,18 +1775,21 @@ void Application::renderAlertsPage() {
     ImGui::SameLine();
     theme::mutedText("%zu alerts in memory", alertCache_.size());
 
-    ImGui::BeginChild("##alerts", ImVec2(0, 280), ImGuiChildFlags_Borders);
+    theme::panelBegin("##alerts", ImVec2(0, 288 * config_.settings().ui.uiScale));
+    theme::sectionTitle("Detection feed");
     if (ImGui::BeginTable("##atable", 7,
                           ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Resizable |
                               ImGuiTableFlags_SizingStretchProp)) {
         ImGui::TableSetupScrollFreeze(0, 1);
-        ImGui::TableSetupColumn("ID", ImGuiTableColumnFlags_WidthFixed, 52.0f);
-        ImGui::TableSetupColumn("Time", ImGuiTableColumnFlags_WidthFixed, 130.0f);
-        ImGui::TableSetupColumn("Severity", ImGuiTableColumnFlags_WidthFixed, 84.0f);
-        ImGui::TableSetupColumn("Rule", ImGuiTableColumnFlags_WidthFixed, 170.0f);
-        ImGui::TableSetupColumn("Title", ImGuiTableColumnFlags_WidthStretch);
-        ImGui::TableSetupColumn("Source", ImGuiTableColumnFlags_WidthFixed, 140.0f);
-        ImGui::TableSetupColumn("Destination", ImGuiTableColumnFlags_WidthFixed, 160.0f);
+        // Fixed widths stay below the panel width so no column is clipped at
+        // the right edge. Title and Destination share the rest.
+        ImGui::TableSetupColumn("ID", ImGuiTableColumnFlags_WidthFixed, 44.0f);
+        ImGui::TableSetupColumn("Time", ImGuiTableColumnFlags_WidthFixed, 92.0f);
+        ImGui::TableSetupColumn("Severity", ImGuiTableColumnFlags_WidthFixed, 78.0f);
+        ImGui::TableSetupColumn("Rule", ImGuiTableColumnFlags_WidthFixed, 150.0f);
+        ImGui::TableSetupColumn("Title", ImGuiTableColumnFlags_WidthStretch, 1.6f);
+        ImGui::TableSetupColumn("Source", ImGuiTableColumnFlags_WidthFixed, 110.0f);
+        ImGui::TableSetupColumn("Destination", ImGuiTableColumnFlags_WidthStretch, 1.0f);
         ImGui::TableHeadersRow();
         int visibleRow = 0;
         for (const auto& a : alertCache_) {
@@ -1767,7 +1832,7 @@ void Application::renderAlertsPage() {
         ImGui::EndTable();
     }
     if (alertCache_.empty()) theme::mutedText("No alerts. The detection engine is watching.");
-    ImGui::EndChild();
+    theme::panelEnd();
 
     const Alert* selected = nullptr;
     for (const auto& a : alertCache_) {
@@ -1778,8 +1843,8 @@ void Application::renderAlertsPage() {
     }
     if (!selected) return;
 
-    ImGui::Spacing();
-    ImGui::BeginChild("##alertdetail", ImVec2(0, 0), ImGuiChildFlags_Borders);
+    ImGui::Dummy(ImVec2(0, 8 * config_.settings().ui.uiScale));
+    theme::panelBegin("##alertdetail", ImVec2(0, 0));
     ImGui::PushFont(theme::bold());
     ImGui::TextUnformatted(selected->title.c_str());
     ImGui::PopFont();
@@ -1814,7 +1879,7 @@ void Application::renderAlertsPage() {
         theme::mutedText("Explanation source: %s", explanationSource_.c_str());
         ImGui::TextWrapped("%s", explanation_.c_str());
     }
-    ImGui::EndChild();
+    theme::panelEnd();
 }
 
 // --------------------------------------------------------------- behaviour
@@ -1837,7 +1902,7 @@ void Application::renderBehaviorPage() {
                          formatRate(current.meanBytesPerSec).c_str());
     }
     theme::sectionTitle("Per-host baselines");
-    ImGui::BeginChild("##behaviour", ImVec2(0, 240), ImGuiChildFlags_Borders);
+    theme::panelBegin("##behaviour", ImVec2(0, 248 * config_.settings().ui.uiScale));
     if (ImGui::BeginTable("##btable", 8,
                           ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingStretchProp)) {
         ImGui::TableSetupScrollFreeze(0, 1);
@@ -1879,11 +1944,11 @@ void Application::renderBehaviorPage() {
         ImGui::EndTable();
     }
     if (hostCache_.empty()) theme::mutedText("Baselines build as traffic is observed.");
-    ImGui::EndChild();
+    theme::panelEnd();
 
-    ImGui::Spacing();
+    ImGui::Dummy(ImVec2(0, 8 * config_.settings().ui.uiScale));
+    theme::panelBegin("##anomalies", ImVec2(0, 0));
     theme::sectionTitle("Behaviour anomalies");
-    ImGui::BeginChild("##anomalies", ImVec2(0, 0), ImGuiChildFlags_Borders);
     if (ImGui::BeginTable("##anom", 5,
                           ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingStretchProp)) {
         ImGui::TableSetupScrollFreeze(0, 1);
@@ -1912,7 +1977,7 @@ void Application::renderBehaviorPage() {
         ImGui::EndTable();
     }
     if (anomalyCache_.empty()) theme::mutedText("No behaviour anomalies detected.");
-    ImGui::EndChild();
+    theme::panelEnd();
     if (!explanation_.empty()) {
         ImGui::Spacing();
         ImGui::Separator();
@@ -1944,8 +2009,8 @@ void Application::renderForensicsPage() {
         theme::mutedText("%llu packets, %s processed", static_cast<unsigned long long>(st.packets),
                          formatBytes(st.bytes).c_str());
     } else if (st.done) {
-        ImGui::PushStyleColor(ImGuiCol_ChildBg, hexColor(theme::Palette::PanelAlt));
-        ImGui::BeginChild("##pcapdone", ImVec2(0, 150), ImGuiChildFlags_Borders);
+        theme::panelBegin("##pcapdone", ImVec2(0, 156), true, theme::Palette::PanelAlt);
+        theme::pillIcon(theme::Glyph::Folder, "CAPTURE LOADED", theme::Palette::GoodSoft, theme::Palette::Good);
         ImGui::Text("File: %s", st.path.c_str());
         ImGui::Text("Packets: %s   Traffic: %s", formatCount(st.packets).c_str(), formatBytes(st.bytes).c_str());
         if (st.firstPacket.time_since_epoch().count() > 0)
@@ -1954,15 +2019,14 @@ void Application::renderForensicsPage() {
         ImGui::Text("Alerts raised: %zu", hub_->alertCount());
         if (st.cancelled) theme::mutedText("Analysis was cancelled by the user.");
         if (!st.error.empty()) ImGui::TextColored(hexColor(theme::Palette::Warn), "%s", st.error.c_str());
-        ImGui::EndChild();
-        ImGui::PopStyleColor();
+        theme::panelEnd();
     } else {
         theme::mutedText("Open a .pcap or .pcapng file to analyse it offline. All parsing happens locally.");
     }
 
     ImGui::Spacing();
+    theme::panelBegin("##sessions", ImVec2(0, 0));
     theme::sectionTitle("Stored sessions");
-    ImGui::BeginChild("##sessions", ImVec2(0, 0), ImGuiChildFlags_Borders);
     if (ImGui::BeginTable("##stab", 6,
                           ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingStretchProp)) {
         ImGui::TableSetupScrollFreeze(0, 1);
@@ -1994,49 +2058,75 @@ void Application::renderForensicsPage() {
         ImGui::EndTable();
     }
     if (sessionCache_.empty()) theme::mutedText(db_.isOpen() ? "No sessions stored yet." : "Database is not open.");
-    ImGui::EndChild();
+    theme::panelEnd();
 }
 
 // --------------------------------------------------------------- analytics
 void Application::renderAnalyticsPage() {
     if (!hub_) return;
-    if (theme::toolbarButton("Export HTML/JSON/CSV report", true)) exportReport();
-    ImGui::SameLine();
-    ImGui::Text("Session: %s in %s", formatCount(status_.packets).c_str(), formatBytes(status_.bytes).c_str());
-    ImGui::Spacing();
+    const float s = config_.settings().ui.uiScale;
 
-    if (ImGui::BeginTable("##analytics", 2, ImGuiTableFlags_SizingStretchProp)) {
-        ImGui::TableSetupColumn("Talkers", ImGuiTableColumnFlags_WidthStretch);
+    theme::panelBegin("##anabar", ImVec2(0, 74 * s), true, 0, ImGuiWindowFlags_NoScrollbar);
+    theme::pillIcon(theme::Glyph::Chart, "SESSION TOTALS", theme::Palette::AccentSoft,
+                    theme::Palette::OnAccentSoft);
+    ImGui::SameLine();
+    ImGui::Text("%s in %s", formatCount(status_.packets).c_str(), formatBytes(status_.bytes).c_str());
+    ImGui::SameLine();
+    theme::mutedText("%zu protocols, %zu talkers", protocolCache_.size(), topSourceCache_.size());
+    ImGui::SameLine();
+    if (theme::toolbarButton("Export HTML/JSON/CSV report", true)) exportReport();
+    theme::panelEnd();
+    ImGui::Dummy(ImVec2(0, 8 * s));
+
+    if (ImGui::BeginTable("##analytics", 3, ImGuiTableFlags_SizingStretchProp)) {
+        ImGui::TableSetupColumn("Sources", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("Destinations", ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableSetupColumn("Protocols", ImGuiTableColumnFlags_WidthStretch);
         ImGui::TableNextRow();
         ImGui::TableNextColumn();
+        theme::panelBegin("##topsrc", ImVec2(0, 300 * s));
         theme::sectionTitle("Top sources");
         for (const auto& [name, count] : topSourceCache_)
-            ImGui::Text("%-24s %s", name.c_str(), formatCount(count).c_str());
+            ImGui::Text("%-22s %s", name.c_str(), formatCount(count).c_str());
         if (topSourceCache_.empty()) theme::mutedText("No traffic yet.");
-        ImGui::Spacing();
-        theme::sectionTitle("Top destinations");
-        for (const auto& [name, count] : topDestCache_)
-            ImGui::Text("%-24s %s", name.c_str(), formatCount(count).c_str());
-        if (topDestCache_.empty()) theme::mutedText("No traffic yet.");
+        theme::panelEnd();
 
         ImGui::TableNextColumn();
+        theme::panelBegin("##topdst", ImVec2(0, 300 * s));
+        theme::sectionTitle("Top destinations");
+        for (const auto& [name, count] : topDestCache_)
+            ImGui::Text("%-22s %s", name.c_str(), formatCount(count).c_str());
+        if (topDestCache_.empty()) theme::mutedText("No traffic yet.");
+        theme::panelEnd();
+
+        ImGui::TableNextColumn();
+        theme::panelBegin("##proto", ImVec2(0, 300 * s));
         theme::sectionTitle("Application protocols");
         uint64_t total = 0;
         for (const auto& p : protocolCache_) total += p.packets;
+        ImGui::PushStyleColor(ImGuiCol_PlotHistogram,
+                              ImGui::ColorConvertU32ToFloat4(theme::Palette::Accent));
+        ImGui::PushStyleColor(ImGuiCol_FrameBg, ImGui::ColorConvertU32ToFloat4(theme::Palette::PanelAlt));
         for (const auto& p : protocolCache_) {
             float frac = total ? static_cast<float>(p.packets) / static_cast<float>(total) : 0.0f;
             ImGui::ProgressBar(frac, ImVec2(-FLT_MIN, 18), p.name.c_str());
         }
+        ImGui::PopStyleColor(2);
         if (protocolCache_.empty()) theme::mutedText("No application protocols identified yet.");
-        ImGui::Spacing();
-        theme::sectionTitle("Database");
-        ImGui::Text("Alerts stored: %llu", static_cast<unsigned long long>(db_.countAlerts()));
-        ImGui::Text("Devices stored: %llu", static_cast<unsigned long long>(db_.countDevices()));
-        theme::mutedText("%s", db_.path().c_str());
-        if (theme::toolbarButton("Open data folder")) dialogs::openInExplorer(config_.settings().dataDir);
+        theme::panelEnd();
         ImGui::EndTable();
     }
+
+    ImGui::Dummy(ImVec2(0, 8 * s));
+    theme::panelBegin("##dbinfo", ImVec2(0, 104 * s), true, 0, ImGuiWindowFlags_NoScrollbar);
+    ImGui::PushFont(theme::bold());
+    ImGui::TextUnformatted("Stored data");
+    ImGui::PopFont();
+    ImGui::Text("Alerts stored: %llu     Devices stored: %llu", static_cast<unsigned long long>(db_.countAlerts()),
+                static_cast<unsigned long long>(db_.countDevices()));
+    theme::mutedText("%s", db_.path().c_str());
+    if (theme::toolbarButton("Open data folder")) dialogs::openInExplorer(config_.settings().dataDir);
+    theme::panelEnd();
 }
 
 // ---------------------------------------------------------------- settings
@@ -2050,6 +2140,8 @@ void Application::renderSettingsPage() {
         settingsBuffersLoaded_ = true;
     }
 
+    const float settingsHeight = std::max(300.0f, ImGui::GetContentRegionAvail().y - 76.0f);
+    theme::panelBegin("##settingspanel", ImVec2(0, settingsHeight));
     if (ImGui::BeginTabBar("##settings")) {
         if (ImGui::BeginTabItem("Capture")) {
             ImGui::SliderInt("Snaplen (bytes)", &s.capture.snaplen, 64, 262144);
@@ -2176,17 +2268,22 @@ void Application::renderSettingsPage() {
         }
         ImGui::EndTabBar();
     }
-    ImGui::Spacing();
-    ImGui::Separator();
+    theme::panelEnd();
+
+    ImGui::Dummy(ImVec2(0, 8));
+    theme::panelBegin("##settingssave", ImVec2(0, 56), true, 0, ImGuiWindowFlags_NoScrollbar);
     if (theme::toolbarButton("Save settings", true)) saveSettings();
     qaMark("settings.save");
     ImGui::SameLine();
     theme::mutedText("Settings are written to %s", config_.path().string().c_str());
+    theme::panelEnd();
 }
 
 // -------------------------------------------------------------------- logs
 void Application::renderLogsPage() {
     static char logFilter[96] = {};
+    const float s = config_.settings().ui.uiScale;
+    theme::panelBegin("##logbar", ImVec2(0, 72 * s), true, 0, ImGuiWindowFlags_NoScrollbar);
     ImGui::SetNextItemWidth(260);
     ImGui::InputTextWithHint("##logfilter", "Filter events", logFilter, sizeof(logFilter));
     ImGui::SameLine();
@@ -2197,8 +2294,11 @@ void Application::renderLogsPage() {
     ImGui::SameLine();
     if (theme::toolbarButton("Open log folder"))
         dialogs::openInExplorer((std::filesystem::path(config_.settings().dataDir) / "logs").string());
+    theme::panelEnd();
 
-    ImGui::BeginChild("##logs", ImVec2(0, 0), ImGuiChildFlags_Borders);
+    ImGui::Dummy(ImVec2(0, 8 * s));
+    theme::panelBegin("##logs", ImVec2(0, 0));
+    theme::sectionTitle("Application log");
     if (ImGui::BeginTable("##logtable", 3,
                           ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingStretchProp)) {
         ImGui::TableSetupScrollFreeze(0, 1);
@@ -2235,7 +2335,7 @@ void Application::renderLogsPage() {
         }
         ImGui::EndTable();
     }
-    ImGui::EndChild();
+    theme::panelEnd();
 }
 
 }  // namespace nsx::ui

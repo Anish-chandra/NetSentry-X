@@ -2,13 +2,13 @@
     "tool":  "run_gui_interactions",
     "ok":  true,
     "failedChecks":  0,
-    "when":  "2026-12-14T19:54:12.8698641+05:30",
+    "when":  "2026-12-14T23:29:25.5363568+05:30",
     "scenarios":  [
                       {
                           "name":  "alert filter, explain, acknowledge",
                           "script":  "alerts",
                           "exitCode":  0,
-                          "seconds":  8,
+                          "seconds":  8.7,
                           "checks":  [
                                          {
                                              "check":  "process exits with code 0",
@@ -63,7 +63,7 @@
                                          {
                                              "check":  "acknowledgement screenshot",
                                              "ok":  true,
-                                             "detail":  "1482x903 mean=32 colours=94"
+                                             "detail":  "1482x903 mean=31.6 colours=99"
                                          }
                                      ],
                           "ok":  true
@@ -72,7 +72,7 @@
                           "name":  "packet search",
                           "script":  "packets",
                           "exitCode":  0,
-                          "seconds":  5.2,
+                          "seconds":  6,
                           "checks":  [
                                          {
                                              "check":  "process exits with code 0",
@@ -97,7 +97,7 @@
                                          {
                                              "check":  "search screenshot",
                                              "ok":  true,
-                                             "detail":  "1482x903 mean=30 colours=61"
+                                             "detail":  "1482x903 mean=30.3 colours=82"
                                          }
                                      ],
                           "ok":  true
@@ -106,7 +106,7 @@
                           "name":  "settings save",
                           "script":  "settings-save",
                           "exitCode":  0,
-                          "seconds":  5.5,
+                          "seconds":  5.3,
                           "checks":  [
                                          {
                                              "check":  "process exits with code 0",
@@ -131,12 +131,12 @@
                                          {
                                              "check":  "config.json exists on disk",
                                              "ok":  true,
-                                             "detail":  "D:\\NetSentry X\\qa\\ci-data\\config.json"
+                                             "detail":  "D:\\NetSentry X\\qa\\gui-data\\config.json"
                                          },
                                          {
                                              "check":  "settings screenshot",
                                              "ok":  true,
-                                             "detail":  "1482x903 mean=29.7 colours=47"
+                                             "detail":  "1482x903 mean=29.5 colours=50"
                                          }
                                      ],
                           "ok":  true
@@ -145,7 +145,7 @@
                           "name":  "settings restart persistence",
                           "script":  "settings-restart",
                           "exitCode":  0,
-                          "seconds":  3.6,
+                          "seconds":  3.2,
                           "checks":  [
                                          {
                                              "check":  "process exits with code 0",
@@ -170,7 +170,7 @@
                                          {
                                              "check":  "restart screenshot",
                                              "ok":  true,
-                                             "detail":  "1482x903 mean=29.1 colours=45"
+                                             "detail":  "1482x903 mean=29.6 colours=47"
                                          }
                                      ],
                           "ok":  true

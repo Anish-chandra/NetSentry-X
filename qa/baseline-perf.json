@@ -1,0 +1,37 @@
+[
+    {
+        "name":  "environment",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  0.08,
+        "message":  ""
+    },
+    {
+        "name":  "build",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  8.17,
+        "message":  ""
+    },
+    {
+        "name":  "fixtures",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  0.66,
+        "message":  ""
+    },
+    {
+        "name":  "performance",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  0.57,
+        "message":  ""
+    },
+    {
+        "name":  "report",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  1.97,
+        "message":  ""
+    }
+]

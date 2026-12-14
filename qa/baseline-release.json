@@ -1,0 +1,37 @@
+[
+    {
+        "name":  "environment",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  0.08,
+        "message":  ""
+    },
+    {
+        "name":  "fixtures",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  0.63,
+        "message":  ""
+    },
+    {
+        "name":  "release_package",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  3.87,
+        "message":  ""
+    },
+    {
+        "name":  "clean_folder_test",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  13.2,
+        "message":  ""
+    },
+    {
+        "name":  "report",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  3.95,
+        "message":  ""
+    }
+]

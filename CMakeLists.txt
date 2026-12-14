@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(NetSentryX VERSION 1.4.0 LANGUAGES C CXX)
+project(NetSentryX VERSION 1.5.0 LANGUAGES C CXX)
 
 if(NOT EXISTS "${CMAKE_SOURCE_DIR}/third_party/imgui/imgui.h")
     message(FATAL_ERROR "Third-party dependencies are missing. Run: python scripts/fetch_deps.py")

@@ -2,5 +2,5 @@
     "tool":  "run_coverage",
     "status":  "BLOCKED",
     "reason":  "OpenCppCoverage is not installed. Install it with: choco install opencppcoverage",
-    "when":  "2026-12-14T17:59:38.7804273+05:30"
+    "when":  "2026-12-14T23:29:42.4589353+05:30"
 }

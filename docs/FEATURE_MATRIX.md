@@ -1,11 +1,14 @@
 # Feature coverage matrix
 
-NetSentry X 1.4.0. This matrix is based on the code, the automated tests, the
+NetSentry X 1.5.0. This matrix is based on the code, the automated tests, the
 fixture set and the GUI page and interaction runs recorded in `qa/QA_REPORT.md`.
 
 Verification layers used below: 172 GoogleTest cases, 20 replayed fixtures, 12 page
-screenshots, 4 scripted interaction scenarios, AddressSanitizer and MSVC `/analyze`.
-Code coverage is BLOCKED: no coverage tool is installed.
+screenshots in two themes, 4 scripted interaction scenarios, AddressSanitizer and
+MSVC `/analyze`. Code coverage is BLOCKED: no coverage tool is installed.
+
+The 1.5.0 interface work is described in `docs/RELEASE_NOTES_v1.5.0.md` and
+`docs/FINAL_REPORT_v1.5.0.md`.
 
 The v1.4.0 source audit is in `docs/ARCHITECTURE_AUDIT.md`; the fixed defects are in
 `docs/BUG_TRACKER.md`.
@@ -21,6 +24,10 @@ Status values:
 
 | Area | Implemented | Automated check | Visual check | Main limit |
 | --- | --- | --- | --- | --- |
+| Design system (shell, panels, pills, glyphs) | Yes | Yes | Yes, 2 themes | Glyphs are drawn shapes, not an icon font |
+| Light theme | Yes | Yes | Yes | The app starts in the dark theme |
+| Dark theme | Yes | Yes | Yes | - |
+| Theme persistence | Yes | Yes | Yes | - |
 | Dashboard | Yes | Yes | Yes | No time-range selector |
 | Live capture | Yes | No | Missing-driver state only | Npcap not installed |
 | DPI and parsers | Yes | Yes | Via pages | App protocols, fragments and link types are tested |

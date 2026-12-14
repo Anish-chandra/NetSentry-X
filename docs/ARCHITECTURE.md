@@ -42,6 +42,34 @@ The user interface reads only thread-safe snapshots. Network work runs on its ow
 | `src/platform` | Win32 window, DirectX 11 device, ImGui backends |
 | `src/ui` | Theme, dialogs, all 12 pages |
 
+## User interface layer
+
+`src/ui` is split into three parts.
+
+| File | Role |
+| --- | --- |
+| `Theme.h` / `Theme.cpp` | The design system: palette, fonts, panels, pills, chips, glyphs, navigation button |
+| `App.cpp` | The application shell and the 12 pages |
+| `Dialogs.cpp` | Native file and folder dialogs, URL open |
+
+`Application::frame()` builds the shell. It draws a full-window root, a 236 px
+navigation rail with a hairline border, and the content region. `renderHeader()`
+draws the page title, the page subtitle, the capture state, the capture controls
+and the theme toggle. `renderPage()` puts the current page inside one scrolling
+child with 20 px and 16 px padding, so every page shares the same margins.
+
+`Theme::apply(dark, uiScale)` fills the palette and the ImGui style. The palette
+members are ordinary variables, not compile-time constants, so one call site draws
+both themes. Changing the theme or the UI scale in Settings applies immediately
+and is written to `config.json`.
+
+Icons are drawn with ImGui draw-list calls in `theme::glyph()`. There is no icon
+font and no extra asset, so the executable stays self-contained.
+
+Panels use explicit pixel heights that scale with the UI scale setting.
+`panelBegin` with a height of 0 fills the remaining space of its parent, which is
+used only where a page has one full-height panel.
+
 ## Threads
 
 1. **Capture thread** reads packets from Npcap and pushes them into a bounded queue.

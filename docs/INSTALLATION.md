@@ -16,7 +16,7 @@ Windows 10 or 11 x64 is required.
 
 ### Tools
 
-- Visual Studio 2022 with the "Desktop development with C++" workload (MSVC v143, Windows 10/11 SDK).
+- Visual Studio 2022 or 2026 with the "Desktop development with C++" workload and a Windows 10/11 SDK.
 - CMake 3.24 or later.
 - Python 3 only to download the third-party sources.
 
@@ -26,8 +26,9 @@ Windows 10 or 11 x64 is required.
 # 1. Download pinned third-party dependencies into third_party\
 python scripts\fetch_deps.py
 
-# 2. Configure
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+# 2. Configure. The script detects the installed Visual Studio and picks the
+#    matching CMake generator ("Visual Studio 17 2022" or "Visual Studio 18 2026").
+powershell -ExecutionPolicy Bypass -File scripts\configure.ps1 -BuildDir build
 
 # 3. Build the app, the tests and the QA tools
 cmake --build build --config Release --target NetSentryX nsx_tests nsx_verify nsx_fixtures nsx_bench --parallel

@@ -1,0 +1,44 @@
+[
+    {
+        "name":  "environment",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  0.11,
+        "message":  ""
+    },
+    {
+        "name":  "build",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  7.63,
+        "message":  ""
+    },
+    {
+        "name":  "fixtures",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  0.65,
+        "message":  ""
+    },
+    {
+        "name":  "integration_tests",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  0.97,
+        "message":  ""
+    },
+    {
+        "name":  "export_verification",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  0.12,
+        "message":  ""
+    },
+    {
+        "name":  "report",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  2.07,
+        "message":  ""
+    }
+]

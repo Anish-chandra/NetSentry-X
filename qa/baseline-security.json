@@ -1,0 +1,58 @@
+[
+    {
+        "name":  "environment",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  0.07,
+        "message":  ""
+    },
+    {
+        "name":  "build",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  8.23,
+        "message":  ""
+    },
+    {
+        "name":  "fixtures",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  0.7,
+        "message":  ""
+    },
+    {
+        "name":  "security_tests",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  0.61,
+        "message":  ""
+    },
+    {
+        "name":  "static_analysis",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  3.07,
+        "message":  ""
+    },
+    {
+        "name":  "coverage",
+        "status":  "BLOCKED",
+        "exitCode":  1,
+        "seconds":  0.54,
+        "message":  "Coverage tool is not available or failed"
+    },
+    {
+        "name":  "sanitizer",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  13.82,
+        "message":  ""
+    },
+    {
+        "name":  "report",
+        "status":  "PASS",
+        "exitCode":  0,
+        "seconds":  1.99,
+        "message":  ""
+    }
+]

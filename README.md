@@ -60,6 +60,10 @@ does not inject packets and does not change firewall rules.
 
 ## 2. Application screenshots
 
+The set below is the dark theme. The same 12 pages in both themes are in
+`docs/screenshots/v1.5.0/light/` and `docs/screenshots/v1.5.0/dark/`. Select
+**Light theme** in the header to use the light palette.
+
 All screenshots below are real captures of the running application, taken with its own
 `--shot` option against the sample capture `samples/netsentry-demo.pcap`.
 They show the current development build. The published v1.4.0 package has the previous
@@ -320,12 +324,17 @@ git clone https://github.com/Anish-chandra/NetSentry-X.git
 cd NetSentry-X
 python scripts\fetch_deps.py
 
-# 2. Configure (Visual Studio 2022, x64)
-cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+# 2. Configure. The script finds the installed Visual Studio (2022 or 2026)
+#    and picks the matching CMake generator, so the name is never hard-coded.
+powershell -ExecutionPolicy Bypass -File scripts\configure.ps1 -BuildDir build
 
 # 3. Build the app and the tools
 cmake --build build --config Release --parallel
 ```
+
+The script prints the generator it chose and writes it to `build\generator.txt`.
+It uses `vswhere.exe` to list the installed Visual Studio versions, then falls
+back to `Ninja Multi-Config` when no Visual Studio instance is usable.
 
 The binaries appear in:
 
@@ -344,7 +353,7 @@ The binaries appear in:
 | `-DNSX_ANALYZE=ON` | Run MSVC `/analyze` on the project |
 
 ```powershell
-cmake -S . -B build-asan -G "Visual Studio 17 2022" -A x64 -DNSX_ASAN=ON
+powershell -ExecutionPolicy Bypass -File scripts\configure.ps1 -BuildDir build-asan -ExtraArgs "-DNSX_ASAN=ON"
 cmake --build build-asan --config Release --parallel
 ```
 

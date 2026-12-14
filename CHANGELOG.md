@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.5.0 — 2026-12-14
+
+Interface release. The whole application now uses one native design system that follows the
+supplied interface reference, and the Windows CI configuration is repaired.
+
+### Added
+
+- `src/ui/Theme.h` / `Theme.cpp`: one design system for the shell and every page. Palette members
+  are filled at runtime, so a light and a dark theme share the same call sites. It provides
+  panels, pills, chips, an overline, a large number style, a divider, 18 vector glyphs and the
+  navigation button.
+- Application shell: a 236 px navigation rail with grouped modules, a branded header with the
+  page title, the page subtitle, the capture state, the capture controls and a theme toggle that
+  saves the choice.
+- Dashboard: posture strip, four key figures, a traffic chart with protocol share, priority alert
+  cards and a recent activity table.
+- Light and dark themes for all 12 pages. The theme is stored in `config.json`.
+- `scripts/configure.ps1`: the CMake generator is detected instead of hard-coded.
+
+### Changed
+
+- All 12 pages use the shared panels, typography and tables. The Threat Alerts table no longer
+  clips its last column. The Capture page keeps its statistics inside the settings panel. The
+  Settings page has a fixed save bar. The alert detail panel opens on the newest alert.
+- The visual baselines in `qa/baseline` were refreshed for the new interface.
+
+### Fixed
+
+- Windows CI failed at configure time: the runner no longer has Visual Studio 2022. The generator
+  is now chosen from the installed Visual Studio, with `Ninja Multi-Config` as the fallback.
+- `scripts/run_sanitizer.ps1` looked for the AddressSanitizer DLL in a fixed VS 2022 folder and
+  turned a warning on stderr into a fatal error. It now searches every Visual Studio version and
+  reports real sanitizer results.
+- `scripts/run_gui_tests.ps1` lost the error text of a failed page in its JSON, and now retries a
+  blank frame once. `scripts/run_full_qa.ps1` failed its report step when no package was built.
+
 ## 1.4.0 — 2026-12-14
 
 Audit release. The full source tree was read and eight defects were fixed. Each fix has a

@@ -3,8 +3,8 @@
   "failures": 0,
   "disabled": 0,
   "errors": 0,
-  "timestamp": "2026-12-14T19:54:17Z",
-  "time": "13.749s",
+  "timestamp": "2026-12-14T23:29:46Z",
+  "time": "9.517s",
   "name": "AllTests",
   "testsuites": [
     {
@@ -13,8 +13,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:17Z",
-      "time": "4.499s",
+      "timestamp": "2026-12-14T23:29:46Z",
+      "time": "3.567s",
       "testsuite": [
         {
           "name": "VendorTableEntriesAreWellFormed",
@@ -22,8 +22,8 @@
           "line": 44,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:17Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:46Z",
+          "time": "0s",
           "classname": "Audit"
         },
         {
@@ -32,8 +32,8 @@
           "line": 56,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:17Z",
-          "time": "2.017s",
+          "timestamp": "2026-12-14T23:29:46Z",
+          "time": "1.28s",
           "classname": "Audit"
         },
         {
@@ -42,8 +42,8 @@
           "line": 82,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:19Z",
-          "time": "2.168s",
+          "timestamp": "2026-12-14T23:29:47Z",
+          "time": "2.103s",
           "classname": "Audit"
         },
         {
@@ -52,8 +52,8 @@
           "line": 128,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.003s",
+          "timestamp": "2026-12-14T23:29:49Z",
+          "time": "0.001s",
           "classname": "Audit"
         },
         {
@@ -62,8 +62,8 @@
           "line": 156,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.225s",
+          "timestamp": "2026-12-14T23:29:49Z",
+          "time": "0.151s",
           "classname": "Audit"
         },
         {
@@ -72,8 +72,8 @@
           "line": 187,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.08s",
+          "timestamp": "2026-12-14T23:29:49Z",
+          "time": "0.029s",
           "classname": "Audit"
         }
       ]
@@ -84,8 +84,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:21Z",
-      "time": "0.232s",
+      "timestamp": "2026-12-14T23:29:49Z",
+      "time": "0.131s",
       "testsuite": [
         {
           "name": "BeaconingDetected",
@@ -93,8 +93,8 @@
           "line": 14,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.011s",
+          "timestamp": "2026-12-14T23:29:49Z",
+          "time": "0.003s",
           "classname": "BehaviorEngine"
         },
         {
@@ -103,8 +103,8 @@
           "line": 32,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.005s",
+          "timestamp": "2026-12-14T23:29:49Z",
+          "time": "0.002s",
           "classname": "BehaviorEngine"
         },
         {
@@ -113,8 +113,8 @@
           "line": 45,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.146s",
+          "timestamp": "2026-12-14T23:29:49Z",
+          "time": "0.097s",
           "classname": "BehaviorEngine"
         },
         {
@@ -123,8 +123,8 @@
           "line": 60,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.008s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.003s",
           "classname": "BehaviorEngine"
         },
         {
@@ -133,8 +133,8 @@
           "line": 249,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.035s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.014s",
           "classname": "BehaviorEngine"
         },
         {
@@ -143,8 +143,8 @@
           "line": 288,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.02s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.008s",
           "classname": "BehaviorEngine"
         },
         {
@@ -153,8 +153,8 @@
           "line": 309,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0s",
           "classname": "BehaviorEngine"
         }
       ]
@@ -165,8 +165,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:21Z",
-      "time": "0.012s",
+      "timestamp": "2026-12-14T23:29:50Z",
+      "time": "0.003s",
       "testsuite": [
         {
           "name": "LearnsDevicesAndMacChanges",
@@ -174,8 +174,8 @@
           "line": 74,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.005s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.001s",
           "classname": "DeviceTable"
         },
         {
@@ -184,8 +184,8 @@
           "line": 97,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.004s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.001s",
           "classname": "DeviceTable"
         },
         {
@@ -194,8 +194,8 @@
           "line": 121,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0s",
           "classname": "DeviceTable"
         }
       ]
@@ -206,8 +206,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:21Z",
-      "time": "0.025s",
+      "timestamp": "2026-12-14T23:29:50Z",
+      "time": "0.012s",
       "testsuite": [
         {
           "name": "BidirectionalFlowAccounting",
@@ -215,8 +215,8 @@
           "line": 132,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.004s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.001s",
           "classname": "ConnectionTracker"
         },
         {
@@ -225,8 +225,8 @@
           "line": 152,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.007s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.002s",
           "classname": "ConnectionTracker"
         },
         {
@@ -235,8 +235,8 @@
           "line": 183,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0s",
           "classname": "ConnectionTracker"
         },
         {
@@ -245,8 +245,8 @@
           "line": 197,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.005s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.004s",
           "classname": "ConnectionTracker"
         },
         {
@@ -255,7 +255,7 @@
           "line": 222,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
+          "timestamp": "2026-12-14T23:29:50Z",
           "time": "0.001s",
           "classname": "ConnectionTracker"
         },
@@ -265,8 +265,8 @@
           "line": 235,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.002s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.001s",
           "classname": "ConnectionTracker"
         }
       ]
@@ -277,7 +277,7 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:21Z",
+      "timestamp": "2026-12-14T23:29:50Z",
       "time": "0s",
       "testsuite": [
         {
@@ -286,7 +286,7 @@
           "line": 324,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
+          "timestamp": "2026-12-14T23:29:50Z",
           "time": "0s",
           "classname": "Fingerprint"
         }
@@ -298,8 +298,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:21Z",
-      "time": "0.301s",
+      "timestamp": "2026-12-14T23:29:50Z",
+      "time": "0.202s",
       "testsuite": [
         {
           "name": "AlertPersistence",
@@ -307,8 +307,8 @@
           "line": 36,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.064s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.026s",
           "classname": "Database"
         },
         {
@@ -317,8 +317,8 @@
           "line": 55,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.039s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.027s",
           "classname": "Database"
         },
         {
@@ -327,8 +327,8 @@
           "line": 75,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.048s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.024s",
           "classname": "Database"
         },
         {
@@ -337,8 +337,8 @@
           "line": 90,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.038s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.024s",
           "classname": "Database"
         },
         {
@@ -347,8 +347,8 @@
           "line": 113,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:21Z",
-          "time": "0.045s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.03s",
           "classname": "Database"
         },
         {
@@ -357,7 +357,7 @@
           "line": 127,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:22Z",
+          "timestamp": "2026-12-14T23:29:50Z",
           "time": "0.001s",
           "classname": "Database"
         },
@@ -367,8 +367,8 @@
           "line": 137,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:22Z",
-          "time": "0.061s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.066s",
           "classname": "Database"
         }
       ]
@@ -379,8 +379,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:22Z",
-      "time": "5.189s",
+      "timestamp": "2026-12-14T23:29:50Z",
+      "time": "3.348s",
       "testsuite": [
         {
           "name": "ManifestListsEveryFile",
@@ -388,8 +388,8 @@
           "line": 74,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:22Z",
-          "time": "0.015s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "0.021s",
           "classname": "FixtureSuite"
         },
         {
@@ -398,8 +398,8 @@
           "line": 86,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:22Z",
-          "time": "5.141s",
+          "timestamp": "2026-12-14T23:29:50Z",
+          "time": "3.31s",
           "classname": "FixtureSuite"
         },
         {
@@ -408,8 +408,8 @@
           "line": 129,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.002s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "FixtureSuite"
         },
         {
@@ -418,8 +418,8 @@
           "line": 143,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.009s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.003s",
           "classname": "FixtureSuite"
         },
         {
@@ -428,8 +428,8 @@
           "line": 199,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.018s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.011s",
           "classname": "FixtureSuite"
         }
       ]
@@ -440,8 +440,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "0.247s",
+      "timestamp": "2026-12-14T23:29:53Z",
+      "time": "0.227s",
       "testsuite": [
         {
           "name": "ConsumeUpdatesAllStores",
@@ -449,8 +449,8 @@
           "line": 26,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.025s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.018s",
           "classname": "AnalysisHub"
         },
         {
@@ -459,8 +459,8 @@
           "line": 70,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.048s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.04s",
           "classname": "AnalysisHub"
         },
         {
@@ -469,8 +469,8 @@
           "line": 114,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.061s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.053s",
           "classname": "AnalysisHub"
         },
         {
@@ -479,8 +479,8 @@
           "line": 139,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.022s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.016s",
           "classname": "AnalysisHub"
         },
         {
@@ -489,8 +489,8 @@
           "line": 157,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.018s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.013s",
           "classname": "AnalysisHub"
         },
         {
@@ -499,8 +499,8 @@
           "line": 185,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.07s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.083s",
           "classname": "AnalysisHub"
         }
       ]
@@ -511,8 +511,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "0.015s",
+      "timestamp": "2026-12-14T23:29:53Z",
+      "time": "0.012s",
       "testsuite": [
         {
           "name": "NewDetectionThresholdsPersist",
@@ -520,8 +520,8 @@
           "line": 218,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.015s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.012s",
           "classname": "Config"
         }
       ]
@@ -532,8 +532,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "0s",
+      "timestamp": "2026-12-14T23:29:53Z",
+      "time": "0.001s",
       "testsuite": [
         {
           "name": "LocalExplanationNeedsNoNetwork",
@@ -541,8 +541,8 @@
           "line": 246,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.001s",
           "classname": "AiAssistant"
         }
       ]
@@ -553,8 +553,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "0.048s",
+      "timestamp": "2026-12-14T23:29:53Z",
+      "time": "0.029s",
       "testsuite": [
         {
           "name": "WriteAndReadRoundTrip",
@@ -562,8 +562,8 @@
           "line": 30,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.008s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.006s",
           "classname": "PcapFile"
         },
         {
@@ -572,8 +572,8 @@
           "line": 63,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.005s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.002s",
           "classname": "PcapFile"
         },
         {
@@ -582,7 +582,7 @@
           "line": 73,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0.002s",
           "classname": "PcapFile"
         },
@@ -592,8 +592,8 @@
           "line": 81,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.007s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.005s",
           "classname": "PcapFile"
         },
         {
@@ -602,8 +602,8 @@
           "line": 97,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.005s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.003s",
           "classname": "PcapFile"
         },
         {
@@ -612,8 +612,8 @@
           "line": 113,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.005s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.002s",
           "classname": "PcapFile"
         },
         {
@@ -622,8 +622,8 @@
           "line": 124,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.006s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.002s",
           "classname": "PcapFile"
         },
         {
@@ -632,8 +632,8 @@
           "line": 139,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.003s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.001s",
           "classname": "PcapFile"
         }
       ]
@@ -644,8 +644,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "0.179s",
+      "timestamp": "2026-12-14T23:29:53Z",
+      "time": "0.094s",
       "testsuite": [
         {
           "name": "TcpHeaderAndFlags",
@@ -653,8 +653,8 @@
           "line": 10,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Parsers"
         },
         {
@@ -663,7 +663,7 @@
           "line": 29,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Parsers"
         },
@@ -673,7 +673,7 @@
           "line": 34,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Parsers"
         },
@@ -683,8 +683,8 @@
           "line": 44,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.001s",
           "classname": "Parsers"
         },
         {
@@ -693,8 +693,8 @@
           "line": 54,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.001s",
           "classname": "Parsers"
         },
         {
@@ -703,8 +703,8 @@
           "line": 72,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.001s",
           "classname": "Parsers"
         },
         {
@@ -713,7 +713,7 @@
           "line": 82,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0.001s",
           "classname": "Parsers"
         },
@@ -723,8 +723,8 @@
           "line": 89,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Parsers"
         },
         {
@@ -733,8 +733,8 @@
           "line": 95,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.002s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Parsers"
         },
         {
@@ -743,8 +743,8 @@
           "line": 105,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Parsers"
         },
         {
@@ -753,7 +753,7 @@
           "line": 111,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Parsers"
         },
@@ -763,8 +763,8 @@
           "line": 120,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Parsers"
         },
         {
@@ -773,7 +773,7 @@
           "line": 140,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Parsers"
         },
@@ -783,7 +783,7 @@
           "line": 156,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Parsers"
         },
@@ -793,7 +793,7 @@
           "line": 164,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Parsers"
         },
@@ -803,7 +803,7 @@
           "line": 171,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Parsers"
         },
@@ -813,7 +813,7 @@
           "line": 179,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Parsers"
         },
@@ -823,7 +823,7 @@
           "line": 189,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Parsers"
         },
@@ -833,7 +833,7 @@
           "line": 197,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Parsers"
         },
@@ -843,8 +843,8 @@
           "line": 206,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.153s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.076s",
           "classname": "Parsers"
         },
         {
@@ -853,7 +853,7 @@
           "line": 221,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Parsers"
         },
@@ -863,8 +863,8 @@
           "line": 236,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Parsers"
         },
         {
@@ -873,8 +873,8 @@
           "line": 249,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Parsers"
         }
       ]
@@ -885,7 +885,7 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
+      "timestamp": "2026-12-14T23:29:53Z",
       "time": "0s",
       "testsuite": [
         {
@@ -894,7 +894,7 @@
           "line": 258,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Md5"
         }
@@ -906,8 +906,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "0.012s",
+      "timestamp": "2026-12-14T23:29:53Z",
+      "time": "0.003s",
       "testsuite": [
         {
           "name": "AaaaAnswerIsFormatted",
@@ -915,8 +915,8 @@
           "line": 97,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.002s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "DnsRecords"
         },
         {
@@ -925,8 +925,8 @@
           "line": 106,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "DnsRecords"
         },
         {
@@ -935,8 +935,8 @@
           "line": 113,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "DnsRecords"
         },
         {
@@ -945,8 +945,8 @@
           "line": 121,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "DnsRecords"
         },
         {
@@ -955,8 +955,8 @@
           "line": 130,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.002s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "DnsRecords"
         },
         {
@@ -965,8 +965,8 @@
           "line": 141,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "DnsRecords"
         },
         {
@@ -975,7 +975,7 @@
           "line": 152,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "DnsRecords"
         }
@@ -987,8 +987,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "0.03s",
+      "timestamp": "2026-12-14T23:29:53Z",
+      "time": "0.011s",
       "testsuite": [
         {
           "name": "SshBanner",
@@ -996,8 +996,8 @@
           "line": 161,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "AppProtocols"
         },
         {
@@ -1006,7 +1006,7 @@
           "line": 168,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "AppProtocols"
         },
@@ -1016,8 +1016,8 @@
           "line": 175,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "AppProtocols"
         },
         {
@@ -1026,8 +1026,8 @@
           "line": 184,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "AppProtocols"
         },
         {
@@ -1036,8 +1036,8 @@
           "line": 192,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.002s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.001s",
           "classname": "AppProtocols"
         },
         {
@@ -1046,8 +1046,8 @@
           "line": 205,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.001s",
           "classname": "AppProtocols"
         },
         {
@@ -1056,8 +1056,8 @@
           "line": 213,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.003s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "AppProtocols"
         },
         {
@@ -1066,8 +1066,8 @@
           "line": 225,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.003s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.001s",
           "classname": "AppProtocols"
         },
         {
@@ -1076,8 +1076,8 @@
           "line": 239,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.002s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.001s",
           "classname": "AppProtocols"
         },
         {
@@ -1086,8 +1086,8 @@
           "line": 253,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "AppProtocols"
         },
         {
@@ -1096,8 +1096,8 @@
           "line": 260,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.003s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.001s",
           "classname": "AppProtocols"
         },
         {
@@ -1106,8 +1106,8 @@
           "line": 275,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "AppProtocols"
         }
       ]
@@ -1118,8 +1118,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "0.007s",
+      "timestamp": "2026-12-14T23:29:53Z",
+      "time": "0.002s",
       "testsuite": [
         {
           "name": "Ipv4FirstFragmentKeepsTransport",
@@ -1127,8 +1127,8 @@
           "line": 282,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Fragments"
         },
         {
@@ -1137,8 +1137,8 @@
           "line": 293,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Fragments"
         },
         {
@@ -1147,8 +1147,8 @@
           "line": 304,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Fragments"
         },
         {
@@ -1157,7 +1157,7 @@
           "line": 309,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Fragments"
         },
@@ -1167,7 +1167,7 @@
           "line": 323,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Fragments"
         },
@@ -1177,7 +1177,7 @@
           "line": 334,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Fragments"
         }
@@ -1189,8 +1189,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "0.007s",
+      "timestamp": "2026-12-14T23:29:53Z",
+      "time": "0.002s",
       "testsuite": [
         {
           "name": "HopByHopThenUdp",
@@ -1198,8 +1198,8 @@
           "line": 342,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Ipv6Extensions"
         },
         {
@@ -1208,8 +1208,8 @@
           "line": 355,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Ipv6Extensions"
         },
         {
@@ -1218,7 +1218,7 @@
           "line": 369,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Ipv6Extensions"
         },
@@ -1228,7 +1228,7 @@
           "line": 377,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "Ipv6Extensions"
         },
@@ -1238,8 +1238,8 @@
           "line": 384,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.002s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "Ipv6Extensions"
         }
       ]
@@ -1250,8 +1250,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "0.005s",
+      "timestamp": "2026-12-14T23:29:53Z",
+      "time": "0.001s",
       "testsuite": [
         {
           "name": "MssAndWindowScaleAfterOtherOptions",
@@ -1259,8 +1259,8 @@
           "line": 397,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "TcpOptions"
         },
         {
@@ -1269,8 +1269,8 @@
           "line": 419,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "TcpOptions"
         },
         {
@@ -1279,8 +1279,8 @@
           "line": 431,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "TcpOptions"
         }
       ]
@@ -1291,8 +1291,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "0.013s",
+      "timestamp": "2026-12-14T23:29:53Z",
+      "time": "0.005s",
       "testsuite": [
         {
           "name": "LinuxSllIsParsed",
@@ -1300,8 +1300,8 @@
           "line": 443,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "LinkLayers"
         },
         {
@@ -1310,8 +1310,8 @@
           "line": 461,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "LinkLayers"
         },
         {
@@ -1320,8 +1320,8 @@
           "line": 474,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "LinkLayers"
         },
         {
@@ -1330,7 +1330,7 @@
           "line": 485,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "LinkLayers"
         },
@@ -1340,8 +1340,8 @@
           "line": 493,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "LinkLayers"
         },
         {
@@ -1350,7 +1350,7 @@
           "line": 503,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "LinkLayers"
         },
@@ -1360,8 +1360,8 @@
           "line": 509,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "LinkLayers"
         },
         {
@@ -1370,7 +1370,7 @@
           "line": 514,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:53Z",
           "time": "0s",
           "classname": "LinkLayers"
         },
@@ -1380,8 +1380,8 @@
           "line": 523,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.001s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0s",
           "classname": "LinkLayers"
         }
       ]
@@ -1392,8 +1392,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "0.087s",
+      "timestamp": "2026-12-14T23:29:53Z",
+      "time": "0.062s",
       "testsuite": [
         {
           "name": "CorruptConfigFallsBackToDefaults",
@@ -1401,8 +1401,8 @@
           "line": 72,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.026s",
+          "timestamp": "2026-12-14T23:29:53Z",
+          "time": "0.015s",
           "classname": "Security"
         },
         {
@@ -1411,8 +1411,8 @@
           "line": 87,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.01s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.006s",
           "classname": "Security"
         },
         {
@@ -1421,8 +1421,8 @@
           "line": 113,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.003s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.002s",
           "classname": "Security"
         },
         {
@@ -1431,8 +1431,8 @@
           "line": 121,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.012s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.01s",
           "classname": "Security"
         },
         {
@@ -1441,8 +1441,8 @@
           "line": 129,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.007s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.004s",
           "classname": "Security"
         },
         {
@@ -1451,8 +1451,8 @@
           "line": 148,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.006s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.005s",
           "classname": "Security"
         },
         {
@@ -1461,8 +1461,8 @@
           "line": 158,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.015s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.012s",
           "classname": "Security"
         },
         {
@@ -1471,7 +1471,7 @@
           "line": 169,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
+          "timestamp": "2026-12-14T23:29:54Z",
           "time": "0.003s",
           "classname": "Security"
         }
@@ -1483,8 +1483,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:27Z",
-      "time": "1.069s",
+      "timestamp": "2026-12-14T23:29:54Z",
+      "time": "0.679s",
       "testsuite": [
         {
           "name": "RandomPcapRecordsDoNotCrash",
@@ -1492,8 +1492,8 @@
           "line": 176,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.034s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.023s",
           "classname": "Robustness"
         },
         {
@@ -1502,8 +1502,8 @@
           "line": 204,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.008s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.004s",
           "classname": "Robustness"
         },
         {
@@ -1512,8 +1512,8 @@
           "line": 226,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:27Z",
-          "time": "0.081s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.074s",
           "classname": "Robustness"
         },
         {
@@ -1522,8 +1522,8 @@
           "line": 252,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:28Z",
-          "time": "0.943s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.575s",
           "classname": "Robustness"
         }
       ]
@@ -1534,8 +1534,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:29Z",
-      "time": "0.325s",
+      "timestamp": "2026-12-14T23:29:54Z",
+      "time": "0.248s",
       "testsuite": [
         {
           "name": "UnsupportedLinkTypeIsReadButNotParsed",
@@ -1543,8 +1543,8 @@
           "line": 121,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.009s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.006s",
           "classname": "CaptureReliability"
         },
         {
@@ -1553,8 +1553,8 @@
           "line": 142,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.006s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.003s",
           "classname": "CaptureReliability"
         },
         {
@@ -1563,8 +1563,8 @@
           "line": 171,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.007s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.002s",
           "classname": "CaptureReliability"
         },
         {
@@ -1573,7 +1573,7 @@
           "line": 186,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
+          "timestamp": "2026-12-14T23:29:54Z",
           "time": "0s",
           "classname": "CaptureReliability"
         },
@@ -1583,8 +1583,8 @@
           "line": 199,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.006s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.003s",
           "classname": "CaptureReliability"
         },
         {
@@ -1593,8 +1593,8 @@
           "line": 216,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.013s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.006s",
           "classname": "CaptureReliability"
         },
         {
@@ -1603,8 +1603,8 @@
           "line": 263,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.014s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.007s",
           "classname": "CaptureReliability"
         },
         {
@@ -1613,8 +1613,8 @@
           "line": 281,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.045s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.035s",
           "classname": "CaptureReliability"
         },
         {
@@ -1623,7 +1623,7 @@
           "line": 325,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
+          "timestamp": "2026-12-14T23:29:54Z",
           "time": "0.032s",
           "classname": "CaptureReliability"
         },
@@ -1633,7 +1633,7 @@
           "line": 344,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
+          "timestamp": "2026-12-14T23:29:54Z",
           "time": "0.042s",
           "classname": "CaptureReliability"
         },
@@ -1643,8 +1643,8 @@
           "line": 363,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.143s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.104s",
           "classname": "CaptureReliability"
         }
       ]
@@ -1655,8 +1655,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:29Z",
-      "time": "0.156s",
+      "timestamp": "2026-12-14T23:29:54Z",
+      "time": "0.096s",
       "testsuite": [
         {
           "name": "SameTimestampReportsGetDistinctNames",
@@ -1664,8 +1664,8 @@
           "line": 384,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.093s",
+          "timestamp": "2026-12-14T23:29:54Z",
+          "time": "0.05s",
           "classname": "ReportReliability"
         },
         {
@@ -1674,8 +1674,8 @@
           "line": 415,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.063s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.045s",
           "classname": "ReportReliability"
         }
       ]
@@ -1686,8 +1686,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:29Z",
-      "time": "0.575s",
+      "timestamp": "2026-12-14T23:29:55Z",
+      "time": "0.387s",
       "testsuite": [
         {
           "name": "CorruptDatabaseIsRejectedNotCrashed",
@@ -1695,8 +1695,8 @@
           "line": 434,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.007s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.004s",
           "classname": "DatabaseReliability"
         },
         {
@@ -1705,8 +1705,8 @@
           "line": 444,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.047s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.04s",
           "classname": "DatabaseReliability"
         },
         {
@@ -1715,8 +1715,8 @@
           "line": 469,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.091s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.069s",
           "classname": "DatabaseReliability"
         },
         {
@@ -1725,8 +1725,8 @@
           "line": 500,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.32s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.199s",
           "classname": "DatabaseReliability"
         },
         {
@@ -1735,8 +1735,8 @@
           "line": 520,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:29Z",
-          "time": "0.106s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.073s",
           "classname": "DatabaseReliability"
         }
       ]
@@ -1747,8 +1747,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:30Z",
-      "time": "0.621s",
+      "timestamp": "2026-12-14T23:29:55Z",
+      "time": "0.312s",
       "testsuite": [
         {
           "name": "PortScanTriggersOnce",
@@ -1756,8 +1756,8 @@
           "line": 21,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.008s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.009s",
           "classname": "RuleEngine"
         },
         {
@@ -1766,8 +1766,8 @@
           "line": 39,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.005s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.002s",
           "classname": "RuleEngine"
         },
         {
@@ -1776,8 +1776,8 @@
           "line": 52,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.02s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.01s",
           "classname": "RuleEngine"
         },
         {
@@ -1786,8 +1786,8 @@
           "line": 65,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.002s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.001s",
           "classname": "RuleEngine"
         },
         {
@@ -1796,8 +1796,8 @@
           "line": 78,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.143s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.085s",
           "classname": "RuleEngine"
         },
         {
@@ -1806,8 +1806,8 @@
           "line": 89,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.003s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.001s",
           "classname": "RuleEngine"
         },
         {
@@ -1816,8 +1816,8 @@
           "line": 97,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.003s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.001s",
           "classname": "RuleEngine"
         },
         {
@@ -1826,8 +1826,8 @@
           "line": 105,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.005s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.001s",
           "classname": "RuleEngine"
         },
         {
@@ -1836,8 +1836,8 @@
           "line": 118,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.039s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.003s",
           "classname": "RuleEngine"
         },
         {
@@ -1846,7 +1846,7 @@
           "line": 132,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
+          "timestamp": "2026-12-14T23:29:55Z",
           "time": "0s",
           "classname": "RuleEngine"
         },
@@ -1856,7 +1856,7 @@
           "line": 139,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
+          "timestamp": "2026-12-14T23:29:55Z",
           "time": "0s",
           "classname": "RuleEngine"
         },
@@ -1866,7 +1866,7 @@
           "line": 146,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
+          "timestamp": "2026-12-14T23:29:55Z",
           "time": "0.001s",
           "classname": "RuleEngine"
         },
@@ -1876,7 +1876,7 @@
           "line": 154,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
+          "timestamp": "2026-12-14T23:29:55Z",
           "time": "0.001s",
           "classname": "RuleEngine"
         },
@@ -1886,8 +1886,8 @@
           "line": 163,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.04s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.022s",
           "classname": "RuleEngine"
         },
         {
@@ -1896,8 +1896,8 @@
           "line": 189,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.191s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.092s",
           "classname": "RuleEngine"
         },
         {
@@ -1906,8 +1906,8 @@
           "line": 211,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.039s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.007s",
           "classname": "RuleEngine"
         },
         {
@@ -1916,8 +1916,8 @@
           "line": 236,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.002s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.001s",
           "classname": "RuleEngine"
         },
         {
@@ -1926,8 +1926,8 @@
           "line": 244,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.003s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.001s",
           "classname": "RuleEngine"
         },
         {
@@ -1936,8 +1936,8 @@
           "line": 254,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.088s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.051s",
           "classname": "RuleEngine"
         },
         {
@@ -1946,8 +1946,8 @@
           "line": 276,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.002s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.003s",
           "classname": "RuleEngine"
         },
         {
@@ -1956,8 +1956,8 @@
           "line": 283,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.01s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.007s",
           "classname": "RuleEngine"
         }
       ]
@@ -1968,8 +1968,8 @@
       "failures": 0,
       "disabled": 0,
       "errors": 0,
-      "timestamp": "2026-12-14T19:54:30Z",
-      "time": "0.068s",
+      "timestamp": "2026-12-14T23:29:55Z",
+      "time": "0.064s",
       "testsuite": [
         {
           "name": "DropsOldestWhenFull",
@@ -1977,7 +1977,7 @@
           "line": 11,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
+          "timestamp": "2026-12-14T23:29:55Z",
           "time": "0s",
           "classname": "BoundedQueue"
         },
@@ -1987,8 +1987,8 @@
           "line": 26,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.037s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.023s",
           "classname": "BoundedQueue"
         },
         {
@@ -1997,7 +1997,7 @@
           "line": 41,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
+          "timestamp": "2026-12-14T23:29:55Z",
           "time": "0s",
           "classname": "BoundedQueue"
         },
@@ -2007,8 +2007,8 @@
           "line": 54,
           "status": "RUN",
           "result": "COMPLETED",
-          "timestamp": "2026-12-14T19:54:30Z",
-          "time": "0.028s",
+          "timestamp": "2026-12-14T23:29:55Z",
+          "time": "0.038s",
           "classname": "BoundedQueue"
         }
       ]
