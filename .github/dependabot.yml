@@ -1,0 +1,9 @@
+# Dependency updates for the CI workflow actions only.
+# C/C++ dependencies are pinned in scripts/fetch_deps.py and vendored in third_party/;
+# they are updated by a deliberate, tested change, not automatically.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"

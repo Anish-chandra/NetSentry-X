@@ -27,6 +27,24 @@ CMakeFiles/
 /qa/verify/
 /qa/*.log
 
+# Secrets and credentials - never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+*.cer
+*.der
+id_rsa*
+id_ed25519*
+*.kdbx
+credentials.json
+secrets.json
+token.json
+
 # Local app data
 *.db
 *.db-wal
@@ -34,6 +52,12 @@ CMakeFiles/
 *.log
 config.json
 config.json.tmp
+netsentry.db*
+*.pcap
+*.pcapng
+!samples/*.pcap
+!tests/fixtures/*.pcap
+!tests/fixtures/*.pcapng
 
 # Editor and OS files
 .vscode/
