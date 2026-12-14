@@ -41,6 +41,24 @@ const char* pageTitle(Page p) {
     }
 }
 
+const char* pageSubtitle(Page p) {
+    switch (p) {
+        case Page::Dashboard: return "Real-time network health, traffic volume and plain-English threat status.";
+        case Page::Capture: return "Choose an adapter, set a capture filter and start live monitoring.";
+        case Page::Packets: return "Inspect protocol layers, payload bytes and the meaning of each frame.";
+        case Page::Devices: return "Every host learned from observed traffic, with vendor and OS hints.";
+        case Page::Connections: return "Bidirectional flows with state, direction and volume.";
+        case Page::Topology: return "How the observed devices talk to each other.";
+        case Page::Alerts: return "Evidence-backed detections with explanations and next steps.";
+        case Page::Behavior: return "Per-host baselines and the activity that departs from them.";
+        case Page::Forensics: return "Offline capture analysis: validate, filter, reconstruct and export.";
+        case Page::Analytics: return "Reports built from the stored session, device and alert data.";
+        case Page::Settings: return "Capture, detection, storage, appearance and AI options.";
+        case Page::Logs: return "Application log records and dependency diagnostics.";
+        default: return "";
+    }
+}
+
 const char* protoLabel(int ipProto) {
     switch (ipProto) {
         case 6: return "TCP";
@@ -287,7 +305,9 @@ int Application::run(HINSTANCE instance) {
         shutdown();
         return 4;
     }
-    shotAt_ = Clock::now() + std::chrono::seconds(4);
+    // A documentation screenshot waits for the startup toasts to expire so the
+    // capture shows the page, not a transient message.
+    shotAt_ = Clock::now() + std::chrono::seconds(shotPath_.empty() ? 4 : 10);
     while (window_.pump()) {
         if (hub_) hub_->tick(Clock::now());
         if (!qaSteps_.empty()) qaTick();
@@ -398,24 +418,40 @@ void Application::frame() {
     refreshCaches();
     handleShortcuts();
 
+    const float s = ui.uiScale;
     const ImGuiViewport* viewport = ImGui::GetMainViewport();
     ImGui::SetNextWindowPos(viewport->WorkPos);
     ImGui::SetNextWindowSize(viewport->WorkSize);
-    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(14, 10));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, hexColor(theme::Palette::Bg));
     ImGui::Begin("##root", nullptr,
                  ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove |
                      ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoBringToFrontOnFocus |
-                     ImGuiWindowFlags_NoSavedSettings);
-    renderHeader();
-    ImGui::Separator();
-    ImGui::BeginChild("##sidebar", ImVec2(232, 0), ImGuiChildFlags_Borders);
+                     ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoScrollbar);
+
+    // Left navigation rail.
+    ImGui::PushStyleColor(ImGuiCol_ChildBg, hexColor(theme::Palette::Panel));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(12 * s, 14 * s));
+    ImGui::BeginChild("##sidebar", ImVec2(236 * s, 0), ImGuiChildFlags_None);
+    const ImVec2 railPos = ImGui::GetWindowPos();
+    const ImVec2 railSize = ImGui::GetWindowSize();
     renderSidebar();
     ImGui::EndChild();
-    ImGui::SameLine();
-    ImGui::BeginChild("##content", ImVec2(0, 0), ImGuiChildFlags_None);
+    ImGui::PopStyleVar();
+    ImGui::PopStyleColor();
+    ImGui::GetWindowDrawList()->AddLine(ImVec2(railPos.x + railSize.x - 0.5f, railPos.y),
+                                        ImVec2(railPos.x + railSize.x - 0.5f, railPos.y + railSize.y),
+                                        theme::Palette::Border);
+
+    ImGui::SameLine(0, 0);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(0, 0));
+    ImGui::BeginChild("##content", ImVec2(0, 0), ImGuiChildFlags_None, ImGuiWindowFlags_NoScrollbar);
+    renderHeader();
     renderPage();
     ImGui::EndChild();
+    ImGui::PopStyleVar();
     ImGui::End();
+    ImGui::PopStyleColor();
     ImGui::PopStyleVar();
     renderToasts();
     qaRectsPrev_ = qaRects_;
@@ -423,119 +459,170 @@ void Application::frame() {
 }
 
 void Application::renderHeader() {
-    ImGui::PushFont(theme::bold());
-    ImGui::TextUnformatted("NetSentry X");
-    ImGui::PopFont();
-    ImGui::SameLine();
-    theme::mutedText("v%s", NSX_VERSION);
-    ImGui::SameLine(0, 18);
-    ImU32 dot = status_.capturing ? theme::Palette::Good
-                : status_.analyzingFile ? theme::Palette::Warn
-                                        : theme::Palette::Muted;
-    const char* label = status_.capturing ? "LIVE CAPTURE" : status_.analyzingFile ? "PCAP ANALYSIS" : "IDLE";
-    theme::statusDot(4.0f, dot, label);
-    if (!status_.error.empty()) {
-        ImGui::SameLine(0, 14);
-        ImGui::TextColored(hexColor(theme::Palette::Bad), "%s", status_.error.c_str());
-    }
+    auto& ui = config_.settings().ui;
+    const float s = ui.uiScale;
+    ImGui::PushStyleColor(ImGuiCol_ChildBg, hexColor(theme::Palette::Panel));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(20 * s, 12 * s));
+    ImGui::BeginChild("##topbar", ImVec2(0, 82 * s), ImGuiChildFlags_None, ImGuiWindowFlags_NoScrollbar);
+    if (ImGui::BeginTable("##topbar-table", 2, ImGuiTableFlags_SizingFixedFit)) {
+        ImGui::TableSetupColumn("title", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("actions", ImGuiTableColumnFlags_WidthFixed);
+        ImGui::TableNextRow();
+        ImGui::TableNextColumn();
+        theme::h1(pageTitle(page_));
+        theme::subtitle(pageSubtitle(page_));
 
-    ImGui::SameLine(ImGui::GetWindowWidth() - 560.0f * config_.settings().ui.uiScale);
-    ImGui::BeginDisabled(status_.capturing || status_.analyzingFile);
-    if (theme::toolbarButton("Start Capture (F5)", true)) startCapture();
-    ImGui::EndDisabled();
-    ImGui::SameLine();
-    ImGui::BeginDisabled(!status_.capturing);
-    if (theme::toolbarButton("Stop")) stopCapture();
-    ImGui::EndDisabled();
-    ImGui::SameLine();
-    if (theme::toolbarButton("Open PCAP (Ctrl+O)")) openPcapFile();
-    ImGui::SameLine();
-    if (theme::toolbarButton("Export Report")) exportReport();
-    ImGui::SameLine();
-    theme::mutedText("%s pkts", formatCount(status_.packets).c_str());
+        ImGui::TableNextColumn();
+        const bool capturing = status_.capturing;
+        const char* stateText = capturing ? "Capture active"
+                                : status_.analyzingFile ? "File analysis"
+                                                        : "Capture idle";
+        theme::pillIcon(capturing ? theme::Glyph::Pulse : theme::Glyph::Clock, stateText,
+                        capturing ? theme::Palette::GoodSoft : theme::Palette::PanelAlt,
+                        capturing ? theme::Palette::Good : theme::Palette::Muted);
+        ImGui::SameLine(0, 8 * s);
+        if (capturing) {
+            if (theme::toolbarButton("Stop capture")) stopCapture();
+        } else {
+            ImGui::BeginDisabled(status_.analyzingFile);
+            if (theme::toolbarButton("Start capture", true)) startCapture();
+            ImGui::EndDisabled();
+        }
+        ImGui::SameLine(0, 8 * s);
+        if (theme::toolbarButton("Open PCAP")) openPcapFile();
+        ImGui::SameLine(0, 8 * s);
+        if (theme::toolbarButton(ui.darkTheme ? "Light theme" : "Dark theme")) {
+            ui.darkTheme = !ui.darkTheme;
+            config_.save();
+        }
+        ImGui::EndTable();
+    }
+    // Hairline under the command bar.
+    const ImVec2 wp = ImGui::GetWindowPos();
+    const ImVec2 ws = ImGui::GetWindowSize();
+    ImGui::GetWindowDrawList()->AddLine(ImVec2(wp.x, wp.y + ws.y - 0.5f), ImVec2(wp.x + ws.x, wp.y + ws.y - 0.5f),
+                                        theme::Palette::Border);
+    ImGui::EndChild();
+    ImGui::PopStyleVar();
+    ImGui::PopStyleColor();
 }
 
-bool Application::navItem(const char* label, Page page, const std::string& badge) {
-    std::string text = label;
-    if (!badge.empty()) text += "   " + badge;
-    bool selected = page_ == page;
-    if (selected) {
-        ImGui::PushStyleColor(ImGuiCol_Header, hexColor(theme::Palette::AccentDim));
-        ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1, 1, 1, 1));
-    }
-    bool clicked = ImGui::Selectable(text.c_str(), selected, ImGuiSelectableFlags_None, ImVec2(0, 32));
-    if (selected) ImGui::PopStyleColor(2);
-    if (clicked) page_ = page;
+bool Application::navItem(const char* label, Page page, const std::string& badge, theme::Glyph icon,
+                          ImU32 badgeBg, ImU32 badgeFg) {
     const std::string id = std::string("nav.") + pageKey(page);
+    bool clicked = theme::navButton(label, icon, page_ == page, badge.empty() ? nullptr : badge.c_str(), badgeBg,
+                                    badgeFg);
     qaMark(id.c_str());
+    if (clicked) page_ = page;
     return clicked;
 }
 
 void Application::renderSidebar() {
-    theme::mutedText("SESSION");
-    ImGui::Spacing();
-    ImGui::Text("%s packets", formatCount(status_.packets).c_str());
-    theme::mutedText("%s  |  %s", formatBytes(status_.bytes).c_str(), formatRate(status_.bytesPerSec).c_str());
-    ImGui::Spacing();
-    ImGui::Separator();
-    ImGui::Spacing();
+    const float s = config_.settings().ui.uiScale;
 
-    navItem("Dashboard", Page::Dashboard);
-    navItem("Capture", Page::Capture);
-    navItem("Packets", Page::Packets);
-    navItem("Devices", Page::Devices, "(" + std::to_string(status_.deviceCount) + ")");
-    navItem("Connections", Page::Connections, "(" + std::to_string(status_.flowCount) + ")");
-    navItem("Topology", Page::Topology);
-    uint64_t unack = 0;
-    for (const auto& a : alertCache_) {
-        if (!a.acknowledged) ++unack;
+    // Brand mark.
+    {
+        const ImVec2 p = ImGui::GetCursorScreenPos();
+        const float mark = 32 * s;
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        dl->AddRectFilled(p, ImVec2(p.x + mark, p.y + mark), theme::Palette::Accent, 7.0f);
+        theme::glyph(theme::Glyph::Shield, ImVec2(p.x + mark * 0.22f, p.y + mark * 0.20f), mark * 0.56f,
+                     IM_COL32(255, 255, 255, 255));
+        ImGui::Dummy(ImVec2(mark, mark));
+        ImGui::SameLine(0, 10 * s);
+        ImGui::BeginGroup();
+        ImGui::PushFont(theme::bold());
+        ImGui::TextUnformatted("NetSentry X");
+        ImGui::PopFont();
+        ImGui::PushFont(theme::mono());
+        theme::mutedText("v%s - Win32", NSX_VERSION);
+        ImGui::PopFont();
+        ImGui::EndGroup();
     }
-    navItem("Threat Alerts", Page::Alerts, unack ? "(" + std::to_string(unack) + ")" : "");
-    navItem("Behaviour", Page::Behavior);
-    navItem("Forensics & PCAP", Page::Forensics);
-    navItem("Analytics", Page::Analytics);
-    navItem("Settings", Page::Settings);
-    navItem("Logs", Page::Logs);
+    ImGui::Dummy(ImVec2(0, 6 * s));
 
-    ImGui::Spacing();
-    ImGui::Separator();
-    ImGui::Spacing();
+    uint64_t unack = 0, critical = 0;
+    for (const auto& a : alertCache_) {
+        if (a.acknowledged) continue;
+        ++unack;
+        if (a.severity == Severity::Critical) ++critical;
+    }
+
+    theme::overline("CORE MODULES");
+    navItem("Dashboard", Page::Dashboard);
+    navItem("Live Monitor", Page::Capture, {}, theme::Glyph::Pulse);
+    navItem("Packet Inspector", Page::Packets, {}, theme::Glyph::Packet);
+    navItem("Devices", Page::Devices, std::to_string(status_.deviceCount), theme::Glyph::Devices);
+    navItem("Connections", Page::Connections, std::to_string(status_.flowCount), theme::Glyph::Link);
+    navItem("Topology", Page::Topology, {}, theme::Glyph::Topology);
+
+    ImGui::Dummy(ImVec2(0, 8 * s));
+    theme::overline("THREAT & BEHAVIOUR");
+    navItem("Threat Alerts", Page::Alerts, unack ? std::to_string(unack) : std::string(), theme::Glyph::Shield,
+            theme::Palette::Bad, theme::dark() ? IM_COL32(69, 10, 10, 255) : IM_COL32(255, 255, 255, 255));
+    navItem("Behaviour Intelligence", Page::Behavior, {}, theme::Glyph::Bars);
+
+    ImGui::Dummy(ImVec2(0, 8 * s));
+    theme::overline("FORENSICS & ENGINE");
+    navItem("PCAP Forensics", Page::Forensics, {}, theme::Glyph::Folder);
+    navItem("Analytics", Page::Analytics, {}, theme::Glyph::Chart);
+
+    ImGui::Dummy(ImVec2(0, 8 * s));
+    theme::overline("SYSTEM");
+    navItem("Settings", Page::Settings, {}, theme::Glyph::Gear);
+    navItem("Logs", Page::Logs, {}, theme::Glyph::Logs);
+
+    // Adapter footer.
+    const float footerH = 52 * s;
+    const float remain = ImGui::GetContentRegionAvail().y - footerH;
+    if (remain > 0) ImGui::Dummy(ImVec2(0, remain));
+    theme::divider();
+    ImGui::Dummy(ImVec2(0, 4 * s));
     auto& api = PcapApi::instance();
-    if (api.available())
-        theme::mutedText("Npcap: ready");
-    else
-        ImGui::TextColored(hexColor(theme::Palette::Warn), "Npcap: missing");
-    theme::mutedText("Engine: %s", api.libraryVersion().c_str());
-    theme::mutedText("Alerts stored: %llu", static_cast<unsigned long long>(alertCache_.size()));
+    const bool npcap = api.available();
+    {
+        const ImVec2 p = ImGui::GetCursorScreenPos();
+        ImGui::GetWindowDrawList()->AddCircleFilled(ImVec2(p.x + 5, p.y + ImGui::GetTextLineHeight() * 0.5f), 4.0f,
+                                                    npcap ? theme::Palette::Good : theme::Palette::Warn);
+        ImGui::Dummy(ImVec2(14, ImGui::GetTextLineHeight()));
+        ImGui::SameLine(0, 2);
+        ImGui::BeginGroup();
+        ImGui::PushFont(theme::bold());
+        ImGui::TextUnformatted(npcap ? "Npcap ready" : "Npcap missing");
+        ImGui::PopFont();
+        ImGui::PushFont(theme::mono());
+        theme::mutedText("%s", formatCount(status_.packets).c_str());
+        ImGui::PopFont();
+        ImGui::EndGroup();
+    }
+    if (critical) {
+        theme::pillIcon(theme::Glyph::Alert, (std::to_string(critical) + " critical").c_str(),
+                        theme::Palette::BadSoft, theme::Palette::Bad);
+    }
 }
 
-void Application::card(const char* label, const std::string& value, const std::string& hint, ImU32 accent) {
+void Application::card(const char* label, const std::string& value, const std::string& hint, ImU32 accent,
+                       theme::Glyph icon) {
     ImGui::PushID(label);
-    ImGui::BeginChild("##card", ImVec2(0, 88), ImGuiChildFlags_Borders, ImGuiWindowFlags_NoScrollbar);
-    ImVec2 pos = ImGui::GetWindowPos();
-    ImGui::GetWindowDrawList()->AddRectFilled(pos, ImVec2(pos.x + 4, pos.y + ImGui::GetWindowHeight()),
-                                              accent, 2.0f);
-    ImGui::SetCursorPosX(14);
-    theme::mutedText("%s", label);
-    ImGui::SetCursorPosX(14);
-    ImGui::PushFont(theme::bold());
-    ImGui::TextUnformatted(value.c_str());
-    ImGui::PopFont();
-    if (!hint.empty()) {
-        ImGui::SetCursorPosX(14);
-        theme::mutedText("%s", hint.c_str());
+    const float s = config_.settings().ui.uiScale;
+    theme::panelBegin("##card", ImVec2(0, 124 * s), true, 0, ImGuiWindowFlags_NoScrollbar);
+    {
+        const ImVec2 wp = ImGui::GetWindowPos();
+        const float ww = ImGui::GetWindowWidth();
+        theme::glyph(icon, ImVec2(wp.x + ww - 16 * s - 17 * s, wp.y + 14 * s), 17 * s, accent);
     }
-    ImGui::EndChild();
+    theme::overline(label);
+    ImGui::Dummy(ImVec2(0, 3 * s));
+    theme::numLarge(value.c_str(), theme::Palette::Text);
+    if (!hint.empty()) theme::mutedTextWrapped("%s", hint.c_str());
+    theme::panelEnd();
     ImGui::PopID();
 }
 
 void Application::renderPage() {
-    ImGui::PushFont(theme::bold());
-    ImGui::TextUnformatted(pageTitle(page_));
-    ImGui::PopFont();
-    ImGui::SameLine();
-    theme::mutedText("  %s", status_.capturing ? "capturing now" : "");
-    ImGui::Spacing();
+    const float s = config_.settings().ui.uiScale;
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(20 * s, 16 * s));
+    ImGui::BeginChild("##pagebody", ImVec2(0, 0), ImGuiChildFlags_None);
     switch (page_) {
         case Page::Dashboard: renderDashboard(); break;
         case Page::Capture: renderCapturePage(); break;
@@ -551,6 +638,8 @@ void Application::renderPage() {
         case Page::Logs: renderLogsPage(); break;
         default: break;
     }
+    ImGui::EndChild();
+    ImGui::PopStyleVar();
 }
 
 void Application::renderToasts() {
@@ -912,90 +1001,199 @@ void Application::qaTick() {
 // -------------------------------------------------------------- dashboard
 void Application::renderDashboard() {
     if (!hub_) return;
-    uint64_t unacked = 0, high = 0;
+    const float s = config_.settings().ui.uiScale;
+    uint64_t unacked = 0, critical = 0, high = 0;
     for (const auto& a : alertCache_) {
-        if (!a.acknowledged) ++unacked;
-        if (static_cast<int>(a.severity) >= static_cast<int>(Severity::High)) ++high;
+        if (a.acknowledged) continue;
+        ++unacked;
+        if (a.severity == Severity::Critical) ++critical;
+        else if (a.severity == Severity::High) ++high;
     }
+    const bool npcap = PcapApi::instance().available();
 
-    if (ImGui::BeginTable("##cards", 3, ImGuiTableFlags_SizingStretchSame)) {
+    // Plain-English posture strip.
+    theme::panelBegin("##posture", ImVec2(0, 84 * s), true, 0, ImGuiWindowFlags_NoScrollbar);
+    if (ImGui::BeginTable("##posture-tab", 2, ImGuiTableFlags_SizingFixedFit)) {
+        ImGui::TableSetupColumn("text", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("action", ImGuiTableColumnFlags_WidthFixed);
         ImGui::TableNextRow();
-        for (int i = 0; i < 3; ++i) {
-            ImGui::TableNextColumn();
-            if (i == 0) card("PACKETS", formatCount(status_.packets), "captured this session", theme::Palette::Accent);
-            if (i == 1) card("TRAFFIC", formatBytes(status_.bytes), formatRate(status_.bytesPerSec), theme::Palette::Good);
-            if (i == 2) card("DEVICES", std::to_string(status_.deviceCount), "learned from live traffic", theme::Palette::Accent);
+        ImGui::TableNextColumn();
+        {
+            const ImVec2 p = ImGui::GetCursorScreenPos();
+            theme::glyph(unacked ? theme::Glyph::Alert : theme::Glyph::Check, ImVec2(p.x, p.y + 2 * s), 20 * s,
+                         unacked ? theme::Palette::Warn : theme::Palette::Good);
+            ImGui::Dummy(ImVec2(28 * s, 24 * s));
+            ImGui::SameLine(0, 8 * s);
+            ImGui::BeginGroup();
+            ImGui::PushFont(theme::bold());
+            if (unacked) {
+                ImGui::Text("%llu open alert%s need attention", static_cast<unsigned long long>(unacked),
+                            unacked == 1 ? "" : "s");
+            } else {
+                ImGui::TextUnformatted("No open alerts. Observed traffic matches the current rules.");
+            }
+            ImGui::PopFont();
+            if (!npcap) {
+                theme::mutedTextWrapped(
+                    "Live capture is blocked because Npcap is not installed. Offline PCAP analysis still works.");
+            } else if (status_.capturing) {
+                theme::mutedTextWrapped("Live capture is running on %s.",
+                                        status_.source.empty() ? "the selected adapter" : status_.source.c_str());
+            } else {
+                theme::mutedTextWrapped("Start a live capture, or open a capture file to analyse recorded traffic.");
+            }
+            ImGui::EndGroup();
         }
-        ImGui::TableNextRow();
-        for (int i = 0; i < 3; ++i) {
-            ImGui::TableNextColumn();
-            if (i == 0) card("CONNECTIONS", std::to_string(status_.flowCount), "flows tracked", theme::Palette::AccentDim);
-            if (i == 1)
-                card("ALERTS", std::to_string(unacked), std::to_string(high) + " high or critical",
-                     high ? theme::Palette::Bad : theme::Palette::Good);
-            if (i == 2)
-                card("DROPPED", formatCount(status_.queueDrops + status_.malformed), "queue + malformed",
-                     (status_.queueDrops + status_.malformed) ? theme::Palette::Warn : theme::Palette::Muted);
+        ImGui::TableNextColumn();
+        if (unacked) {
+            if (theme::toolbarButton("Review alerts", true)) page_ = Page::Alerts;
+        } else {
+            if (theme::toolbarButton("Open capture page", true)) page_ = Page::Capture;
         }
         ImGui::EndTable();
     }
+    theme::panelEnd();
 
-    ImGui::Spacing();
-    theme::sectionTitle("Traffic volume (bytes per second)");
-    std::vector<float> values;
-    values.reserve(rateCache_.size());
-    float peak = 1.0f;
-    for (const auto& b : rateCache_) {
-        values.push_back(static_cast<float>(b.bytes));
-        peak = std::max(peak, static_cast<float>(b.bytes));
-    }
-    if (values.size() < 2) {
-        theme::mutedText("No traffic yet. Start a capture or open a PCAP file.");
-        ImGui::Dummy(ImVec2(0, 40));
-    } else {
-        ImGui::PlotLines("##rate", values.data(), static_cast<int>(values.size()), 0, nullptr, 0.0f, peak * 1.15f,
-                         ImVec2(-FLT_MIN, 130));
-    }
+    ImGui::Dummy(ImVec2(0, 6 * s));
 
-    ImGui::Spacing();
-    if (ImGui::BeginTable("##lower", 2, ImGuiTableFlags_SizingStretchProp)) {
-        ImGui::TableSetupColumn("Protocol mix", ImGuiTableColumnFlags_WidthStretch, 1.0f);
-        ImGui::TableSetupColumn("Recent alerts", ImGuiTableColumnFlags_WidthStretch, 1.3f);
+    const uint64_t dropped = status_.queueDrops + status_.malformed;
+    if (ImGui::BeginTable("##kpi", 4, ImGuiTableFlags_SizingStretchSame)) {
         ImGui::TableNextRow();
         ImGui::TableNextColumn();
+        card("PACKETS INSPECTED", formatCount(status_.packets),
+             dropped ? formatCount(dropped) + " dropped or malformed" : "no drops reported", theme::Palette::Accent,
+             theme::Glyph::Packet);
+        ImGui::TableNextColumn();
+        card("SESSION TRAFFIC", formatBytes(status_.bytes), formatRate(status_.bytesPerSec), theme::Palette::Accent,
+             theme::Glyph::Pulse);
+        ImGui::TableNextColumn();
+        card("ACTIVE DEVICES", std::to_string(status_.deviceCount),
+             std::to_string(status_.flowCount) + " connections tracked", theme::Palette::Good, theme::Glyph::Devices);
+        ImGui::TableNextColumn();
+        card("OPEN ALERTS", std::to_string(unacked),
+             std::to_string(critical) + " critical, " + std::to_string(high) + " high",
+             unacked ? theme::Palette::Bad : theme::Palette::Good, theme::Glyph::Alert);
+        ImGui::EndTable();
+    }
+
+    ImGui::Dummy(ImVec2(0, 6 * s));
+
+    if (ImGui::BeginTable("##main-grid", 2, ImGuiTableFlags_SizingStretchProp)) {
+        ImGui::TableSetupColumn("chart", ImGuiTableColumnFlags_WidthStretch, 1.75f);
+        ImGui::TableSetupColumn("alerts", ImGuiTableColumnFlags_WidthStretch, 1.0f);
+        ImGui::TableNextRow();
+        ImGui::TableNextColumn();
+        theme::panelBegin("##traffic", ImVec2(0, 276 * s));
         ImGui::PushFont(theme::bold());
-        ImGui::TextUnformatted("Protocol mix");
+        ImGui::TextUnformatted("Traffic and protocol share");
         ImGui::PopFont();
+        theme::mutedText("Bytes per second over the last %d samples", static_cast<int>(rateCache_.size()));
+        ImGui::Dummy(ImVec2(0, 4 * s));
+        std::vector<float> values;
+        values.reserve(rateCache_.size());
+        float peak = 1.0f;
+        for (const auto& b : rateCache_) {
+            values.push_back(static_cast<float>(b.bytes));
+            peak = std::max(peak, static_cast<float>(b.bytes));
+        }
+        if (values.size() < 2) {
+            theme::mutedTextWrapped("No traffic yet. Start a capture or open a PCAP file.");
+        } else {
+            ImGui::PushStyleColor(ImGuiCol_FrameBg, ImGui::ColorConvertU32ToFloat4(theme::Palette::PanelAlt));
+            ImGui::PlotLines("##rate", values.data(), static_cast<int>(values.size()), 0, nullptr, 0.0f,
+                             peak * 1.15f, ImVec2(-FLT_MIN, 104 * s));
+            ImGui::PopStyleColor();
+        }
+        ImGui::Dummy(ImVec2(0, 4 * s));
         uint64_t total = 0;
         for (const auto& p : protocolCache_) total += p.packets;
         int shown = 0;
         for (const auto& p : protocolCache_) {
-            if (shown++ >= 6) break;
-            float frac = total ? static_cast<float>(p.packets) / static_cast<float>(total) : 0.0f;
-            char overlay[96];
-            std::snprintf(overlay, sizeof(overlay), "%s  %llu (%.0f%%)", p.name.c_str(),
-                          static_cast<unsigned long long>(p.packets), frac * 100.0f);
-            ImGui::ProgressBar(frac, ImVec2(-FLT_MIN, 18), overlay);
+            if (shown++ >= 4) break;
+            const float frac = total ? static_cast<float>(p.packets) / static_cast<float>(total) : 0.0f;
+            char overlay[160];
+            std::snprintf(overlay, sizeof(overlay), "%s   %s  (%.0f%%)", p.name.c_str(),
+                          formatCount(p.packets).c_str(), frac * 100.0f);
+            ImGui::PushStyleColor(ImGuiCol_PlotHistogram,
+                                  ImGui::ColorConvertU32ToFloat4(theme::Palette::Accent));
+            ImGui::ProgressBar(frac, ImVec2(-FLT_MIN, 18 * s), overlay);
+            ImGui::PopStyleColor();
         }
         if (protocolCache_.empty()) theme::mutedText("Waiting for traffic...");
+        theme::panelEnd();
+
         ImGui::TableNextColumn();
         ImGui::PushFont(theme::bold());
-        ImGui::TextUnformatted("Recent alerts");
+        ImGui::TextUnformatted("Priority alerts");
         ImGui::PopFont();
-        int rows = 0;
+        ImGui::Dummy(ImVec2(0, 2 * s));
+        int alertCards = 0;
         for (const auto& a : alertCache_) {
-            if (rows++ >= 8) break;
-            ImGui::PushStyleColor(ImGuiCol_Text, theme::colorForSeverity(static_cast<int>(a.severity)));
-            ImGui::TextUnformatted(severityName(a.severity));
-            ImGui::PopStyleColor();
+            if (a.acknowledged) continue;
+            if (alertCards++ >= 2) break;
+            ImGui::PushID(static_cast<int>(a.id));
+            theme::panelBegin("##alertcard", ImVec2(0, 130 * s), true, 0, ImGuiWindowFlags_NoScrollbar);
+            theme::pill(severityName(a.severity),
+                        a.severity == Severity::Critical ? theme::Palette::BadSoft
+                        : a.severity == Severity::High   ? theme::Palette::WarnSoft
+                                                         : theme::Palette::PanelAlt,
+                        a.severity == Severity::Critical ? theme::Palette::Bad
+                        : a.severity == Severity::High   ? theme::Palette::Warn
+                                                         : theme::Palette::Muted);
             ImGui::SameLine();
-            ImGui::TextUnformatted(a.title.c_str());
-            ImGui::SameLine();
+            ImGui::PushFont(theme::mono());
             theme::mutedText("%s", formatTimeLocal(a.ts, false).c_str());
+            ImGui::PopFont();
+            ImGui::PushFont(theme::bold());
+            ImGui::TextUnformatted(a.title.c_str());
+            ImGui::PopFont();
+            std::string detail = a.detail;
+            if (detail.size() > 104) detail = detail.substr(0, 104) + "...";
+            theme::mutedTextWrapped("%s", detail.c_str());
+            if (theme::toolbarButton("Investigate")) {
+                selectedAlertId_ = a.id;
+                page_ = Page::Alerts;
+            }
+            theme::panelEnd();
+            ImGui::PopID();
+            ImGui::Dummy(ImVec2(0, 2 * s));
         }
-        if (alertCache_.empty()) theme::mutedText("No detections yet.");
+        if (alertCache_.empty()) theme::mutedTextWrapped("No detections yet.");
         ImGui::EndTable();
     }
+
+    ImGui::Dummy(ImVec2(0, 6 * s));
+    ImGui::PushFont(theme::bold());
+    ImGui::TextUnformatted("Recent activity");
+    ImGui::PopFont();
+    theme::panelBegin("##recent", ImVec2(0, 214 * s), true, 0, ImGuiWindowFlags_NoScrollbar);
+    if (ImGui::BeginTable("##recent-tab", 4, ImGuiTableFlags_SizingStretchProp)) {
+        ImGui::TableSetupColumn("Time", ImGuiTableColumnFlags_WidthFixed, 92 * s);
+        ImGui::TableSetupColumn("Source", ImGuiTableColumnFlags_WidthStretch, 1.0f);
+        ImGui::TableSetupColumn("Protocol", ImGuiTableColumnFlags_WidthFixed, 96 * s);
+        ImGui::TableSetupColumn("Summary", ImGuiTableColumnFlags_WidthStretch, 2.4f);
+        ImGui::TableHeadersRow();
+        int rows = 0;
+        for (auto it = packetCache_.rbegin(); it != packetCache_.rend() && rows < 7; ++it, ++rows) {
+            const auto& p = *it;
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            ImGui::PushFont(theme::mono());
+            theme::mutedText("%s", formatTimeLocal(p.ts(), false).c_str());
+            ImGui::PopFont();
+            ImGui::TableNextColumn();
+            ImGui::TextUnformatted(p.src_ip.valid ? p.src_ip.str().c_str() : "-");
+            ImGui::TableNextColumn();
+            ImGui::PushFont(theme::mono());
+            theme::mutedText("%s", p.app.proto == AppProto::Unknown ? protoLabel(p.ip_proto) : appProtoName(p.app.proto));
+            ImGui::PopFont();
+            ImGui::TableNextColumn();
+            ImGui::TextUnformatted(p.summary().c_str());
+        }
+        ImGui::EndTable();
+    }
+    if (packetCache_.empty()) theme::mutedTextWrapped("No packets yet.");
+    theme::panelEnd();
 }
 
 // ---------------------------------------------------------------- capture
@@ -1005,7 +1203,7 @@ void Application::renderCapturePage() {
     auto& cfg = config_.settings().capture;
 
     if (!api.available()) {
-        ImGui::PushStyleColor(ImGuiCol_ChildBg, hexColor(IM_COL32(60, 32, 24, 255)));
+        ImGui::PushStyleColor(ImGuiCol_ChildBg, hexColor(theme::Palette::WarnSoft));
         ImGui::BeginChild("##npcap", ImVec2(0, 92), ImGuiChildFlags_Borders);
         ImGui::PushStyleColor(ImGuiCol_Text, hexColor(theme::Palette::Warn));
         ImGui::TextWrapped("Live capture needs Npcap. %s", api.error().c_str());
@@ -1436,8 +1634,8 @@ void Application::renderTopologyPage() {
     ImGui::InvisibleButton("##topo", avail);
     ImDrawList* dl = ImGui::GetWindowDrawList();
     ImVec2 end(origin.x + avail.x, origin.y + avail.y);
-    dl->AddRectFilled(origin, end, IM_COL32(12, 15, 21, 255), 8.0f);
-    dl->AddRect(origin, end, IM_COL32(40, 48, 64, 255), 8.0f);
+    dl->AddRectFilled(origin, end, theme::Palette::PanelAlt, 8.0f);
+    dl->AddRect(origin, end, theme::Palette::Border, 8.0f);
 
     ImVec2 center(origin.x + avail.x * 0.5f, origin.y + avail.y * 0.52f);
     float radius = std::min(avail.x, avail.y) * 0.36f;
@@ -1445,7 +1643,7 @@ void Application::renderTopologyPage() {
     const float fontSize = 14.0f;
 
     // Local node
-    dl->AddCircleFilled(center, 26.0f, IM_COL32(52, 105, 180, 255));
+    dl->AddCircleFilled(center, 26.0f, theme::Palette::Accent);
     std::string localLabel = "local";
     for (const auto& i : interfaces_) {
         if (!i.ipv4.empty() && i.hasPcap) {
@@ -1453,7 +1651,7 @@ void Application::renderTopologyPage() {
             break;
         }
     }
-    dl->AddText(font, fontSize, ImVec2(center.x - 20, center.y + 30), IM_COL32(200, 210, 230, 255), localLabel.c_str());
+    dl->AddText(font, fontSize, ImVec2(center.x - 20, center.y + 30), theme::Palette::Text, localLabel.c_str());
 
     const size_t maxNodes = std::min<size_t>(deviceCache_.size(), 18);
     for (size_t i = 0; i < maxNodes; ++i) {
@@ -1462,14 +1660,14 @@ void Application::renderTopologyPage() {
                       3.14159265f / 2.0f;
         ImVec2 pos(center.x + std::cos(angle) * radius, center.y + std::sin(angle) * radius);
         float heat = std::min(1.0f, static_cast<float>(d.packets) / 500.0f);
-        ImU32 color = IM_COL32(80 + static_cast<int>(80 * heat), 160, 200 - static_cast<int>(60 * heat), 255);
-        dl->AddLine(center, pos, IM_COL32(60, 76, 100, 180), 1.0f + heat * 2.5f);
+        ImU32 color = heat > 0.55f ? theme::Palette::Warn : theme::Palette::Accent;
+        dl->AddLine(center, pos, theme::Palette::Border, 1.0f + heat * 2.5f);
         dl->AddCircleFilled(pos, 9.0f + heat * 5.0f, color);
         std::string label = d.hostname.empty() ? (d.ipAddresses.empty() ? d.mac.str() : *d.ipAddresses.begin())
                                                : d.hostname;
         if (label.size() > 18) label.resize(18);
         ImGui::PushClipRect(origin, end, true);
-        dl->AddText(font, fontSize - 1, ImVec2(pos.x + 12, pos.y - 7), IM_COL32(210, 220, 236, 255), label.c_str());
+        dl->AddText(font, fontSize - 1, ImVec2(pos.x + 12, pos.y - 7), theme::Palette::Text, label.c_str());
         ImGui::PopClipRect();
     }
 
@@ -1746,7 +1944,7 @@ void Application::renderForensicsPage() {
         theme::mutedText("%llu packets, %s processed", static_cast<unsigned long long>(st.packets),
                          formatBytes(st.bytes).c_str());
     } else if (st.done) {
-        ImGui::PushStyleColor(ImGuiCol_ChildBg, hexColor(IM_COL32(24, 36, 30, 255)));
+        ImGui::PushStyleColor(ImGuiCol_ChildBg, hexColor(theme::Palette::PanelAlt));
         ImGui::BeginChild("##pcapdone", ImVec2(0, 150), ImGuiChildFlags_Borders);
         ImGui::Text("File: %s", st.path.c_str());
         ImGui::Text("Packets: %s   Traffic: %s", formatCount(st.packets).c_str(), formatBytes(st.bytes).c_str());

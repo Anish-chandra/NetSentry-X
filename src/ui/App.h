@@ -7,6 +7,7 @@
 #include "db/Database.h"
 #include "net/Interfaces.h"
 #include "platform/Window.h"
+#include "ui/Theme.h"
 
 #include <map>
 #include <memory>
@@ -98,8 +99,10 @@ private:
     void qaFinish();
     void qaWriteState(const std::string& path);
 
-    void card(const char* label, const std::string& value, const std::string& hint, ImU32 accent);
-    bool navItem(const char* label, Page page, const std::string& badge = {});
+    void card(const char* label, const std::string& value, const std::string& hint, ImU32 accent,
+              theme::Glyph icon);
+    bool navItem(const char* label, Page page, const std::string& badge = {}, theme::Glyph icon = theme::Glyph::Grid,
+                 ImU32 badgeBg = 0, ImU32 badgeFg = 0);
     void drawHexDump(const std::shared_ptr<const RawPacket>& raw, size_t maxBytes);
     void applyUiFilters();
 
