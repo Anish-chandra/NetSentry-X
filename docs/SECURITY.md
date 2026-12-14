@@ -68,7 +68,7 @@ Run it as a normal user for offline analysis.
 - `scripts/audit_secrets.py` scans the working tree and every Git commit for keys, tokens, private keys, credential URLs and suspicious filenames. Run it before a push.
 - Never commit `.env` files, keys, certificates, personal databases, user configuration, real captures or real logs. `.gitignore` blocks the common paths; the audit is the check, not the ignore file.
 - Test fixtures are synthetic. `tools/make_fixtures.cpp` builds them; the HTTP fixture carries the synthetic value `admin:admin` in a Basic header to trigger the cleartext-credentials rule.
-- The full audit is in [docs/REPOSITORY_SECURITY_AUDIT.md](REPOSITORY_SECURITY_AUDIT.md).
+- The full audit is in [docs/REPOSITORY_SECURITY_AUDIT.md](REPOSITORY_SECURITY_AUDIT.md) (first round) and [docs/SECURITY_AUDIT_REPORT.md](SECURITY_AUDIT_REPORT.md) (this round).
 
 ## Verification limits in 1.5.0
 

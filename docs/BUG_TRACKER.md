@@ -7,7 +7,7 @@ The test names are GoogleTest filters in `nsx_tests`.
 
 | ID | Area | Defect | Status | Evidence needed |
 | --- | --- | --- | --- | --- |
-| HOSTED-GUI-1 | GitHub Actions GUI step | All 12 screenshot comparisons failed in hosted run 49355856974 while build and unit tests passed | OPEN - not verified on the runner | The run log plus the `gui-screenshots` artifact. The local causes below are fixed; the hosted result still needs the owner's eyes. |
+| HOSTED-GUI-1 | GitHub Actions GUI step | All 12 screenshot comparisons failed in hosted run 49355856974 while build and unit tests passed | OPEN - not verified on the runner. PR #3 (display step) is still open and unmerged; its step is cherry-picked onto `feature/project-completion-audit`. See `docs/CI_VALIDATION_REPORT.md` | The run log plus the `gui-screenshots` artifact from the first hosted run of the feature branch. The local causes below are fixed; the hosted result still needs the owner's eyes. |
 
 ## Fixed after 1.5.0 (hosted GUI failure work)
 

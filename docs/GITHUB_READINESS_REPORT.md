@@ -1,5 +1,11 @@
 # GitHub readiness report - NetSentry X 1.5.0
 
+Updated 2026-12-15 on branch `feature/project-completion-audit`.
+Work starts at `64261a6a862e574ae9b2f0c143ac2a1b10d20c4d`. Pull request heads read as Git refs:
+PR #1 `0f0495f` (upload-artifact v7), PR #2 `8f2263e` (checkout v7), PR #3 `1cf7ad3`
+(display step). **None is merged into master.** PR #3's step is cherry-picked onto the feature
+branch. See `docs/CI_VALIDATION_REPORT.md`.
+
 Repository: https://github.com/Anish-chandra/NetSentry-X · Default branch: `master` ·
 Local HEAD at audit start: `04a3b9b96e5026bfbf9430e3055cfba55e8a810b`.
 

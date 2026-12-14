@@ -23,6 +23,16 @@
 
 ---
 
+## Contents
+
+- [Status](#status) · [Screenshots](#screenshots) · [Why NetSentry X exists](#why-netsentry-x-exists)
+- [Key features](#key-features) · [How DPI works](#how-deep-packet-inspection-works)
+- [Technology stack](#technology-stack) · [Architecture](#architecture) · [Installation](#installation)
+- [Npcap and live capture](#npcap-and-live-capture) · [Build instructions](#build-instructions) · [Usage examples](#usage-examples)
+- [Example workflow](#example-workflow) · [Testing and QA evidence](#testing-and-qa-evidence)
+- [Security and privacy](#security-and-privacy) · [Limitations](#limitations) · [Roadmap](#roadmap)
+- [Contributing](#contributing) · [Licence](#licence) · [Documentation](#documentation)
+
 ## Status
 
 | Item | State |
@@ -115,6 +125,44 @@ The same 12 pages in the light theme are in `docs/screenshots/v1.5.0/light/`.
 - Decryption of TLS or QUIC payloads. Encrypted bytes are never decrypted.
 - Traffic blocking, quarantine or firewall changes. NetSentry X is read-only by design.
 
+## How deep packet inspection works
+
+Each frame is decoded layer by layer, with a bounds check on every field before it is read:
+
+1. **Link layer** — Ethernet, double VLAN, raw IP, Linux SLL and NULL/loopback.
+2. **Network layer** — IPv4 (with fragmentation reassembly state), IPv6 with extension-header chains, ARP, ICMP.
+3. **Transport layer** — TCP (flags, options, MSS, window scale), UDP. Fragments are tracked, not silently dropped.
+4. **Application layer** — DNS (A/AAAA/CNAME, compression pointers, loop rejection), DHCP (hostname and client binding), HTTP (method, host, user agent), TLS ClientHello (SNI, version, ALPN, JA3 hash), SSH banner, QUIC long/short header, NTP, SMB1/2, FTP and SMTP.
+
+Malformed or truncated input is rejected per packet and counted; it never crashes the parser
+(200 random-record fuzz cases pass). Encrypted payloads are never decrypted: for TLS and QUIC only
+clear-text metadata (SNI, version, fingerprint) is read.
+
+<details>
+<summary>What each alert rule means (12 rules + 3 behaviour checks)</summary>
+
+| Rule | What it means | Evidence shown |
+| --- | --- | --- |
+| Port scan | One host touched many ports on a target in a short window | Target, port count, window |
+| SYN flood | Many SYNs without completed handshakes | Rate, target, threshold |
+| ICMP flood | ICMP volume far above the host baseline | Rate vs baseline |
+| ARP spoof / MAC change | The same IP announced by a new MAC | Old/new MAC, IP |
+| DNS tunnelling | Long or high-entropy DNS names in volume | Name lengths, labels, count |
+| DGA domain | Domain name shape matches domain-generation patterns | Name, entropy/length score |
+| Cleartext credentials | Credentials sent unencrypted (HTTP Basic, FTP PASS, form password) | Protocol, endpoint — never the value |
+| Weak TLS | Old TLS version or weak cipher signal in the ClientHello | Version, SNI |
+| DHCP starvation | Many distinct client IDs requesting leases | Client count, rate |
+| Risky port | Traffic on a port that commonly carries remote-control or tunnelling tools | Port, protocol guess |
+| Blocklist | Endpoint matches the configured blocklist | Matched entry |
+| Malformed packet | Frame structure invalid for its claimed protocol | Field and reason |
+| Behaviour: spike | Byte/packet rate far above the host's own baseline (z-score) | Baseline mean, deviation, samples |
+| Behaviour: beaconing | Regular-interval connections to one destination | Interval, jitter |
+| Behaviour: new destination | First contact with a destination after warm-up | Destination, first-seen time |
+
+Rules are indicators for a human analyst, not verdicts. No false-positive rate is claimed.
+
+</details>
+
 ## Technology stack
 
 | Layer | Used |
@@ -178,6 +226,12 @@ Extract the zip to a folder you own, then start `NetSentryX.exe`. Data stays in
 `%LOCALAPPDATA%\NetSentryX` (`config.json`, SQLite database, `logs`). Set `NSX_DATA_DIR` to use another folder.
 Full steps: [docs/INSTALLATION.md](docs/INSTALLATION.md)
 
+## Npcap and live capture
+
+Live capture needs [Npcap](https://npcap.com) 1.15 or later installed by you (administrator rights, and the "WinPcap API-compatible mode" option). NetSentry X loads it at run time and never installs a driver itself — without Npcap the app still starts and offline analysis works.
+
+**Current state: live capture is BLOCKED for verification.** Npcap is not installed on the development machine, so adapter capture, drop counters, the BPF filter and promiscuous mode are implemented but not exercised. Offline PCAP/PCAPNG analysis is fully tested.
+
 ## Build instructions
 
 ```powershell
@@ -201,6 +255,14 @@ NetSentryX.exe samples\netsentry-demo.pcap --page=dashboard --shot=out.bmp   # o
 
 Pages: `dashboard`, `capture`, `packets`, `devices`, `connections`, `topology`, `alerts`,
 `behaviour`, `forensics`, `analytics`, `settings`, `logs`. Keys: `F5` start/stop capture, `Ctrl+O` open a capture.
+
+## Example workflow
+
+1. Open `samples\netsentry-demo.pcap` — 52 packets, 3 devices, 47 flows, 11 alerts (synthetic).
+2. Dashboard shows the totals; **Threat Alerts** shows 11 alerts with severity, rule and evidence.
+3. Filter to *High and above* (6 remain), select a row, and click **Explain** for the local explanation (no network needed).
+4. **Devices** shows the learned MACs/IPs/hostnames; **Topology** shows who talked to whom.
+5. **Analytics** → export an HTML/JSON/CSV report, or export the filtered packets as a new PCAP.
 
 ## Testing and QA evidence
 

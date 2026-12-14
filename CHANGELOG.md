@@ -1,5 +1,27 @@
 # Changelog
 
+## Unreleased - completion audit on `feature/project-completion-audit`
+
+Branch work, not yet a release. No version change.
+
+### Changed
+
+- `windows-ci.yml`: the PR #3 display step is brought onto this branch (set and verify
+  1920x1080 before the GUI tests). PR #3 itself is still open on GitHub; the threshold and
+  all 12 GUI comparisons are unchanged.
+- `scripts/audit_secrets.py`: connection-string and Supabase-key patterns and a private-IP
+  count added. The scan found no confirmed secret in the tree or in 13 commits.
+- `.gitignore`: `*.sqlite`, `*.sqlite3`, `*.dmp`, `*.bak`, `*.7z`, `*.rar`, `*.tar`,
+  `*.tar.gz`, `*.suo`, `*.sln.docstates`, `$RECYCLE.BIN/` added.
+- README: table of contents, DPI and threat-detection sections, example workflow and an
+  Npcap note added.
+
+### Reports added
+
+- `docs/SECURITY_AUDIT_REPORT.md`, `docs/CI_VALIDATION_REPORT.md`,
+  `docs/FEATURE_COMPLETENESS_REPORT.md`. `docs/GITHUB_READINESS_REPORT.md` and
+  `docs/FINAL_PROJECT_STATUS.md` updated.
+  
 ## 1.5.0 — 2026-12-14
 
 Interface release. The whole application now uses one native design system that follows the

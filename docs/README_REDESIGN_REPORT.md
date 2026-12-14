@@ -1,5 +1,10 @@
 # README redesign report
 
+Updated 2026-12-15 on `feature/project-completion-audit`: the README gained a table of contents
+with anchor links, a "How deep packet inspection works" section, a collapsible rule table,
+ an Npcap/live-capture section and an example workflow. The hero GIF and screenshots are
+ unchanged. GitHub rendering is still **not verified from here** (private repository, API 404).
+
 ## Animated hero
 
 | Item | Value |
