@@ -1,7 +1,8 @@
-# Architecture audit - NetSentry X 1.4.0
+# Architecture audit - NetSentry X 1.5.0
 
 This audit reads the whole source tree and checks the important claims against the
 code, the tests and the recorded QA runs. It does not trust earlier reports.
+It carries forward the 1.4.0 audit and adds the 1.5.0 interface layer.
 
 ## Scope and method
 
@@ -52,6 +53,15 @@ Release and Debug, AddressSanitizer build, MSVC `/analyze`.
 - File output: report and config writes check the stream; the config write is now
   replace-by-rename, so a failure leaves the old file in place.
 
+## Interface layer (1.5.0)
+
+| Part | Result | Evidence |
+| --- | --- | --- |
+| Design system (`src/ui/Theme.*`) | OK | One palette for light and dark, shared panels, pills, chips, 18 drawn glyphs; 12 page screenshots in both themes |
+| Shell (`src/ui/App.cpp`) | OK | 236 px rail, header with capture state and theme toggle; QA ids `nav.*`, `alerts.*`, `packets.search`, `settings.*` preserved |
+| Fonts | PARTIAL | Segoe UI and Consola load from `C:\\Windows\\Fonts`; a missing font falls back to the ImGui default and is now logged (`Theme.cpp`)
+| Screenshot size | Fixed in 1.5.x | `--shot` mode pins a 1482x903 client area, so a small runner work area cannot shrink the frame (`platform/Window.cpp`)
+
 ## Gaps that stay open
 
 1. Live capture: Npcap is not installed. No driver was installed.
@@ -60,4 +70,7 @@ Release and Debug, AddressSanitizer build, MSVC `/analyze`.
 4. Native file dialogs: not clicked by automation. `docs/TESTING.md` has the
    manual steps.
 5. Disk-full and log rotation: not tested.
-6. CI: the folder is not a Git repository. The workflow is unexecuted.
+6. Hosted CI: the workflow runs on GitHub, but this machine cannot read the private
+   repository's Actions pages (the API returns 404 without a token and `gh` is not
+   installed). The hosted GUI result is therefore a blocker until the owner reads
+   the run page. See `docs/GITHUB_READINESS_REPORT.md`.

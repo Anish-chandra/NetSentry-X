@@ -2,7 +2,10 @@
 
 ## Use the release package
 
-1. Download and unzip `NetSentryX-1.4.0-win64.zip`.
+1. Download and unzip `NetSentryX-1.5.0-win64.zip` together with its `.sha256` file, and check the hash:
+   ```powershell
+   Get-FileHash .\NetSentryX-1.5.0-win64.zip -Algorithm SHA256
+   ```
 2. Keep the folder together. The `docs` and `samples` folders are optional at run time.
 3. Start `NetSentryX.exe`.
 4. Optional: install Npcap from https://npcap.com/#download for live capture.
@@ -70,6 +73,7 @@ The build does not download anything else. You can build offline after this step
 ## First run
 
 The program creates `%LOCALAPPDATA%\NetSentryX\` with `config.json`, `netsentry.db` and `logs\`.
+The default theme is dark. Select **Light theme** in the header to switch; the choice is saved.
 No administrator rights are needed for offline analysis.
 
 For a portable or test run, set `NSX_DATA_DIR` to another folder before you start the program.
