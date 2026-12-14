@@ -2,13 +2,13 @@
     "tool":  "run_gui_interactions",
     "ok":  true,
     "failedChecks":  0,
-    "when":  "2026-12-15T00:31:02.5461429+05:30",
+    "when":  "2026-12-15T02:04:27.3852977+05:30",
     "scenarios":  [
                       {
                           "name":  "alert filter, explain, acknowledge",
                           "script":  "alerts",
                           "exitCode":  0,
-                          "seconds":  8.7,
+                          "seconds":  8.6,
                           "checks":  [
                                          {
                                              "check":  "process exits with code 0",
@@ -106,7 +106,7 @@
                           "name":  "settings save",
                           "script":  "settings-save",
                           "exitCode":  0,
-                          "seconds":  5.3,
+                          "seconds":  5.1,
                           "checks":  [
                                          {
                                              "check":  "process exits with code 0",
@@ -145,7 +145,7 @@
                           "name":  "settings restart persistence",
                           "script":  "settings-restart",
                           "exitCode":  0,
-                          "seconds":  3.3,
+                          "seconds":  3.2,
                           "checks":  [
                                          {
                                              "check":  "process exits with code 0",
